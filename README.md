@@ -1,4 +1,4 @@
-# Orca-Client
+# orca-client
 
 ## 📋 Description
 A React application with modular architecture, built with TypeScript, Webpack, and Babel for advanced and efficient development.
