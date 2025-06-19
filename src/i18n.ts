@@ -7,7 +7,6 @@ import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 import Backend from 'i18next-http-backend';
 import LanguageDetector from 'i18next-browser-languagedetector';
-import { use } from "react";
 
 i18n
     .use(Backend)
@@ -16,31 +15,20 @@ i18n
     .init({
         fallbackLng: 'he',
         supportedLngs: ['he', 'en', 'ar'],
-        debug: typeof import.meta !== "undefined" && import.meta.env && import.meta.env.DEV,
-        // interpolation: {
-        //     escapeValue: false, 
-        //     formatSeparator: ',',
-        // },
+        interpolation: {
+            escapeValue: false, 
+            formatSeparator: ',',
+        },
         backend: {
-           loadPath: '/locales/{{lng}}-translation.json'
+            loadPath: '/locales/{{lng}}/translation.json', // טעינה דינאמית של קובצי JSON
         },
         detection: {
             order: ['querystring', 'cookie', 'localStorage', 'navigator', 'htmlTag'],
             lookupLocalStorage: 'i18nextLng',
             caches: ['cookie', 'localStorage'],
-
-        },
-        interpolation: {
-            escapeValue: false,
-
-
-        },
-        react: {
-            bindI18n: 'languageChanged loaded',
-            bindI18nStore: 'added removed',
-            useSuspense: true,
-        },
+        }
     });
+
 export default i18n;
 
 

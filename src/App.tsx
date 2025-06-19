@@ -1,7 +1,7 @@
 import React, { Suspense, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import LanguageSelector from './components/LanguageSelector';
-import './i18n'; // i18n configuration import
+import './i18n';
 import './App.css';
 
 // App Component

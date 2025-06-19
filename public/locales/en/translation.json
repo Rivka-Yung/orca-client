@@ -1,0 +1,46 @@
+{
+  "common": {
+    "welcome": "Welcome",
+    "hello": "Hello",
+    "goodbye": "Goodbye",
+    "yes": "Yes",
+    "no": "No",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "loading": "Loading...",
+    "error": "Error"
+  },
+  "home": {
+    "title": "Home Page",
+    "welcome": "Hello and welcome to the smart system!",
+    "description": "This is an advanced system that operates in multiple languages"
+  },
+  "navigation": {
+    "home": "Home",
+    "about": "About",
+    "contact": "Contact",
+    "settings": "Settings"
+  },
+  "language": {
+    "select": "Select Language",
+    "hebrew": "Hebrew",
+    "english": "English",
+    "arabic": "Arabic"
+  },
+  "forms": {
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone",
+    "message": "Message",
+    "submit": "Submit",
+    "required": "Required field"
+  },
+  "messages": {
+    "success": "Operation completed successfully",
+    "error": "An error occurred, please try again",
+    "confirm": "Are you sure?",
+    "saved": "Saved successfully"
+  }
+}

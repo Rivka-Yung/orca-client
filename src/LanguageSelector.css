@@ -1,19 +1,15 @@
-.app {
-max-width: 1200px;
-margin: 0 auto;
-padding: 20px;
-font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-line-height: 1.6;
-color: #333;
-background-color: #f9fbfd;
-border-radius: 12px;
-box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+/* Language Selector Styles */
+.language-selector {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 15px;
 }
 
-/* RTL font support */
-[dir="rtl"] .app {
-font-family: 'Rubik', 'Arial', sans-serif;
-text-align: right;
+.language-label {
+  font-weight: 600;
+  color: #555;
+  font-size: 1.1em;
 }
 
 /* Header */
@@ -372,4 +368,14 @@ vertical-align: middle;
 [dir="rtl"] .loading-spinner {
 margin-right: 0;
 margin-left: 12px;
+}
+
+/* RTL Language Support */
+.language-selector[dir="rtl"] {
+  font-family: 'Rubik', 'Arial', sans-serif;
+  text-align: right;
+}
+
+.language-selector[dir="rtl"] .language-buttons {
+  flex-direction: row-reverse;
 }
