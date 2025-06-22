@@ -1,9 +1,20 @@
 import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import CreateOrderPage from '@modules/pages/CreateOrderPage';
+
 
 const App: React.FC = () => {
   return (
     <div>
-      <h1>Hi :)</h1>
+      {/* <Router>
+        <Routes>
+         
+          <Route path="/create-order" element={<CreateOrderPage />} />
+        </Routes>
+      </Router>
+     */}
+
+     <CreateOrderPage />
     </div>
   );
 };

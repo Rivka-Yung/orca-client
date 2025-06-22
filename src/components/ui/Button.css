@@ -1,0 +1,48 @@
+/* src/components/ui/Button.css - העיצוב מהפיגמה שהכנו קודם */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0 32px;
+  font-size: 16px;
+  font-weight: 700; /* Bold */
+  font-family: 'Heebo', sans-serif;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  border: 1px solid transparent;
+  text-align: center;
+  white-space: nowrap; /* מונע שבירת שורה בכפתור */
+}
+
+/* כפתור ראשי - כחול מלא */
+.button-primary {
+  background-color: var(--brand-primary-blue);
+  color: var(--text-white);
+  border-color: var(--brand-primary-blue);
+}
+.button-primary:hover:not(:disabled) {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+/* כפתור משני - קו מתאר כחול */
+.button-secondary {
+  background-color: var(--background-white);
+  color: var(--brand-accent-blue);
+  border-color: var(--brand-accent-blue);
+}
+.button-secondary:hover:not(:disabled) {
+  background-color: var(--gray-background);
+}
+
+/* כפתור לא פעיל */
+.button:disabled {
+  background-color: var(--gray-border);
+  border-color: var(--gray-border);
+  color: var(--gray-text-secondary);
+  cursor: not-allowed;
+  transform: none;
+}

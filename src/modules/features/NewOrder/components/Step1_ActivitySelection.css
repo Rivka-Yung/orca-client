@@ -1,0 +1,44 @@
+/* src/modules/features/NewOrder/components/Step1_ActivitySelection.css - מעודכן לפי הפיגמה */
+
+.step-container {
+  background-color: var(--background-white);
+  padding: 32px;
+  border-radius: 16px; /* רדיוס מהפיגמה */
+  box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, 0.06); /* הצל מהפיגמה */
+  border: 1px solid #E9ECEF;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* בדיוק 2 עמודות כמו בפיגמה */
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.action-button-container {
+  text-align: center;
+  margin-top: 16px;
+}
+
+/* אזור תוצאות החיפוש */
+.cruise-results-container {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--gray-background-hover);
+}
+
+.results-title {
+  text-align: right;
+  color: var(--brand-primary-dark);
+  margin-bottom: 20px;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.results-placeholder {
+  background-color: var(--gray-background);
+  text-align: center;
+  padding: 40px 20px;
+  border-radius: 8px;
+  color: var(--gray-text-secondary);
+}
