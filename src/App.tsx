@@ -1,9 +1,10 @@
+import SkipperDashboard from '@components/SkipperDashboard';
 import React from 'react';
 
 const App: React.FC = () => {
   return (
     <div>
-      <h1>Hi :)</h1>
+      <SkipperDashboard />
     </div>
   );
 };
