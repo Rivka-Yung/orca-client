@@ -7,11 +7,11 @@ import { useTranslation } from 'react-i18next';
 import '../LanguageSelector.css';
 
 // Language option type definition
-interface LanguageOption {
+type LanguageOption = {
   code: string;
   name: string;
   flag: string;
-}
+};
 
 // List of supported languages
 const languages: LanguageOption[] = [
