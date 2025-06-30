@@ -2,8 +2,8 @@ import React, { Suspense, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import LanguageSelector from './components/LanguageSelector';
-import TestPage from './pages/TestPage';
-import SecondTestPage from './pages/SecondTestPage';
+//import TestPage from './pages/TestPage';
+//import SecondTestPage from './pages/SecondTestPage';
 import './i18n';
 import './App.css';
 
@@ -82,8 +82,8 @@ const App: React.FC = () => {
                   </section>
                 </>
               } />
-              <Route path="/test" element={<TestPage />} />
-              <Route path="/test2" element={<SecondTestPage />} />
+              {/*<Route path="/test" element={<TestPage />} />
+              <Route path="/test2" element={<SecondTestPage />} />*/}
             </Routes>
           </main>
           <footer className="app-footer">
