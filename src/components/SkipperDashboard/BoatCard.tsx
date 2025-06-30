@@ -4,7 +4,8 @@ import BoatStatus from './BoatStatus';
 import BoatHeader from './BoatHeader';
 import SailInfo from './SailInfo';
 import ReservationsList from './ReservationsList';
-import NextSailToggle from './NextSailToggle'; 
+import NextSailToggle from './NextSailToggle';
+import languageData from './language.json';
 
 type Reservation = {
   name: string;
@@ -29,6 +30,7 @@ type BoatCardProps = {
   customerType: string;
   reservations: Reservation[];
   nextSail?: NextSail | null;
+  language?: 'he' | 'en';
 };
 const BoatCard: React.FC<BoatCardProps> = ({
   boatName,
@@ -41,18 +43,21 @@ const BoatCard: React.FC<BoatCardProps> = ({
   peopleInSail,
   customerType,
   reservations = [],
-  nextSail = null
+  nextSail = null,
+  language ='he', // Default language is Hebrew
+
 
 }) => {
+  const translations = languageData[language].SkipperDashboard;
   const [showNextSail, setShowNextSail] = useState(false);
   const [showToast, setShowToast] = useState(false);
   const [toastMessage, setToastMessage] = useState('');
-  const [atSea, setAtSea] = useState(isAtSea); // זה ישתנה בלחיצה
+  const [atSea, setAtSea] = useState(isAtSea);
   const statusClass = atSea ? 'at-sea' : 'waiting';
 
   const handleToggleStatus = (newStatus: boolean) => {
     setAtSea(newStatus);
-    const msg = newStatus ? 'הסטטוס עודכן: הסירה יצאה' : 'הסטטוס עודכן: הסירה חזרה';
+    const msg = newStatus ? translations.statusUpdatedDeparted : translations.statusUpdatedReturned;
     setToastMessage(msg);
     setShowToast(true);
   };
@@ -63,6 +68,7 @@ const BoatCard: React.FC<BoatCardProps> = ({
         gateNumber={gateNumber}
         isAtSea={atSea}
         requiresEscort={requiresEscort}
+        language={language}
       />
       <SailInfo
         departureTime={departureTime}
@@ -70,10 +76,13 @@ const BoatCard: React.FC<BoatCardProps> = ({
         customerType={customerType}
         peopleInActivity={peopleInActivity}
         peopleInSail={peopleInSail}
+        language={language}
       />
       <ReservationsList
         reservations={reservations}
         activityType={activityType}
+        language={language}
+
       />
       <BoatStatus
         isAtSea={atSea}
@@ -81,11 +90,14 @@ const BoatCard: React.FC<BoatCardProps> = ({
         showToast={showToast}
         toastMessage={toastMessage}
         onToastClose={() => setShowToast(false)}
+        language={language}
+
       />
       <NextSailToggle
         show={showNextSail}
         onToggle={() => setShowNextSail(prev => !prev)}
         nextSail={nextSail}
+        language={language}
       />
     </div>
   );

@@ -1,29 +1,33 @@
 import React from 'react';
 import './BoatCard.css'; // תוכל ליצור קובץ CSS נפרד או לשלב עם BoatCard.css
+import languageData from './language.json';
 
 type BoatHeaderProps = {
   boatName: string;
   gateNumber: string | number;
   isAtSea: boolean;
   requiresEscort: boolean;
+  language:'he'|'en';
 };
 
 const BoatHeader: React.FC<BoatHeaderProps> = ({
   boatName,
   gateNumber,
   isAtSea,
-  requiresEscort
+  requiresEscort,
+  language
 }) => {
-  const statusText = isAtSea ? 'הסירה בים' : 'הסירה ממתינה לצאת';
+  const translations = languageData[language].SkipperDashboard;
+  const statusText = isAtSea ? translations.boatInSea : translations.boatWaiting;
   const statusClass = isAtSea ? 'at-sea' : 'waiting';
-  const escortText = requiresEscort ? 'נדרש מלווה' : 'לא נדרש מלווה';
+  const escortText = requiresEscort ? translations.escortRequired : translations.escortNotRequired;
   const escortClass = requiresEscort ? 'escort-required' : 'escort-not-required';
 
   return (
     <div className="boat-card-header">
       <div className="header-title-section">
         <span className="boat-card-title">
-          {boatName} (שער {gateNumber})
+          {boatName} ({translations.gate} {gateNumber})
         </span>
         <span className={`boat-card-status ${statusClass}`}>{statusText}</span>
       </div>

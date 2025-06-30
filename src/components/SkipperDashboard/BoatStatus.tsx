@@ -1,5 +1,6 @@
 import React from 'react';
 import Toast from './Toast';
+import languageData from './language.json';
 
 type BoatStatusProps = {
   isAtSea: boolean;
@@ -7,6 +8,7 @@ type BoatStatusProps = {
   showToast: boolean;
   toastMessage: string;
   onToastClose: () => void;
+  language?: 'he' | 'en'; 
 };
 
 const BoatStatus: React.FC<BoatStatusProps> = ({
@@ -14,21 +16,21 @@ const BoatStatus: React.FC<BoatStatusProps> = ({
   onToggleStatus,
   showToast,
   toastMessage,
-  onToastClose
+  onToastClose,
+  language = 'he'
 }) => {
-  const statusText = isAtSea ? 'הסירה בים' : 'הסירה ממתינה לצאת';
+  const translations = languageData[language].SkipperDashboard;
+  const statusText = isAtSea ? translations.boatInSea : translations.boatWaiting;
   const statusClass = isAtSea ? 'at-sea' : 'waiting';
 
   return (
     <div className={`status-section ${statusClass}`}>
-      <span className="boat-card-status">{statusText}</span>
-
       <div className="status-btn-wrapper">
         <button
           className={`status-button ${isAtSea ? 'return' : 'depart'}`}
           onClick={() => onToggleStatus(!isAtSea)}
         >
-          {isAtSea ? 'עדכן חזרת סירה' : 'עדכן יציאה'}
+          {isAtSea ? translations.updateBackBout: translations.updateExit}
         </button>
       </div>
 

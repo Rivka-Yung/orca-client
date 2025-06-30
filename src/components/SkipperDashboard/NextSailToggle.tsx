@@ -1,6 +1,7 @@
 import React from 'react';
 import NextSailCard from './NextSailCard';
-import './BoatCard.css'; // אם תצטרך סטייל נפרד
+import './BoatCard.css';
+import languageData from './language.json';
 
 type NextSail = {
   departureTime: string;
@@ -13,16 +14,18 @@ type NextSailToggleProps = {
   show: boolean;
   onToggle: () => void;
   nextSail?: NextSail | null;
+  language?: 'he' | 'en';
 };
 
-const NextSailToggle: React.FC<NextSailToggleProps> = ({ show, onToggle, nextSail }) => {
+const NextSailToggle: React.FC<NextSailToggleProps> = ({ show, onToggle, nextSail, language = 'he' }) => {
+  const translations = languageData[language].SkipperDashboard;
   return (
     <div className="toggle-next-sail-wrapper">
       <button className="toggle-next-sail-btn" onClick={onToggle}>
-        {show ? 'סגור שיוט הבא' : 'לצפייה בשיוט הבא'}
+        {show ? translations.closeNextSail : translations.viewNextSail}
       </button>
 
-      {show && <NextSailCard sail={nextSail} />}
+      {show && <NextSailCard sail={nextSail} language={language} />}
     </div>
   );
 };
