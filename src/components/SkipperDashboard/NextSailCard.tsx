@@ -1,6 +1,6 @@
 import React from 'react';
 import './NextSailCard.css';
-import languageData from './language.json';
+import languageData from '../../../public/locales/language.json';
 
 type NextSail = {
   departureTime: string;
@@ -11,7 +11,7 @@ type NextSail = {
 
 type NextSailCardProps = {
   sail?: NextSail | null;
-  language?: 'he' | 'en';
+  language?: 'he' | 'en'|'ar';
 };
 
 const NextSailCard: React.FC<NextSailCardProps> = ({ sail, language = 'he' }) => {

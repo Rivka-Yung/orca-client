@@ -5,7 +5,7 @@ import BoatHeader from './BoatHeader';
 import SailInfo from './SailInfo';
 import ReservationsList from './ReservationsList';
 import NextSailToggle from './NextSailToggle';
-import languageData from './language.json';
+import languageData from '../../../public/locales/language.json';
 
 type Reservation = {
   name: string;
@@ -30,7 +30,7 @@ type BoatCardProps = {
   customerType: string;
   reservations: Reservation[];
   nextSail?: NextSail | null;
-  language?: 'he' | 'en';
+  language?: 'he' | 'en'|'ar';
 };
 const BoatCard: React.FC<BoatCardProps> = ({
   boatName,
@@ -44,7 +44,7 @@ const BoatCard: React.FC<BoatCardProps> = ({
   customerType,
   reservations = [],
   nextSail = null,
-  language ='he', // Default language is Hebrew
+  language ='he' // Default language is Hebrew
 
 
 }) => {

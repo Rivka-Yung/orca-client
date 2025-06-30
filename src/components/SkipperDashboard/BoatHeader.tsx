@@ -1,13 +1,13 @@
 import React from 'react';
 import './BoatCard.css'; // תוכל ליצור קובץ CSS נפרד או לשלב עם BoatCard.css
-import languageData from './language.json';
+import languageData from '../../../public/locales/language.json';
 
 type BoatHeaderProps = {
   boatName: string;
   gateNumber: string | number;
   isAtSea: boolean;
   requiresEscort: boolean;
-  language:'he'|'en';
+  language:'he'|'en'|'ar';
 };
 
 const BoatHeader: React.FC<BoatHeaderProps> = ({

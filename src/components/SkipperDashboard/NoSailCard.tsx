@@ -1,12 +1,12 @@
 // src/components/NoSailsCard/NoSailsCard.tsx
 import React from 'react';
 import './NoSailCard.css';
-import languageData from './language.json'; 
+import languageData from '../../../public/locales/language.json';
 
 type NoSailCardProps = {
   boatName: string;
   gateNumber: string | number;
-  language?: 'he' | 'en'; 
+  language?: 'he' | 'en'|'ar'; 
 };
 
 const NoSailCard: React.FC<NoSailCardProps> = ({ boatName, gateNumber,language='he' }) => {

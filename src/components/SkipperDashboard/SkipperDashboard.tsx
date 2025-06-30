@@ -2,10 +2,10 @@ import React from 'react';
 import './SkipperDashboard.css';
 import BoatCard from './BoatCard';
 import NoSailCard from './NoSailCard';
-import languageData from './language.json';
+import languageData from '../../../public/locales/language.json';
 
 type SkipperDashboardProps = {
-  language?: 'he' | 'en';
+  language?: 'he' | 'en'|'ar';
 };
 
 const SkipperDashboard: React.FC<SkipperDashboardProps> = ({ language = 'he' }) => {

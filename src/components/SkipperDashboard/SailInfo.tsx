@@ -1,6 +1,6 @@
 import React from 'react';
 import './BoatCard.css'; 
-import languageData from './language.json';
+import languageData from '../../../public/locales/language.json';
 
 type SailInfoProps = {
   departureTime: string;
@@ -8,7 +8,7 @@ type SailInfoProps = {
   customerType: string;
   peopleInActivity: number;
   peopleInSail: number;
-  language:'he' | 'en'; 
+  language:'he' | 'en'| 'ar'; 
 };
 
 const SailInfo: React.FC<SailInfoProps> = ({

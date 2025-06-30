@@ -1,6 +1,6 @@
 import React from 'react';
 import './BoatCard.css';
-import languageData from './language.json';
+import languageData from '../../../public/locales/language.json';
 
 type Reservation = {
   name: string;
@@ -11,7 +11,7 @@ type Reservation = {
 type ReservationsListProps = {
   reservations: Reservation[];
   activityType: string;
-  language?: 'he' | 'en';
+  language?: 'he' | 'en'|'ar';
 };
 
 const ReservationsList: React.FC<ReservationsListProps> = ({ reservations, activityType, language }) => {

@@ -64,5 +64,38 @@
       "nameClient": "Tomer Levi",
       "glishatRuach": "glishat Ruach"
     }
+  },
+  "ar": {
+    "SkipperDashboard": {
+      "boatInSea": "القارب في البحر",
+      "boatWaiting": "القارب بانتظار الانطلاق",
+      "escortRequired": "مطلوب مرافقة",
+      "escortNotRequired": "لا حاجة لمرافقة",
+      "gate": "بوابة",
+      "updateExit": "تحديث الخروج",
+      "updateBackBout": "تحديث عودة القارب",
+      "statusUpdatedDeparted": "تم تحديث الحالة: القارب انطلق",
+      "statusUpdatedReturned": "تم تحديث الحالة: القارب عاد",
+      "noUpcomingSail": "لا توجد رحلة قريبة للقارب",
+      "noUpcomingSails": "لا توجد رحلات قريبة للقارب",
+      "yes": "نعم",
+      "no": "لا",
+      "hourExit": "وقت الانطلاق",
+      "activityType": "نوع النشاط",
+      "peopleCount": "عدد الأشخاص",
+      "closeNextSail": "إغلاق الرحلة القادمة",
+      "viewNextSail": "عرض الرحلة القادمة",
+      "typeClient": "نوع العميل",
+      "sailType": "نوع الرحلة",
+      "peopleInSail": "أشخاص في الرحلة",
+      "peopleInActivity": "أشخاص في النشاط",
+      "sail": "رحلة بحرية",
+      "tilCachol": "تيل كاحول",
+      "bananot": "موزات",
+      "youth": "شباب",
+      "SfinatGali": "سفينة جالي",
+      "nameClient": "تومر ليفي",
+      "glishatRuach": "ركوب الأمواج"
+    }
   }
 }

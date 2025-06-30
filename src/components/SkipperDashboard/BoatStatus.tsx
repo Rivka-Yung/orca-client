@@ -1,6 +1,6 @@
 import React from 'react';
 import Toast from './Toast';
-import languageData from './language.json';
+import languageData from '../../../public/locales/language.json';
 
 type BoatStatusProps = {
   isAtSea: boolean;
@@ -8,7 +8,7 @@ type BoatStatusProps = {
   showToast: boolean;
   toastMessage: string;
   onToastClose: () => void;
-  language?: 'he' | 'en'; 
+  language?: 'he' | 'en'|'ar'; 
 };
 
 const BoatStatus: React.FC<BoatStatusProps> = ({
