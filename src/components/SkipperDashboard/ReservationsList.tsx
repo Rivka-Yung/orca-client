@@ -1,5 +1,6 @@
 import React from 'react';
 import './BoatCard.css';
+import './Revervation.css';
 import languageData from '../../../public/locales/language.json';
 
 type Reservation = {
@@ -20,10 +21,10 @@ const ReservationsList: React.FC<ReservationsListProps> = ({ reservations, activ
     <div className="reservations">
       {reservations.map((res, idx) => (
         <div key={idx} className="reservation-row">
-          <span className="res-name">{res.name}</span>
-          <span className="res-info">
+          <div className="res-name">{res.name}</div>
+          <div className="res-info">
             {translations.sail}: {res.sailers} | {activityType}: {res.activities}
-          </span>
+          </div>
         </div>
       ))}
     </div>

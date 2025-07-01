@@ -12,7 +12,6 @@ const SkipperDashboard: React.FC<SkipperDashboardProps> = ({ language = 'he' }) 
   const translations = languageData[language].SkipperDashboard;
   return (
     <div className="skipper-dashboard">
-      {/* <h1 className="dashboard-title">Skipper Dashboard</h1> */}
       <BoatCard
         boatName={translations.tilCachol}
         gateNumber={1}
