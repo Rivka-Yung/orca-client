@@ -11,7 +11,9 @@
   --brand-primary-dark: #0A2540;   /* Figma: Primary / Dark Blue */
   --brand-accent-blue: #0065FF;    /* Figma: Primary / Blue (לכפתורים) */
   --brand-primary-blue: #2164A7;    /* Figma: Primary / Blue (לכפתורים) */
-  
+   --brand-button-primary: #10316B;  /* הכחול הכהה של כפתור "המשך" */
+  --brand-button-secondary-border: #4D4CAC; /* הסגול של גבול כפתור "חזור" */
+
   /* גווני אפור */
   --gray-text-primary: #525F7F;    /* Figma: Greys / Dark */
   --gray-text-secondary: #8898AA;  /* Figma: Greys / Mid */

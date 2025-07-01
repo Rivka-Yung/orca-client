@@ -1,11 +1,13 @@
-// src/modules/features/NewOrder/components/CruiseResultCard.tsx
+// src/modules/features/NewOrder/components/CruiseResultCard.tsx (גרסה מוכנה ל-i18n)
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import './CruiseResultCard.css';
+import Button from '@components/ui/Button';
 
-// הגדרת סוגי הסטטוסים האפשריים
+
 type CruiseStatus = 'exact' | 'before' | 'after';
 
-// Props שהקומפוננטה מקבלת
+
 interface CruiseResultCardProps {
   status: CruiseStatus;
   time: string;
@@ -17,13 +19,7 @@ interface CruiseResultCardProps {
   onSelect: () => void;
 }
 
-const statusMap = {
-  exact: { label: 'מתאים בדיוק', className: 'tag-exact' },
-  before: { label: 'חצי שעה לפני', className: 'tag-before' },
-  after: { label: 'חצי שעה אחרי', className: 'tag-after' },
-};
-
-export const CruiseResultCard: React.FC<CruiseResultCardProps> = ({
+const CruiseResultCard: React.FC<CruiseResultCardProps> = ({
   status,
   time,
   activityType,
@@ -33,6 +29,20 @@ export const CruiseResultCard: React.FC<CruiseResultCardProps> = ({
   isSelected,
   onSelect,
 }) => {
+
+  const { t } = useTranslation();
+
+
+  const statusMap = {
+    exact: { label: t('cruiseResultCard.statusTags.exact'), className: 'tag-exact' },
+    before: { label: t('cruiseResultCard.statusTags.before'), className: 'tag-before' },
+    after: { label: t('cruiseResultCard.statusTags.after'), className: 'tag-after' },
+  };
+  
+
+  const getActivityTypeLabel = (value: string) => t(`enums.activityTypes.${value}`, value);
+  const getPopulationTypeLabel = (value: string) => t(`enums.populationTypes.${value}`, value);
+
   const statusInfo = statusMap[status];
   const cardClasses = `cruise-card ${isSelected ? 'selected' : ''}`;
 
@@ -41,11 +51,20 @@ export const CruiseResultCard: React.FC<CruiseResultCardProps> = ({
       <div className={`status-tag ${statusInfo.className}`}>
         {statusInfo.label}
       </div>
+      
       <div className="card-content">
-        <p className="line-1"><strong>{activityType}</strong> - {time}</p>
-        <p className="line-2">שיוט מספר: <strong>{cruiseId}</strong></p>
-        <p className="line-3">{`כבר רשומים: ${participants} משתתפים (${populationType})`}</p>
+        <p className="line-1">{getActivityTypeLabel(activityType)} | {time}</p>
+        <p className="line-2">{t('cruiseResultCard.labels.cruiseNumber')} <strong>{cruiseId}</strong></p>
+        <p className="line-3">
+          {t('cruiseResultCard.labels.participantsInfo', { count: participants })} | {getPopulationTypeLabel(populationType)}
+        </p>
+        <Button type="button" variant="primary" shape="default" size="small" onClick={onSelect}>
+          {t('cruiseResultCard.buttons.selectThisCruise')}
+        </Button>
       </div>
+
     </div>
   );
 };
+
+export default CruiseResultCard;

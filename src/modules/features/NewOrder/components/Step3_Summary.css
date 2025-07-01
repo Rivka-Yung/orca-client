@@ -1,0 +1,81 @@
+/* src/modules/features/NewOrder/components/Step3_Summary.css */
+
+.summary-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.summary-section {
+  background-color: var(--background-white);
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border: 1px solid #E9ECEF;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--gray-background-hover);
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--brand-primary-dark);
+  margin: 0;
+}
+
+.edit-button {
+  background: none;
+  border: none;
+  color: var(--brand-accent-blue);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+.edit-button:hover {
+  text-decoration: underline;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* שתי עמודות כברירת מחדל */
+  gap: 16px 24px;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.detail-item.full-width {
+  grid-column: 1 / -1; /* תופס את כל הרוחב */
+}
+
+.detail-label {
+  font-size: 14px;
+  color: var(--gray-text-secondary);
+}
+
+.detail-value {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--gray-text-primary);
+}
+
+.notes-value {
+  white-space: pre-wrap; /* שומר על מעברי שורה בהערות */
+  font-style: italic;
+}
+
+.price-value {
+  font-weight: 700;
+  color: var(--brand-primary-dark);
+}

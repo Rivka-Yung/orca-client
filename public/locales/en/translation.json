@@ -1,0 +1,112 @@
+{
+  "common": {
+    "fieldIsRequired": "Field is required",
+    "invalidPhoneNumber": "Invalid phone number",
+    "valueMustBeAtLeast": "less than {{value}}",
+    "yes": "Yes"
+  },
+  "page": {
+    "createOrder": {
+      "title": "Book an Activity"
+    }
+  },
+  "buttons": {
+    "back": "Back",
+    "continue": "Continue",
+    "confirmAndFinish": "Confirm & Finish",
+    "checkAvailability": "Check Available Cruises",
+    "openNewCruise": "Open New Cruise",
+    "connectExistingCustomer": "Connect Existing Customer",
+    "saveNewCustomer": "Save New Customer",
+    "edit": "Edit"
+  },
+  "newOrderStepper": {
+    "step1_activity": "Select Activity",
+    "step2_details": "Additional Details",
+    "step3_summary": "Summary"
+  },
+  "step1_activitySelection": {
+    "title": "Select Activity",
+    "labels": {
+      "date": "Date",
+      "time": "Time",
+      "populationType": "Population Type",
+      "activityType": "Activity Type",
+      "participantsActivity": "Participants in Activity",
+      "participantsBoat": "Participants on Boat (Optional)"
+    },
+    "resultsTitle": "Available Cruises",
+    "placeholderMessage": "No available cruises to display"
+  },
+  "step2_customerDetails": {
+    "customerDetailsTitle": "Customer Details",
+    "paymentTitle": "Payment",
+    "labels": {
+      "phone": "Phone Number",
+      "customerName": "Customer Name",
+      "isPhoneOrder": "Phone Order",
+      "notes": "Notes",
+      "totalAmount": "Total Amount",
+      "finalAmount": "Final Payment",
+      "paymentMethod": "Payment Method"
+    },
+    "placeholders": {
+      "orderNotes": "Notes for the order"
+    },
+    "feedback": {
+      "customerFound": "Customer found and name field has been updated.",
+      "customerNotFound": "Customer not found."
+    }
+  },
+  "step3_summary": {
+    "activitySummaryTitle": "Activity Summary",
+    "customerDetailsTitle": "Customer Details",
+    "paymentTitle": "Payment",
+    "labels": {
+      "activityType": "Activity Type:",
+      "date": "Date:",
+      "time": "Time:",
+      "participants": "Participants:",
+      "customerName": "Customer Name:",
+      "phone": "Phone:",
+      "isPhoneOrder": "Phone Order:",
+      "notes": "Notes:",
+      "paymentMethod": "Payment Method:",
+      "amountToPay": "Amount to Pay:"
+    }
+  },
+  "enums": {
+    "populationTypes": {
+      "families": "Families",
+      "women_only": "Women Only",
+      "groups": "Groups"
+    },
+    "activityTypes": {
+      "bananas": "Banana Boat",
+      "tubes": "Tubes",
+      "kayaks": "Kayaks"
+    },
+    "paymentMethods": {
+      "creditCard": "Credit Card",
+      "cash": "Cash"
+    }
+  },
+  "cruiseResultCard": {
+    "statusTags": {
+      "exact": "Exact Match",
+      "before": "30 Minutes Before",
+      "after": "30 Minutes After"
+    },
+    "labels": {
+      "cruiseNumber": "Cruise Number:",
+      "participantsInfo_one": "{{count}} participant",
+      "participantsInfo_other": "{{count}} participants"
+    },
+    "buttons": {
+      "selectThisCruise": "Select This Cruise"
+    }
+  },
+  "dropdown": {
+  "selectPlaceholder": "Select..."
+}
+}

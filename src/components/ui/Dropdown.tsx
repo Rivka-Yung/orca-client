@@ -1,5 +1,6 @@
-// src/components/ui/Dropdown.tsx
+// src/components/ui/Dropdown.tsx 
 import React from 'react';
+import { useTranslation } from 'react-i18next'; 
 import './FormControls.css';
 
 interface DropdownProps extends React.SelectHTMLAttributes<HTMLSelectElement> {
@@ -9,11 +10,15 @@ interface DropdownProps extends React.SelectHTMLAttributes<HTMLSelectElement> {
 }
 
 const Dropdown: React.FC<DropdownProps> = ({ label, name, options, error, ...rest }) => {
+ 
+  const { t } = useTranslation();
+
   return (
     <div className="form-group">
       <label htmlFor={name}>{label}</label>
       <select id={name} name={name} {...rest}>
-        <option value="">בחר...</option>
+       
+        <option value="">{t('dropdown.selectPlaceholder')}</option>
         {options.map(option => (
           <option key={option.value} value={option.value}>
             {option.label}
@@ -24,4 +29,5 @@ const Dropdown: React.FC<DropdownProps> = ({ label, name, options, error, ...res
     </div>
   );
 };
+
 export default Dropdown;

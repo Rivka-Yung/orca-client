@@ -1,0 +1,93 @@
+/* src/modules/features/NewOrder/components/CruiseResultCard.css - מעודכן 1:1 לפי פיגמה */
+
+.cruise-card {
+  background-color: var(--background-white);
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid #E9ECEF;
+  /* גבול אפור בהיר מאוד מהפיגמה */
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  position: relative;
+}
+
+.cruise-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0px 8px 16px rgba(17, 34, 62, 0.1);
+  /* צל בהובר מהפיגמה */
+}
+
+/* מצב נבחר - גבול כחול */
+.cruise-card.selected {
+  border-color: var(--brand-accent-blue);
+  box-shadow: 0px 4px 12px rgba(0, 101, 255, 0.15);
+  /* צל כחול עדין מהפיגמה */
+}
+
+/* התגית בפינה השמאלית העליונה */
+.status-tag {
+  position: absolute;
+  top: 16px;
+  /* left: 16px; */
+  inset-inline-end: 16px;
+  padding: 4px 10px;
+  border-radius: 16px;
+  /* תגית עגולה יותר */
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-white);
+}
+
+/* 
+  צבעי התגיות - לקוח ישירות מהפיגמה.
+  הצבעים הקודמים שלי היו סטנדרטיים מדי. אלו הצבעים הנכונים.
+*/
+.tag-exact {
+  background-color: var(--brand-accent-blue);
+}
+
+/* Primary / Dark Blue */
+.tag-before {
+  background-color: #c733d4;
+}
+
+/* Greys / Dark */
+.tag-after {
+  background-color: #0adc3b;
+}
+
+/* Greys / Dark (גם לחצי שעה אחרי) */
+
+
+.card-content {
+  padding-top: 0;
+  /* אין צורך בריווח נוסף */
+}
+
+.card-content p {
+  margin: 0 0 8px 0;
+  color: var(--gray-text-primary);
+}
+
+.card-content .line-1 {
+  font-size: 18px;
+  font-weight: 700;
+  /* Bold */
+  color: var(--brand-primary-dark);
+}
+
+.card-content .line-2 {
+  font-size: 16px;
+  color: var(--gray-text-primary);
+  font-weight: 500;
+}
+
+.card-content .line-2 strong {
+  font-weight: 700;
+  color: var(--brand-primary-dark);
+}
+
+.card-content .line-3 {
+  font-size: 14px;
+  color: var(--gray-text-secondary);
+}

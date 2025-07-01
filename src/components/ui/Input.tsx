@@ -2,9 +2,11 @@
 import React from 'react';
 import './FormControls.css'; // קובץ CSS משותף לכל פקדי הטופס
 
+
 interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   label: string;
   error?: string;
+  
 }
 
 const Input: React.FC<InputProps> = ({ label, name, error, ...rest }) => {
