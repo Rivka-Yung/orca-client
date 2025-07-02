@@ -15,9 +15,13 @@
   "description": "",
   "dependencies": {
     "@babel/runtime": "^7.27.6",
+    "@tanstack/react-table": "^8.21.3",
     "core-js": "^3.43.0",
+    "i18next": "^25.2.1",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "react-dom": "^19.1.0",
+    "react-i18next": "^15.5.3",
+    "socket.io-client": "^4.8.1"
   },
   "devDependencies": {
     "@babel/core": "^7.27.4",
@@ -27,6 +31,7 @@
     "@babel/preset-typescript": "^7.27.1",
     "@types/react": "^19.1.6",
     "@types/react-dom": "^19.1.6",
+    "@types/react-i18next": "^7.8.3",
     "@typescript-eslint/eslint-plugin": "^8.33.1",
     "@typescript-eslint/parser": "^8.33.1",
     "babel-loader": "^10.0.0",

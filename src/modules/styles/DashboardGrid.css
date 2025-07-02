@@ -1,0 +1,137 @@
+.dashboard-grid-wrapper {
+  direction: rtl;
+  overflow-x: auto; /* גלילה אופקית */
+  padding: 1rem;
+  -webkit-overflow-scrolling: touch; /* גלילה חלקה באייפון */
+}
+
+/* מכיל את כל השורות כולל כותרת */
+.dashboard-grid-table {
+  display: flex;
+  flex-direction: column;
+  min-width: max-content; /* חשוב מאוד כדי לא לחתוך עמודות */
+  gap: 12px;
+  
+}
+
+/* שורה אחת - כותרת או תוכן */
+.dashboard-grid-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(180px, 1fr);
+  gap: 12px;
+  
+}
+
+/* שורת כותרת */
+.dashboard-grid-header {
+  font-family: 'Heebo', 'Assistant', sans-serif;
+  font-weight: 600;
+  font-size: 20px;
+ 
+}
+
+/* תא כותרת */
+.header-cell {
+  background-color: #003E7E;
+  color: white;
+  text-align: center;
+  padding: 16px;
+  border-radius: 12px 12px 0 0;
+  white-space: nowrap;
+}
+
+/* תא תוכן */
+.data-cell {
+  background-color: #f5f5f5;
+  font-family: 'Assistant', sans-serif;
+  font-size: 14px;
+  text-align: right;
+  padding: 12px;
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  white-space: normal;
+}
+
+/* Scrollbar מותאם אישית */
+.dashboard-grid-wrapper::-webkit-scrollbar {
+  height: 8px;
+}
+.dashboard-grid-wrapper::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 4px;
+}
+
+@media (max-width: 768px) {
+  /* טבלה - תאים */
+  .dashboard-grid-row {
+    grid-auto-columns: minmax(80px, 1fr);
+    gap: 6px;
+  }
+  .header-cell, .data-cell {
+    font-size: 10px;
+    padding: 6px 8px;
+    min-height: 30px;  /* גובה מינימום */
+    line-height: 1.2;
+  }
+  .dashboard-grid-wrapper {
+    padding: 0.5rem;
+  }
+  
+  /* sail-item */
+  .sail-item {
+    padding: 10px;
+    font-size: 12px;
+    border-radius: 12px;
+    margin: 6px;
+  }
+  .departure-time {
+    font-size: 16px;
+  }
+  .phone-text {
+    font-size: 11px;
+    padding: 3px 8px;
+  }
+  .add-button {
+    width: 24px;
+    height: 24px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  /* טבלה - תאים */
+  .dashboard-grid-row {
+    grid-auto-columns: minmax(60px, 1fr);
+    gap: 4px;
+  }
+  .header-cell, .data-cell {
+    font-size: 8px;
+    padding: 4px 6px;
+    min-height: 24px;
+    line-height: 1.1;
+  }
+  .dashboard-grid-wrapper {
+    padding: 0.25rem;
+  }
+
+  /* sail-item */
+  .sail-item {
+    padding: 8px;
+    font-size: 10px;
+    border-radius: 10px;
+    margin: 4px;
+  }
+  .departure-time {
+    font-size: 14px;
+  }
+  .phone-text {
+    font-size: 9px;
+    padding: 2px 6px;
+  }
+  .add-button {
+    width: 20px;
+    height: 20px;
+    font-size: 14px;
+  }
+}

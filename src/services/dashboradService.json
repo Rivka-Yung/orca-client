@@ -1,0 +1,176 @@
+
+{
+  
+  "boats": [
+
+
+
+    {
+      "boat_id": 1,
+      "boat_name": "טיל כחול (שער א)",
+      "sails": [
+        {
+          "sail_id": 101,
+          "planned_start_time": "20:00",
+                    "status":"הסירה הבאה בתור",
+          "population_type": "נשים בלבד",
+          "is_private_group": false,
+          "main_activity": "בננות",
+          "requires_orca_escort_2": false,
+          "notes": "אין הערות",
+          "bookings": [
+            {
+              "booking_id": 201,
+              "customer_name": "אהרון אברמוביץ",
+              "customer_phone": "050-1234567",
+              "num_people_sail": 6,
+              "num_people_activity": 6,
+            
+              "is_phone_booking": false
+            }
+          ]
+        }
+       ,
+        {
+          "sail_id": 102,
+          "planned_start_time": "14:00",
+                    "status": "טרם יצאה",
+          "population_type": "נשים בלבד",
+          "is_private_group": false,
+          "main_activity": "בננות",
+          "requires_orca_escort_2": true,
+          "notes": "",
+          "bookings": [
+            {
+              "booking_id": 202,
+              "customer_name": "אהרון אברמוביץ",
+              "customer_phone": "050-1234567",
+              "num_people_sail": 6,
+              "num_people_activity": 6,
+            
+              "is_phone_booking": true
+            }
+          ]
+        }
+       
+      ]
+    }
+   ,
+    {
+      "boat_id": 2,
+      "boat_name": "טייפון  (שער ב)",
+      "sails": [
+        {
+          "sail_id": 103,
+          "planned_start_time": "10:30",
+                    "status": "הסירה הבאה בתור",
+          "population_type": "נשים בלבד",
+          "is_private_group": false,
+          "main_activity": "בננות",
+          "requires_orca_escort_2": true,
+          "notes": "",
+          "bookings": [
+            {
+              "booking_id": 203,
+              "customer_name": "אהרון אברמוביץ",
+              "customer_phone": "050-1234567",
+              "num_people_sail": 6,
+              "num_people_activity": 6,
+            
+              "is_phone_booking": false
+            }
+          ]
+        }
+       
+      ]
+    }
+   ,
+    {
+      "boat_id": 3,
+      "boat_name": " קמקיזה (שער ג)",
+      "sails": [
+        {
+          "sail_id": 104,
+          "planned_start_time": "10:30",
+                    "status": "יצאה",
+          "population_type": "נשים בלבד",
+          "is_private_group": false,
+          "main_activity": "בננות",
+          "requires_orca_escort_2": true,
+          "notes": "",
+          "bookings": [
+            {
+              "booking_id": 204,
+              "customer_name": "אהרון אברמוביץ",
+              "customer_phone": "050-1234567",
+              "num_people_sail": 6,
+              "num_people_activity": 6,
+            
+              "is_phone_booking": false
+            }
+          ]
+        }
+       
+      ]
+    }
+   ,
+    {
+      "boat_id": 4,
+      "boat_name": " טורפדו (שער ד)",
+      "sails": [
+        {
+          "sail_id": 105,
+          "planned_start_time": "10:30",
+                    "status": "הזמנה באיחור",
+          "population_type": "נשים בלבד",
+          "is_private_group": false,
+          "main_activity": "בננות",
+          "requires_orca_escort_2": true,
+          "notes": "",
+          "bookings": [
+            {
+              "booking_id": 205,
+              "customer_name": "אהרון אברמוביץ",
+              "customer_phone": "050-1234567",
+              "num_people_sail": 6,
+              "num_people_activity": 6,
+            
+              "is_phone_booking": false
+            }
+          ]
+        }
+       
+      ]
+    }
+   ,
+    {
+      "boat_id": 5,
+      "boat_name": " לוי ( אופציונלי)",
+      "sails": [
+        {
+          "sail_id": 106,
+          "planned_start_time": "19:00",
+                    "status": "יצאה",
+          "population_type": "נשים בלבד",
+          "is_private_group": false,
+          "main_activity": "בננות",
+          "requires_orca_escort_2": true,
+          "notes": "",
+          "bookings": [
+            {
+              "booking_id": 206,
+              "customer_name": "אהרון אברמוביץ",
+              "customer_phone": "050-1234567",
+              "num_people_sail": 6,
+              "num_people_activity": 4,
+            
+              "is_phone_booking": false
+            }
+          ]
+        }
+       
+      ]
+    }
+   
+  ]
+}
