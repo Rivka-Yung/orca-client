@@ -1,14 +1,13 @@
 import React from 'react';
-// import logo from './logo.svg';
-import './App.css';
-import UserList from './component/UserList'; // התאם את הנתיב אם צריך
 
-function App() {
+
+const App: React.FC = () => {
   return (
-    <>
-    <UserList />
-    </>
+    <div>
+      <h1>Hi :)</h1>
+    </div>
   );
-}
+};
 
 export default App;
+
