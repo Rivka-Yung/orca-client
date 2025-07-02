@@ -1,17 +1,7 @@
-# 🐋 Orca Client - React TypeScript User Management
+#🐋 orca-client
 
 ## 📋 Description
-A React application with modular architecture, built with TypeScript, Webpack, and Babel for advanced and efficient development. Provides user management features through a clean, service-based architecture with configurable API integration, error handling, and TypeScript interfaces for type safety.
-
-## 🌟 Features
-
-- User listing with TypeScript interface definitions
-- Axios-based HTTP service layer
-- Comprehensive error handling and logging
-- Environment-based API configuration
-- Loading and error states management
-- Modular architecture for scalable development
-- Multi-language support with i18n
+A React application with modular architecture, built with TypeScript, Webpack, and Babel for advanced and efficient development.
 
 ## 🏗️ Architecture and Folder Structure
 
@@ -22,13 +12,12 @@ A React application with modular architecture, built with TypeScript, Webpack, a
 ├── src/                   # Application source code
 │   ├── assets/            # Images and icons
 │   ├── components/        # Reusable UI components (without logic)
-│   │   └── UserList.tsx   # User listing component
 │   ├── modules/           # Core code organized by features
 │   │   ├── pages/         # View pages with minimal logic
 │   │   └── features/      # Feature logic and state (Redux, Hooks, etc.)
 │   ├── services/          # API calls and business logic
 │   │   ├── errorLogger.ts # Error handling utilities
-│   │   └── httpService.ts # HTTP service layer
+│   │   └── httpService.ts # HTTP service layer with Axios
 │   ├── config/            # Configuration files
 │   │   └── apiConfig.ts   # API configuration
 │   ├── App.tsx            # Main application component
@@ -58,7 +47,6 @@ Includes graphic assets such as:
 
 ### 📁 src/components/
 General display components **without business logic**:
-- **UserList.tsx** - User listing component with TypeScript interfaces
 - Buttons, forms, modals
 - Reusable UI components
 - Focus on presentation only
@@ -79,8 +67,8 @@ General display components **without business logic**:
 
 ### 📁 src/services/
 - **API calls** and HTTP requests with Axios
-- **errorLogger.ts** - Comprehensive error handling utilities
 - **httpService.ts** - HTTP service layer with interceptors
+- **errorLogger.ts** - Error handling and logging utilities
 - **General business logic**
 - **Data management** and storage
 - Services shared across the entire application
@@ -93,17 +81,14 @@ General display components **without business logic**:
 
 ### Core Technologies
 - **React 19** - UI library with the latest features
-- **React DOM 19** - DOM rendering
 - **TypeScript 5.8** - Type-safe and professional development
 - **Webpack 5** - Advanced bundling with Asset Modules
-- **Axios 1.9** - HTTP client for API requests
+- **Axios** - HTTP client for API requests
 
 ### Development Tools
 - **Babel** - Modern code transpilation
 - **ESLint** - Code quality checking and consistency
 - **Webpack Dev Server** - Development with Hot Reload
-- **@testing-library/react 16.3** - Testing utilities
-- **@testing-library/jest-dom 6.6** - Additional Jest matchers
 
 ### Build Configuration
 - **Source Maps** - Easy debugging in development environment
@@ -118,9 +103,9 @@ General display components **without business logic**:
 
 ### Installation
 ```bash
-# Clone the repository
+# Clone the project
 git clone <repository-url>
-cd orca-client
+cd client
 
 # Install dependencies
 npm install
@@ -138,8 +123,6 @@ REACT_APP_API_TIMEOUT=60000
 Default values are provided if environment variables are not set:
 - Base URL: http://localhost:8080
 - Timeout: 60000ms
-
-## 🎮 Usage
 
 ### Running the Project
 
@@ -159,12 +142,6 @@ npm run build
 - Performs minification and file bundling
 - Ready for server deployment
 
-#### Testing
-```bash
-npm test
-```
-- Launches the test runner in interactive watch mode
-
 #### Code Quality Check
 ```bash
 # ESLint - code checking
@@ -174,31 +151,6 @@ npm run lint
 npm run typecheck
 ```
 
-#### Advanced Scripts
-```bash
-# Eject from Create React App (use with caution)
-npm run eject
-```
-
-## 📦 Dependencies
-
-### Main Dependencies
-- **react**: ^19.1.0 - Core UI library
-- **react-dom**: ^19.1.0 - DOM rendering
-- **axios**: ^1.9.0 - HTTP client
-- **typescript**: ^4.9.5 - TypeScript compiler
-
-### Development Dependencies
-- **@testing-library/react**: ^16.3.0 - Testing utilities
-- **@testing-library/jest-dom**: ^6.6.3 - Additional Jest matchers
-- **@types/react**: ^19.1.8 - React TypeScript definitions
-- **@types/node**: ^16.18.126 - Node.js TypeScript definitions
-- **@babel/** - Code transpilation tools
-- **@typescript-eslint/** - ESLint for TypeScript
-- **webpack/** - Build and development tools
-
-For a complete list of dependencies, see `package.json`.
-
 ## 🔧 Advanced Configuration
 
 ### Path Aliases
@@ -207,7 +159,6 @@ The project is configured with shortcuts for convenient imports:
 import Button from '@components/Button';
 import { userService } from '@services/userService';
 import HomePage from '@modules/pages/HomePage';
-import UserList from '@components/UserList';
 ```
 
 ### ESLint Configuration
@@ -221,14 +172,32 @@ import UserList from '@components/UserList';
 - **Asset Optimization** - Image compression and caching
 - **Development Server** - Advanced development server
 
-## 🛡️ Error Handling
+## 🌐 HTTP Service & Error Handling
 
-The application includes a robust error handling system with:
-- Axios interceptors for API errors
-- Custom error processing through errorLogger service
-- Automatic logout handling for authentication errors
+### Axios Integration
+- Centralized HTTP service layer through `httpService.ts`
+- Request/response interceptors for consistent API communication
+- Automatic error handling and logging
+- Configurable timeout and base URL settings
+
+### Error Management
+- **errorLogger.ts** - Comprehensive error logging system
+- Automatic error processing and reporting
 - Loading and error state management in components
-- Comprehensive error logging and reporting
+
+## 📦 Dependency Management
+
+### Dependencies (Production)
+- **react** - Core UI library
+- **react-dom** - DOM rendering
+- **axios** - HTTP client for API requests
+
+### DevDependencies (Development)
+- **@babel/** - Code transpilation
+- **@types/** - TypeScript definitions
+- **@typescript-eslint/** - ESLint for TypeScript  
+- **webpack/** - Build and development tools
+- **typescript** - TypeScript compiler
 
 ## 🎯 Continued Development
 
@@ -243,8 +212,8 @@ The application includes a robust error handling system with:
 - Split large components into smaller ones
 - Maintain separation between UI and logic
 - Write code with accessibility in mind
-- Follow the service-based architecture pattern
 - Implement proper error handling for all API calls
+- Use the centralized HTTP service for all API communications
 
 ## 🐛 Common Troubleshooting
 
@@ -269,19 +238,6 @@ npm run lint -- --fix
 ```
 
 ### API Connection Issues
-- Check environment variables in `.env` file
-- Verify API base URL configuration
-- Check network connectivity and CORS settings
-
----
-
-## 📄 Available Scripts Summary
-
-| Script | Description |
-|--------|-------------|
-| `npm start` | Runs the app in development mode |
-| `npm test` | Launches the test runner |
-| `npm run build` | Builds the app for production |
-| `npm run eject` | Ejects from Create React App |
-| `npm run lint` | Checks code quality with ESLint |
-| `npm run typecheck` | Validates TypeScript types |
+- Check environment variables configuration
+- Verify API base URL and timeout settings
+- Review error logs in browser console
