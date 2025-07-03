@@ -12,6 +12,10 @@
   direction: rtl;
   display: flex;
   flex-direction: column;
+
+
+  text-align: start; /* מתיישר אוטומטית לימין ב-RTL ולשמאל ב-LTR */
+  direction: inherit;
 }
 
 
@@ -106,6 +110,8 @@
   font-weight: bold;
   cursor: pointer;
   text-decoration: underline;
+  justify-content: flex-start;
+    gap: 4px;
 }
 
 .customer-name:hover {

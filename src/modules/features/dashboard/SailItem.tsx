@@ -1,8 +1,10 @@
 import { useTranslation } from 'react-i18next';
+
+
 import './SailItem.css';
 import { Sail, Booking } from './types'; 
 
-
+import {populationMap,activityMap} from './translationMaps';
 
 
 // הגדרנו את ה-props של הקומפוננטה
@@ -15,7 +17,10 @@ interface SailItemProps {
 
 // 2. החלפת 'any' בטיפוס שהגדרנו
 const SailItem = ({ sail }: SailItemProps) => {
-  const { t } = useTranslation();
+  // const { t } = useTranslation();
+
+  const { t, i18n } = useTranslation();
+const isRtl = i18n.dir() === 'rtl';
 
   // הלוגיקה כאן נשארת זהה לחלוטין
   const getStatusClass = (status: string) => {
@@ -39,27 +44,35 @@ const SailItem = ({ sail }: SailItemProps) => {
     alert(`${customerName}\nטלפון: ${customerPhone}`);
   };
 
+
+
+
   const getTotalParticipants = () => {
-    if (!sail?.bookings) return { breakdown: '', total: 0 };
+  if (!sail?.bookings) return { breakdown: '', total: 0 };
 
-    let totalSail = 0;
-    let totalActivity = 0;
-    
-    // 3. החלפת 'any' בטיפוס Booking
-    sail.bookings.forEach((booking: Booking) => {
-      totalSail += booking.num_people_sail || 0;
-      totalActivity += booking.num_people_activity || 0;
-    });
+  let totalSail = 0;
+  let totalActivity = 0;
 
-    const parts = [];
-    if (totalActivity > 0) parts.push(`${totalActivity} ${sail.main_activity}`);
-    if (totalSail > 0) parts.push(`${totalSail} סירה`);
+  sail.bookings.forEach((booking: Booking) => {
+    totalSail += booking.num_people_sail || 0;
+    totalActivity += booking.num_people_activity || 0;
+  });
 
-    return {
-      total: totalSail + totalActivity,
-      breakdown: parts.join(', ')
-    };
+  const parts = [];
+  const activityKey = activityMap[sail.main_activity]; // ממפה את הפעילות
+  if (totalActivity > 0 && activityKey) {
+    parts.push(`${totalActivity} ${t(`enums.activityTypes.${activityKey}`)}`);
+  }
+  if (totalSail > 0) {
+    parts.push(`${totalSail} ${t('grid.columnBoat')}`); // במקום לכתוב "סירה"
+  }
+
+  return {
+    total: totalSail + totalActivity,
+    breakdown: parts.join(', ')
   };
+};
+ 
 
   const hasPhoneBooking = sail?.bookings?.some((booking: Booking) => booking.is_phone_booking);
   const statusClass = getStatusClass(sail?.status || ''); // הוספנו fallback למקרה ש-sail.status לא קיים
@@ -86,7 +99,9 @@ const SailItem = ({ sail }: SailItemProps) => {
   }
 
    return (
-    <div className={`sail-item ${statusClass}`}>
+    <div className={`sail-item ${statusClass}`} dir={isRtl ? 'rtl' : 'ltr'}>
+
+    {/* <div className={`sail-item ${statusClass}`}> */}
       <div className="top-row">
         <button className="add-button" onClick={handleAddBooking} aria-label={t('sail.addBooking')}>+</button>
         {hasPhoneBooking && <div className="phone-text" aria-label={t('sail.phoneBooking')}>{t('sail.phoneBooking')}</div>}
@@ -108,7 +123,9 @@ const SailItem = ({ sail }: SailItemProps) => {
               {t('sail.customerName')}: {booking.customer_name}
             </div>
             <div className="participant-count">
-              שיט: {booking.num_people_activity || 0} {sail.main_activity}, {booking.num_people_sail || 0} סירה
+              {/* שיט: {booking.num_people_activity || 0} {sail.main_activity}, {booking.num_people_sail || 0} סירה */}
+              {t('sail.total')}: {booking.num_people_activity || 0} {t(`enums.activityTypes.${activityMap[sail.main_activity]}`)}, {booking.num_people_sail || 0} {t('grid.columnBoat')}
+
             </div>
             <hr className="divider" aria-hidden="true" />
           </div>
@@ -124,7 +141,9 @@ const SailItem = ({ sail }: SailItemProps) => {
           {t('sail.total')}: {participantsSummary.breakdown}
         </div>
         <div className="population-summary" aria-label={`${t('sail.populationType')}: ${sail.population_type}`}>
-          {t('sail.populationType')}: {sail.population_type}
+          {/* {t('sail.populationType')}: {sail.population_type} */}
+          {t('sail.populationType')}: {t(`enums.populationTypes.${populationMap[sail.population_type]}`)}
+
         </div>
       </div>
       <div className="orca-escort-placeholder">

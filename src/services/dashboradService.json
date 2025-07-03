@@ -11,7 +11,7 @@
       "sails": [
         {
           "sail_id": 101,
-          "planned_start_time": "12:30",
+          "planned_start_time": "18:30",
                     "status":"הסירה הבאה בתור",
           "population_type": "נשים בלבד",
           "is_private_group": false,

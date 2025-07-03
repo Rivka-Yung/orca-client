@@ -48,7 +48,8 @@ const DashboardGrid: React.FC = () => {
   const columns = React.useMemo(() => 
     data.boats.map((boat: Boat) => ({
       id: String(boat.boat_id),
-      header: () => boat.boat_name,
+      // header: () => boat.boat_name,
+      header: () => t(`boats.${boat.boat_id}`),
       cell: () => null, 
     })), 
     [data.boats] // התלות היא במערך הסירות
