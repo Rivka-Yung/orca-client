@@ -1,3 +1,49 @@
+# Orca Dashboard Client
+
+This project is a React-based dashboard for managing and viewing sailing schedules and bookings. It supports multiple languages (Hebrew, English, Arabic) and displays a grid of boats and their scheduled sails, with detailed booking information for each sail.
+
+
+- **DashboardGrid**: Displays a table/grid of boats (columns) and time slots (rows). Each cell shows the sail scheduled for that boat and time, or allows adding a new sail/booking.
+- **SailItem**: Represents the details of a single sail, including bookings, participants, notes, and status (e.g., "Next", "At Sea", "Expired"). Allows adding bookings and viewing customer details.
+- **LanguageSelector**: Lets users switch the app language and updates the UI direction (RTL/LTR) accordingly.
+- **i18n**: Internationalization is handled with `react-i18next` and JSON translation files.
+
+
+
+orca-client/
+│
+├── src/
+│   ├── App.tsx
+│   ├── i18n.ts
+│   ├── index.tsx
+│   ├── components/
+│   │   ├── LanguageSelector.tsx
+│   │   ├── SailItem.tsx
+│   │   ├── SailItem.css
+│   │   └── StyleProvider/
+│   │       └── StyleProvider.tsx
+│   ├── locales/
+│   │   ├── ar.json
+│   │   ├── en.json
+│   │   └── he.json
+│   ├── modules/
+│   │   ├── features/
+│   │   ├── pages/
+│   │   │   └── DashboardGrid.tsx
+│   │   └── styles/
+│   │       └── DashboardGrid.css
+│   ├── pages/
+│   └── services/
+│       └── dashboradService.json
+│
+├── index.html
+├── package.json
+├── tsconfig.json
+├── webpack.config.js
+├── .babelrc
+├── .gitignore
+└── README.md
+
 Multi-Language Support (i18n) – Orca Client
 
 Overview

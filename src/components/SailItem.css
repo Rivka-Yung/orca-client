@@ -20,9 +20,9 @@
 
 
 
-.status-at-sea { background-color: #BBDDFD; }      /* תכלת */
-.status-next { background-color: #F9647A;  }  /* ורוד */
-.status-expired { background-color: #de1616; } /* אדום */
+.status-at-sea { background-color: #AFCFEE; }      /* תכלת */
+.status-next { background-color: #D6BFFF ;  }  /* ורוד */
+.status-expired { background-color: #FF3342 ; } /* אדום */
 .status-pending { background-color: #FFFFFF; }     /* לבן */
 
 
@@ -47,7 +47,7 @@
   height: 28px;
   border-radius: 50%;
   border: none;
-  background-color: #007bff;
+  background-color: #0080FF;
   color: white;
   font-size: 18px;
   font-weight: bold;
@@ -87,7 +87,7 @@
 /* קו הפרדה */
 .divider {
   border: 0;
-  border-top: 1px solid #E0E2EC;
+  border-top: 1px solid #F3F7FD;
   margin: 8px 0;
 }
 
@@ -129,26 +129,22 @@
 
 /* אליפסה תחתונה */
 .footer-box {
-  background-color: transparent; /* במקום לבן */
-  border: 1px solid #474141;
+  background-color: transparent; 
+  border: 1px solid #4D5875;
   border-radius: 24px;
   padding: 6px 12px;
   text-align: center;
   margin-top: auto;
 }
 
-.participants-summary {
-  font-size: 18px;
-  font-weight: bold;
-  margin-bottom: 4px;
-  color: #000;
+/* סיכום אוכלוסיה וסיכום משתתפים */
+.population-summary ,.participants-summary {
+  font-size: 14px;     
+  font-weight: bold;   
+  color: #000;         
+  margin-bottom: 4px;  
 }
 
-.population-summary {
-  font-size: 15px;
-  font-weight: 500;
-  color: #333;
-}
 
 /* מספר 2 מתחת לאליפסה */
 .orca-escort-text {
@@ -171,19 +167,19 @@
 .orca-escort-text {
   font-size: 14px;
   font-weight: bold;
-  color: black;
+  color: #101921;
 }
 
 .create-new-sail {
   margin-top: 24px;
   align-self: center;
   padding: 2px 25px;
-  border: 2px solid black;
+  border: 2px solid #101921;
   border-radius: 999px;
   font-weight: bold;
   background-color: white;
   cursor: pointer;
-  color: black;
+  color: #101921;
   transition: 0.2s ease;
 }
 
