@@ -108,5 +108,22 @@
     },
     "dropdown": {
         "selectPlaceholder": "Select..."
+    },
+    "grid": {
+        "tableLabel": "Sails status table by time and boats",
+        "columnBoat": "Boat",
+        "rowTime": "Row for time"
+    },
+    "sail": {
+        "addBooking": "Add booking to sail",
+        "createNew": "Create new sail",
+        "phoneBooking": "Phone booking",
+        "departureTime": "Departure time",
+        "notes": "Sail notes",
+        "total": "Total",
+        "populationType": "Customer type",
+        "numberTwo": "*Number 2",
+        "customerName": "Name",
+        "clickForDetails": "Click for details"
     }
 }

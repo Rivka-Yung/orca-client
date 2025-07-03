@@ -16,6 +16,7 @@
   "description": "",
   "dependencies": {
     "@babel/runtime": "^7.27.6",
+    "@tanstack/react-table": "^8.21.3",
     "axios": "^1.9.0",
     "core-js": "^3.43.0",
     "i18next": "^25.3.0",

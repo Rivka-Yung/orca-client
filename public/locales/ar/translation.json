@@ -108,5 +108,22 @@
     },
     "dropdown": {
         "selectPlaceholder": "اختر..."
+    },
+    "grid": {
+        "tableLabel": "جدول حالة الإبحار حسب الوقت والقوارب",
+        "columnBoat": "قارب",
+        "rowTime": "صف للوقت"
+    },
+    "sail": {
+        "addBooking": "إضافة حجز للإبحار",
+        "createNew": "إنشاء إبحار جديد",
+        "phoneBooking": "حجز هاتفي",
+        "departureTime": "وقت المغادرة",
+        "notes": "ملاحظات الإبحار",
+        "total": "الإجمالي",
+        "populationType": "نوع العميل",
+        "numberTwo": "*رقم 2",
+        "customerName": "الاسم",
+        "clickForDetails": "انقر للتفاصيل"
     }
 }

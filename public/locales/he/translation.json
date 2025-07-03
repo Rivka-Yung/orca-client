@@ -107,5 +107,23 @@
     },
     "dropdown": {
         "selectPlaceholder": "בחר..."
+    },
+   
+    "grid": {
+        "tableLabel": "טבלת מצב שיוטים לפי שעות וסירות",
+        "columnBoat": "סירה",
+        "rowTime": "שורה לשעה"
+    },
+    "sail": {
+        "addBooking": "הוספת הזמנה לשיוט",
+        "createNew": "צור שיוט חדש",
+        "phoneBooking": "הזמנה טלפונית",
+        "departureTime": "שעת יציאת סירה",
+        "notes": "הערות לשיוט",
+        "total": "סה\"כ",
+        "populationType": "סוג לקוח",
+        "numberTwo": "*מספר 2",
+        "customerName": "שם",
+        "clickForDetails": "לחץ לפרטים"
     }
 }
