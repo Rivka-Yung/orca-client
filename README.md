@@ -9,6 +9,12 @@ A React application with modular architecture, built with TypeScript, Webpack, a
 ├── node_modules/           # Third-party libraries (created automatically)
 ├── public/                 # Static files accessible directly from browser
 │   └── locales/           # Translation files for multi-language support
+│       ├── en/            # English translations
+│       │   └── translation.json
+│       ├── he/            # Hebrew translations
+│       │   └── translation.json
+│       └── ar/            # Arabic translations
+│           └── translation.json
 ├── src/                   # Application source code
 │   ├── assets/            # Images and icons
 │   ├── components/        # Reusable UI components (without logic)
@@ -76,6 +82,61 @@ General display components **without business logic**:
 ### 📁 src/config/
 - **apiConfig.ts** - API configuration with environment variables
 - Application configuration settings
+
+## 🌐 Internationalization (i18n) Support
+
+### Translation Structure
+The application supports multiple languages through structured translation files located in:
+```
+public/locales/<lang>/translation.json
+```
+
+### Supported Languages
+- **en** - English
+- **he** - Hebrew (עברית)
+- **ar** - Arabic (العربية)
+
+### Translation File Format
+Each translation file follows a consistent JSON structure:
+```json
+{
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "download": "Download"
+  },
+  "forms": {
+    "submit": "Submit",
+    "reset": "Reset"
+  }
+}
+```
+
+### Translation Management Rules
+- **Consistent Structure**: All language files must contain identical sections and keys
+- **Adding Keys**: New keys must be added to every language file simultaneously
+- **Flat Hierarchy**: Only two levels allowed - section → key → value
+- **Plain Text Only**: Values must contain only plain text without HTML or code
+- **File Validation**: Missing keys trigger fallback to default language
+- **Version Control**: All translation changes must be committed
+
+### Example Translation Workflow
+When adding a new translation:
+1. Add the key to all language files under the same section
+2. Provide appropriate translations for each language
+3. Commit all changes to version control
+
+Example for "Download" button:
+```json
+// English (en/translation.json)
+"download": "Download"
+
+// Hebrew (he/translation.json)  
+"download": "הורד"
+
+// Arabic (ar/translation.json)
+"download": "تنزيل"
+```
 
 ## 🛠️ Technologies and Tools
 
@@ -214,6 +275,7 @@ import HomePage from '@modules/pages/HomePage';
 - Write code with accessibility in mind
 - Implement proper error handling for all API calls
 - Use the centralized HTTP service for all API communications
+- Follow translation management rules for consistent internationalization
 
 ## 🐛 Common Troubleshooting
 
@@ -241,3 +303,8 @@ npm run lint -- --fix
 - Check environment variables configuration
 - Verify API base URL and timeout settings
 - Review error logs in browser console
+
+### Translation Issues
+- Verify all language files have consistent structure
+- Check for missing keys in translation files
+- Ensure JSON format is valid across all language files
