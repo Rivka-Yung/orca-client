@@ -189,7 +189,7 @@
 }
 
 
-@@media (max-width: 768px) {
+@media (max-width: 768px) {
   .sail-item {
     padding: 8px 10px;      /* פחות padding */
     font-size: 12px;        /* טקסט קטן יותר */

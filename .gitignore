@@ -9,22 +9,7 @@ dist/
 Thumbs.db
 
 *.log
-.env
-.env.*
+.env*
 .vscode/
 .idea/
 coverage/
-
-
-package-lock.json
-#README.md
-
-# Ignore CSS files not required for production
-src/App.css
-src/App.styles.css
-src/LanguageSelector.css
-src/index.css
-
-# Ignore test/demo pages
-src/pages/TestPage.tsx
-src/pages/SecondTestPage.jsx

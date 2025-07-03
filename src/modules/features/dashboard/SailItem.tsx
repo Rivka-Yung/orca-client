@@ -1,22 +1,32 @@
 import { useTranslation } from 'react-i18next';
-
 import './SailItem.css';
+import { Sail, Booking } from './types'; 
 
-const SailItem = ({ sail }: any) => {
+
+
+
+// הגדרנו את ה-props של הקומפוננטה
+interface SailItemProps {
+  sail?: Sail; // ה-prop הוא אופציונלי, בדיוק כמו בקוד המקורי
+}
+
+// ==================== סוף התיקון ====================
+
+
+// 2. החלפת 'any' בטיפוס שהגדרנו
+const SailItem = ({ sail }: SailItemProps) => {
   const { t } = useTranslation();
 
-
-
+  // הלוגיקה כאן נשארת זהה לחלוטין
   const getStatusClass = (status: string) => {
     switch (status) {
-      case 'יצאה': return 'status-at-sea';         // תכלת
-      case 'הסירה הבאה בתור': return 'status-next';     // ורוד
-      case 'הזמנה באיחור': return 'status-expired';  // אדום
-      case 'טרם יצאה': return 'status-pending';          // לבן
+      case 'יצאה': return 'status-at-sea';
+      case 'הסירה הבאה בתור': return 'status-next';
+      case 'הזמנה באיחור': return 'status-expired';
+      case 'טרם יצאה': return 'status-pending';
       default: return 'status-pending';
     }
   };
-
 
   const handleAddBooking = () => {
     console.log('+');
@@ -27,20 +37,16 @@ const SailItem = ({ sail }: any) => {
 
   const handleCustomerClick = (customerName: string, customerPhone: string) => {
     alert(`${customerName}\nטלפון: ${customerPhone}`);
-
   };
-
-
-
-
 
   const getTotalParticipants = () => {
     if (!sail?.bookings) return { breakdown: '', total: 0 };
 
     let totalSail = 0;
     let totalActivity = 0;
-
-    sail.bookings.forEach((booking: any) => {
+    
+    // 3. החלפת 'any' בטיפוס Booking
+    sail.bookings.forEach((booking: Booking) => {
       totalSail += booking.num_people_sail || 0;
       totalActivity += booking.num_people_activity || 0;
     });
@@ -55,35 +61,29 @@ const SailItem = ({ sail }: any) => {
     };
   };
 
-
-  const hasPhoneBooking = sail?.bookings?.some((booking: any) => booking.is_phone_booking);
-  const statusClass = getStatusClass(sail?.status);
-
-
-  // console.log('sail.status:', sail?.status);
-
+  const hasPhoneBooking = sail?.bookings?.some((booking: Booking) => booking.is_phone_booking);
+  const statusClass = getStatusClass(sail?.status || ''); // הוספנו fallback למקרה ש-sail.status לא קיים
   const participantsSummary = getTotalParticipants();
 
   if (!sail) {
-
-
     return (
       <div className="sail-item empty">
         <div className="top-row">
-          <button className="add-button" onClick={handleAddBooking} aria-label="הוספת הזמנה לשיוט">+</button>
+          {/* ==================== שינוי כאן ==================== */}
+          <button className="add-button" onClick={handleAddBooking} aria-label={t('sail.addBooking')}>+</button>
         </div>
         <div className="create-new-sail" onClick={handleAddNewBooking}
           onKeyDown={(e) => e.key === 'Enter' && handleAddNewBooking()}
           role="button"
           tabIndex={0}
-          aria-label="צור שיוט חדש">
-          צור שיוט חדש
+          // ==================== שינוי כאן ====================
+          aria-label={t('sail.createNew')}>
+          {/* ==================== שינוי כאן ==================== */}
+          {t('sail.createNew')}
         </div>
       </div>
     );
   }
-
-
 
    return (
     <div className={`sail-item ${statusClass}`}>
@@ -94,7 +94,8 @@ const SailItem = ({ sail }: any) => {
       <div className="departure-time">{t('sail.departureTime')}: {sail.planned_start_time}</div>
       <hr className="divider" aria-hidden="true" />
       <div className="bookings-list" role="region" aria-label={t('sail.bookingList')}>
-        {sail.bookings?.map((booking: any) => (
+        {/* 4. החלפת 'any' בטיפוס Booking גם כאן */}
+        {sail.bookings?.map((booking: Booking) => (
           <div key={booking.booking_id} className="booking-item">
             <div
               className="customer-name"

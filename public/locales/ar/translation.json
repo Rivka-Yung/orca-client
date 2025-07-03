@@ -1,0 +1,129 @@
+{
+    "common": {
+        "fieldIsRequired": "الحقل مطلوب",
+        "invalidPhoneNumber": "رقم الهاتف غير صالح",
+        "valueMustBeAtLeast": "يجب ألا تقل القيمة عن {{value}}",
+        "yes": "نعم"
+    },
+    "page": {
+        "createOrder": {
+            "title": "حجز نشاط"
+        }
+    },
+    "buttons": {
+        "back": "رجوع",
+        "continue": "متابعة",
+        "confirmAndFinish": "تأكيد وإنهاء",
+        "checkAvailability": "التحقق من الرحلات المتاحة",
+        "openNewCruise": "فتح رحلة جديدة",
+        "connectExistingCustomer": "ربط بعميل حالي",
+        "saveNewCustomer": "حفظ عميل جديد",
+        "edit": "تعديل"
+    },
+    "newOrderStepper": {
+        "step1_activity": "اختيار النشاط",
+        "step2_details": "تفاصيل إضافية",
+        "step3_summary": "ملخص"
+    },
+    "step1_activitySelection": {
+        "title": "اختيار النشاط",
+        "labels": {
+            "date": "التاريخ",
+            "time": "الوقت",
+            "populationType": "نوع الفئة",
+            "activityType": "نوع النشاط",
+            "participantsActivity": "المشاركون في النشاط",
+            "participantsBoat": "المشاركون على القارب (اختياري)"
+        },
+        "resultsTitle": "الرحلات المتاحة",
+        "placeholderMessage": "لا توجد رحلات متاحة لعرضها"
+    },
+    "step2_customerDetails": {
+        "customerDetailsTitle": "تفاصيل العميل",
+        "paymentTitle": "الدفع",
+        "labels": {
+            "phone": "رقم الهاتف",
+            "customerName": "اسم العميل",
+            "isPhoneOrder": "طلب هاتفي",
+            "notes": "ملاحظات",
+            "totalAmount": "المبلغ الإجمالي",
+            "finalAmount": "المبلغ النهائي للدفع",
+            "paymentMethod": "طريقة الدفع"
+        },
+        "placeholders": {
+            "orderNotes": "ملاحظات للطلب"
+        },
+        "feedback": {
+            "customerFound": "تم العثور على العميل وتحديث حقل الاسم.",
+            "customerNotFound": "لم يتم العثور على العميل."
+        }
+    },
+    "step3_summary": {
+        "activitySummaryTitle": "ملخص النشاط",
+        "customerDetailsTitle": "تفاصيل العميل",
+        "paymentTitle": "الدفع",
+        "labels": {
+            "activityType": "نوع النشاط:",
+            "date": "التاريخ:",
+            "time": "الوقت:",
+            "participants": "المشاركون:",
+            "customerName": "اسم العميل:",
+            "phone": "الهاتف:",
+            "isPhoneOrder": "طلب هاتفي:",
+            "notes": "ملاحظات:",
+            "paymentMethod": "طريقة الدفع:",
+            "amountToPay": "المبلغ للدفع:"
+        }
+    },
+    "enums": {
+        "populationTypes": {
+            "families": "عائلات",
+            "women_only": "نساء فقط",
+            "groups": "مجموعات"
+        },
+        "activityTypes": {
+            "bananas": "قارب الموز",
+            "tubes": "الأنابيب",
+            "kayaks": "قوارب الكاياك"
+        },
+        "paymentMethods": {
+            "creditCard": "بطاقة ائتمان",
+            "cash": "نقداً"
+        }
+    },
+    "cruiseResultCard": {
+        "statusTags": {
+            "exact": "تطابق تام",
+            "before": "30 دقيقة قبل",
+            "after": "30 دقيقة بعد"
+        },
+        "labels": {
+            "cruiseNumber": "رقم الرحلة:",
+            "participantsInfo_one": "مشارك واحد",
+            "participantsInfo_other": "{{count}} مشاركين"
+        },
+        "buttons": {
+            "selectThisCruise": "اختر هذه الرحلة"
+        }
+    },
+    "dropdown": {
+        "selectPlaceholder": "اختر..."
+    },
+    "grid": {
+        "tableLabel": "جدول حالة الإبحار حسب الوقت والقوارب",
+        "columnBoat": "قارب",
+        "rowTime": "صف للوقت"
+    },
+    "sail": {
+        "addBooking": "إضافة حجز للإبحار",
+        "createNew": "إنشاء إبحار جديد",
+        "phoneBooking": "حجز هاتفي",
+        "departureTime": "وقت المغادرة",
+        "notes": "ملاحظات الإبحار",
+        "total": "الإجمالي",
+        "populationType": "نوع العميل",
+        "numberTwo": "*رقم 2",
+        "customerName": "الاسم",
+        "clickForDetails": "انقر للتفاصيل"
+    }
+}

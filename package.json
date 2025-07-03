@@ -1,6 +1,7 @@
 {
   "name": "orca-project-client",
   "version": "1.0.0",
+  "private": true,
   "main": "src/index.tsx",
   "scripts": {
     "start": "webpack serve --mode development",
@@ -16,12 +17,15 @@
   "dependencies": {
     "@babel/runtime": "^7.27.6",
     "@tanstack/react-table": "^8.21.3",
+    "axios": "^1.9.0",
     "core-js": "^3.43.0",
-    "i18next": "^25.2.1",
+    "i18next": "^25.3.0",
+    "i18next-browser-languagedetector": "^8.2.0",
+    "i18next-http-backend": "^3.0.2",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "react-i18next": "^15.5.3",
-    "socket.io-client": "^4.8.1"
+    "web-vitals": "^2.1.4"
   },
   "devDependencies": {
     "@babel/core": "^7.27.4",
@@ -29,9 +33,14 @@
     "@babel/preset-env": "^7.27.2",
     "@babel/preset-react": "^7.27.1",
     "@babel/preset-typescript": "^7.27.1",
-    "@types/react": "^19.1.6",
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^13.5.0",
+    "@types/jest": "^27.5.2",
+    "@types/node": "^16.18.126",
+    "@types/react": "^19.1.8",
     "@types/react-dom": "^19.1.6",
-    "@types/react-i18next": "^7.8.3",
     "@typescript-eslint/eslint-plugin": "^8.33.1",
     "@typescript-eslint/parser": "^8.33.1",
     "babel-loader": "^10.0.0",
@@ -48,5 +57,17 @@
     "webpack": "^5.99.9",
     "webpack-cli": "^6.0.1",
     "webpack-dev-server": "^5.2.2"
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
   }
 }
