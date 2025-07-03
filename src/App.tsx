@@ -1,11 +1,11 @@
 import React from 'react';
-
+import LanguageSwitcher from '@components/ui/LanguageSwitcher';
 
 const App: React.FC = () => {
   return (
-    <div>
-      <h1>Hi :)</h1>
-    </div>
+
+    <LanguageSwitcher />
+
   );
 };
 
