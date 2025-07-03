@@ -125,5 +125,12 @@
         "numberTwo": "*Number 2",
         "customerName": "Name",
         "clickForDetails": "Click for details"
-    }
+    },
+     "boats": {
+    "1": "Blue Missile (Gate A)",
+    "2": "Typhoon (Gate B)",
+    "3": "Kamikaze (Gate C)",
+    "4": "Torpedo (Gate D)",
+    "5": "Levi (Optional)"
+  }
 }
