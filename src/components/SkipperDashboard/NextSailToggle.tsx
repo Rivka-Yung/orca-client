@@ -1,7 +1,7 @@
 import React from 'react';
 import NextSailCard from './NextSailCard';
 import './BoatCard.css';
-import languageData from '../../../public/locales/language.json';
+import {useTranslation} from 'react-i18next';
 
 type NextSail = {
   departureTime: string;
@@ -18,11 +18,11 @@ type NextSailToggleProps = {
 };
 
 const NextSailToggle: React.FC<NextSailToggleProps> = ({ show, onToggle, nextSail, language = 'he' }) => {
-  const translations = languageData[language].SkipperDashboard;
+const { t } = useTranslation();
   return (
     <div className="toggle-next-sail-wrapper">
       <button className="toggle-next-sail-btn" onClick={onToggle}>
-        {show ? translations.closeNextSail : translations.viewNextSail}
+        {show ? t('SkipperDashboard.closeNextSail') : t('SkipperDashboard.viewNextSail')}
       </button>
 
       {show && <NextSailCard sail={nextSail} language={language} />}

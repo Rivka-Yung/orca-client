@@ -1,0 +1,168 @@
+{
+    "common": {
+        "fieldIsRequired": "שדה חובה",
+        "invalidPhoneNumber": "מספר טלפון לא תקין",
+        "valueMustBeAtLeast": "קטן מ{{value}}",
+        "yes": "כן"
+    },
+    "page": {
+        "createOrder": {
+            "title": "הזמנת פעילות"
+        }
+    },
+    "buttons": {
+        "back": "חזור",
+        "continue": "המשך",
+        "confirmAndFinish": "אשר וסיים",
+        "checkAvailability": "בדוק שיוטים זמינים",
+        "openNewCruise": "פתח שיוט חדש",
+        "connectExistingCustomer": "התחברות ללקוח קיים",
+        "saveNewCustomer": "שמירת לקוח חדש",
+        "edit": "שינוי"
+    },
+    "newOrderStepper": {
+        "step1_activity": "בחירת פעילות",
+        "step2_details": "פרטים נוספים",
+        "step3_summary": "סיכום"
+    },
+    "step1_activitySelection": {
+        "title": "בחירת פעילות",
+        "labels": {
+            "date": "תאריך",
+            "time": "שעה",
+            "populationType": "סוג אוכלוסייה",
+            "activityType": "סוג פעילות",
+            "participantsActivity": "מספר משתתפים בפעילות",
+            "participantsBoat": "משתתפים בסירה (אופציונלי)"
+        },
+        "resultsTitle": "שיוטים זמינים",
+        "placeholderMessage": "אין שיוטים זמינים להצגה"
+    },
+    "step2_customerDetails": {
+        "customerDetailsTitle": "פרטי לקוח",
+        "paymentTitle": "תשלום",
+        "labels": {
+            "phone": "מספר טלפון",
+            "customerName": "שם לקוח",
+            "isPhoneOrder": "הזמנה טלפונית",
+            "notes": "הערות",
+            "totalAmount": "סה״כ לתשלום",
+            "finalAmount": "תשלום סופי",
+            "paymentMethod": "סוג תשלום"
+        },
+        "placeholders": {
+            "orderNotes": "הערות להזמנה"
+        },
+        "feedback": {
+            "customerFound": "הלקוח נמצא ושדה השם עודכן.",
+            "customerNotFound": "לקוח לא נמצא."
+        }
+    },
+    "step3_summary": {
+        "activitySummaryTitle": "סיכום הפעילות",
+        "customerDetailsTitle": "פרטי לקוח",
+        "paymentTitle": "תשלום",
+        "labels": {
+            "activityType": "סוג פעילות:",
+            "date": "תאריך:",
+            "time": "שעה:",
+            "participants": "משתתפים:",
+            "customerName": "שם הלקוח:",
+            "phone": "טלפון:",
+            "isPhoneOrder": "הזמנה טלפונית:",
+            "notes": "הערות:",
+            "paymentMethod": "אמצעי תשלום:",
+            "amountToPay": "סכום לתשלום:"
+        }
+    },
+    "enums": {
+        "populationTypes": {
+            "families": "משפחות",
+            "women_only": "נשים בלבד",
+            "groups": "קבוצות"
+        },
+        "activityTypes": {
+            "bananas": "בננות",
+            "tubes": "אבובים",
+            "kayaks": "קיאקים"
+        },
+        "paymentMethods": {
+            "creditCard": "אשראי",
+            "cash": "מזומן"
+        }
+    },
+    "cruiseResultCard": {
+        "statusTags": {
+            "exact": "מתאים בדיוק",
+            "before": "חצי שעה לפני",
+            "after": "חצי שעה אחרי"
+        },
+        "labels": {
+            "cruiseNumber": "שיוט מספר:",
+            "participantsInfo": "{{count}} משתתפים"
+        },
+        "buttons": {
+            "selectThisCruise": "בחר שיוט זה"
+        }
+    },
+    "dropdown": {
+        "selectPlaceholder": "בחר..."
+    },
+   
+    "grid": {
+        "tableLabel": "טבלת מצב שיוטים לפי שעות וסירות",
+        "columnBoat": "סירה",
+        "rowTime": "שורה לשעה"
+    },
+    "sail": {
+        "addBooking": "הוספת הזמנה לשיוט",
+        "createNew": "צור שיוט חדש",
+        "phoneBooking": "הזמנה טלפונית",
+        "departureTime": "שעת יציאת סירה",
+        "notes": "הערות לשיוט",
+        "total": "סה\"כ",
+        "populationType": "סוג לקוח",
+        "numberTwo": "*מספר 2",
+        "customerName": "שם",
+        "clickForDetails": "לחץ לפרטים"
+    },
+     "boats": {
+    "1": "טיל כחול (שער א)",
+    "2": "טייפון (שער ב)",
+    "3": "קמקיזה (שער ג)",
+    "4": "טורפדו (שער ד)",
+    "5": "לוי (אופציונלי)"
+  },
+    
+    "SkipperDashboard": {
+      "boatInSea": "הסירה בים",
+      "boatWaiting": "הסירה ממתינה לצאת",
+      "escortRequired": "נדרש מלווה",
+      "escortNotRequired": "לא נדרש מלווה",
+      "gate": "שער",
+      "updateExit": "עדכון יציאה",
+      "updateBackBout": "עדכון חזרת סירה",
+      "statusUpdatedDeparted": "הסטטוס עודכן: הסירה יצאה",
+      "statusUpdatedReturned": "הסטטוס עודכן: הסירה חזרה",
+      "noUpcomingSail": "אין שיוט קרוב לסירה",
+      "noUpcomingSails": "אין שיוטים קרובים לסירה",
+      "yes": "כן",
+      "no": "לא",
+      "hourExit": "שעת יציאה",
+      "activityType": "סוג פעילות",
+      "peopleCount": "כמות אנשים",
+      "closeNextSail": "סגור שיוט הבא",
+      "viewNextSail": "לצפייה בשיוט הבא",
+      "typeClient": "סוג לקוח",
+      "sailType": "סוג שיט",
+      "peopleInSail": "אנשים בשייט",
+      "peopleInActivity": "אנשים בפעילות",
+      "sail": "שייט",
+      "tilCachol": "טיל כחול",
+      "bananot": "בננות",
+      "youth": "נוער",
+      "SfinatGali": "ספינת גלי",
+      "nameClient": "תומר לוי",
+      "glishatRuach": "גלישת רוח"
+    }
+  }

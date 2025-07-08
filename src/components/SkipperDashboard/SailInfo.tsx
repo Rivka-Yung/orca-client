@@ -1,6 +1,6 @@
 import React from 'react';
 import './BoatCard.css'; 
-import languageData from '../../../public/locales/language.json';
+import {useTranslation} from 'react-i18next';
 
 type SailInfoProps = {
   departureTime: string;
@@ -19,19 +19,19 @@ const SailInfo: React.FC<SailInfoProps> = ({
   peopleInSail,
   language='he'
 }) => {
-  const translations=languageData[language].SkipperDashboard;
+  const { t } = useTranslation();
   return (
     <div className="sail-info-row">
       <div className="sail-info">
-        <div><strong>{translations.hourExit}: </strong> {departureTime}</div>
-        <div><strong>{translations.typeClient}: </strong> {customerType}</div>
+        <div><strong>{t('SkipperDashboard.hourExit')}: </strong> {departureTime}</div>
+        <div><strong>{t('SkipperDashboard.typeClient')}: </strong> {customerType}</div>
         <div className={`activity-tag ${activityType}`}>
-          <strong>{translations.sailType}: </strong> {activityType}
+          <strong>{t('SkipperDashboard.sailType')}: </strong> {activityType}
         </div>
       </div>
       <div className="people-info">
-        <div><strong>{translations.peopleInActivity}:</strong> {peopleInActivity}</div>
-        <div><strong>{translations.peopleInSail}:</strong> {peopleInSail}</div>
+        <div><strong>{t('SkipperDashboard.peopleInActivity')}:</strong> {peopleInActivity}</div>
+        <div><strong>{t('SkipperDashboard.peopleInSail')}:</strong> {peopleInSail}</div>
       </div>
     </div>
   );

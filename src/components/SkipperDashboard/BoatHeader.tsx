@@ -1,6 +1,6 @@
 import React from 'react';
 import './BoatCard.css'; // תוכל ליצור קובץ CSS נפרד או לשלב עם BoatCard.css
-import languageData from '../../../public/locales/language.json';
+import {useTranslation} from 'react-i18next';
 
 type BoatHeaderProps = {
   boatName: string;
@@ -17,17 +17,17 @@ const BoatHeader: React.FC<BoatHeaderProps> = ({
   requiresEscort,
   language
 }) => {
-  const translations = languageData[language].SkipperDashboard;
-  const statusText = isAtSea ? translations.boatInSea : translations.boatWaiting;
+  const {t} = useTranslation();
+  const statusText = isAtSea ? t('SkipperDashboard.boatInSea') : t('SkipperDashboard.boatWaiting');
   const statusClass = isAtSea ? 'at-sea' : 'waiting';
-  const escortText = requiresEscort ? translations.escortRequired : translations.escortNotRequired;
+  const escortText = requiresEscort ? t('SkipperDashboard.escortRequired'): t('SkipperDashboard.escortNotRequired');
   const escortClass = requiresEscort ? 'escort-required' : 'escort-not-required';
 
   return (
     <div className="boat-card-header">
       <div className="header-title-section">
         <span className="boat-card-title">
-          {boatName} ({translations.gate} {gateNumber})
+          {boatName} ({t('SkipperDashboard.gate')} {gateNumber})
         </span>
         <span className={`boat-card-status ${statusClass}`}>{statusText}</span>
       </div>

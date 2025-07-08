@@ -5,7 +5,10 @@ import BoatHeader from './BoatHeader';
 import SailInfo from './SailInfo';
 import ReservationsList from './ReservationsList';
 import NextSailToggle from './NextSailToggle';
-import languageData from '../../../public/locales/language.json';
+import { useTranslation } from 'react-i18next';
+import SkipperDashboard from './SkipperDashboard';
+
+
 
 type Reservation = {
   name: string;
@@ -30,7 +33,7 @@ type BoatCardProps = {
   customerType: string;
   reservations: Reservation[];
   nextSail?: NextSail | null;
-  language?: 'he' | 'en'|'ar';
+  language?: 'he' | 'en' | 'ar';
 };
 const BoatCard: React.FC<BoatCardProps> = ({
   boatName,
@@ -44,11 +47,11 @@ const BoatCard: React.FC<BoatCardProps> = ({
   customerType,
   reservations = [],
   nextSail = null,
-  language ='he' // Default language is Hebrew
+  language = 'he' // Default language is Hebrew
 
 
 }) => {
-  const translations = languageData[language].SkipperDashboard;
+  const { t } = useTranslation();
   const [showNextSail, setShowNextSail] = useState(false);
   const [showToast, setShowToast] = useState(false);
   const [toastMessage, setToastMessage] = useState('');
@@ -57,7 +60,7 @@ const BoatCard: React.FC<BoatCardProps> = ({
 
   const handleToggleStatus = (newStatus: boolean) => {
     setAtSea(newStatus);
-    const msg = newStatus ? translations.statusUpdatedDeparted : translations.statusUpdatedReturned;
+    const msg = newStatus ? t('SkipperDashboard.statusUpdatedDeparted') : t('SkipperDashboard.statusUpdatedReturned');
     setToastMessage(msg);
     setShowToast(true);
   };

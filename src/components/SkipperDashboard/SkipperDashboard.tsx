@@ -2,33 +2,33 @@ import React from 'react';
 import './SkipperDashboard.css';
 import BoatCard from './BoatCard';
 import NoSailCard from './NoSailCard';
-import languageData from '../../../public/locales/language.json';
+import {useTranslation} from 'react-i18next';
 
 type SkipperDashboardProps = {
   language?: 'he' | 'en'|'ar';
 };
 
 const SkipperDashboard: React.FC<SkipperDashboardProps> = ({ language = 'he' }) => {
-  const translations = languageData[language].SkipperDashboard;
+  const {t} = useTranslation();
   return (
     <div className="skipper-dashboard">
       <BoatCard
-        boatName={translations.tilCachol}
+        boatName={t('SkipperDashboard.tilCachol')}
         gateNumber={1}
         isAtSea={false}
         requiresEscort={true}
         departureTime="10:30"
-        activityType={translations.bananot}
+        activityType={t('SkipperDashboard.bananot')}
         peopleInActivity={8}
         peopleInSail={3}
-        customerType={translations.youth}
+        customerType={t('SkipperDashboard.youth')}
         reservations={[
-          { name: translations.nameClient, sailers: 3, activities: 4 },
-          { name: translations.nameClient, sailers: 0, activities: 2 },
+          { name: t('SkipperDashboard.nameClient'), sailers: 3, activities: 4 },
+          { name: t('SkipperDashboard.nameClient'), sailers: 0, activities: 2 },
         ]}
         nextSail={{
           departureTime: "11:00",
-          activityType: translations.glishatRuach,
+          activityType: t('SkipperDashboard.glishatRuach'),
           requiresEscort: true,
           peopleCount: 5,
         }}
@@ -36,22 +36,22 @@ const SkipperDashboard: React.FC<SkipperDashboardProps> = ({ language = 'he' }) 
 
       />
       <BoatCard
-        boatName={translations.tilCachol}
+        boatName={t('SkipperDashboard.tilCachol')}
         gateNumber={1}
         isAtSea={false}
         requiresEscort={false}
         departureTime="10:30"
-        activityType={translations.bananot}
+        activityType={t('SkipperDashboard.bananot')}
         peopleInActivity={8}
         peopleInSail={3}
-        customerType={translations.youth}
+        customerType={t('SkipperDashboard.youth')}
         reservations={[
-          { name:translations.nameClient, sailers: 3, activities: 4 },
-          { name: translations.nameClient, sailers: 0, activities: 2 },
+          { name:t('SkipperDashboard.nameClient'), sailers: 3, activities: 4 },
+          { name: t('SkipperDashboard.nameClient'), sailers: 0, activities: 2 },
         ]}
         language={language} />
 
-      <NoSailCard boatName={translations.SfinatGali} gateNumber={5} language={language}/>
+      <NoSailCard boatName={t('SkipperDashboard.SfinatGali')} gateNumber={5} language={language}/>
 
 
     </div>

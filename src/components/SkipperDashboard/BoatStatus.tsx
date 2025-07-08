@@ -1,6 +1,7 @@
 import React from 'react';
 import Toast from './Toast';
-import languageData from '../../../public/locales/language.json';
+import {useTranslation} from 'react-i18next';
+
 
 type BoatStatusProps = {
   isAtSea: boolean;
@@ -19,8 +20,9 @@ const BoatStatus: React.FC<BoatStatusProps> = ({
   onToastClose,
   language = 'he'
 }) => {
-  const translations = languageData[language].SkipperDashboard;
-  const statusText = isAtSea ? translations.boatInSea : translations.boatWaiting;
+  const { t } = useTranslation();
+
+  const statusText = isAtSea ? t('SkipperDashboard.boatInSea '): t('SkipperDashboard.boatWaiting');
   const statusClass = isAtSea ? 'at-sea' : 'waiting';
 
   return (
@@ -30,7 +32,7 @@ const BoatStatus: React.FC<BoatStatusProps> = ({
           className={`status-button ${isAtSea ? 'return' : 'depart'}`}
           onClick={() => onToggleStatus(!isAtSea)}
         >
-          {isAtSea ? translations.updateBackBout: translations.updateExit}
+          {isAtSea ? t('SkipperDashboard.updateBackBout'): t('SkipperDashboard.updateExit')}
         </button>
       </div>
 
