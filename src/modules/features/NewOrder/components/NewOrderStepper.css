@@ -1,0 +1,82 @@
+/* src/modules/features/NewOrder/components/NewOrderStepper.css - מתוקן סופית לפי הפיגמה */
+
+.stepper-container {
+  display: flex;
+  align-items: flex-start; /* שומר על היישור של הטקסט והעיגול */
+  justify-content: center; /* ממורכז */
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto 60px;
+  
+}
+
+.step-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  width: 120px; /* נותן מרווח לטקסט שמתחת */
+}
+
+/* העיגול */
+.step-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 700;
+  transition: all 0.3s ease;
+  z-index: 2; /* מעל קו החיבור */
+  position: relative;
+  background-color: #8898AA; /* Greys / Mid - צבע ברירת מחדל לא פעיל */
+  color: var(--text-white);
+  border: none;
+}
+
+/* שלב שהושלם */
+.step-circle.completed {
+  background-color: #8898AA; /* נשאר אפור */
+}
+
+/* שלב פעיל */
+.step-circle.active {
+  background-color: var(--brand-primary-dark); /* כחול כהה */
+}
+
+/* הטקסט מתחת לעיגול */
+.step-label {
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--gray-text-secondary);
+  text-align: center;
+  direction: rtl; /* מחזיר את הטקסט לכיוון הנכון */
+}
+
+.step-label.active {
+  font-weight: 700;
+  color: var(--brand-primary-dark);
+}
+
+
+
+/* קו החיבור - עם התיקון */
+.step-connector {
+  flex-grow: 1;
+  height: 3px;
+  position: relative;
+  top: 16px; 
+  z-index: 1;
+  background-color: var(--gray-text-secondary); 
+  
+  /* ⭐️ התיקון: קיצור הקו משני הצדדים */
+  margin: 0 -50px; /* הערך השלילי "מכניס" אותו לתוך הפריט השכן */
+}
+
+/* קו חיבור ששייך לשלב שהושלם */
+.step-connector.completed {
+  background-color: var(--brand-primary-dark); /* הופך לכחול */
+}

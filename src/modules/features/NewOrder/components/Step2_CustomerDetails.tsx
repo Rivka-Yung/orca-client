@@ -1,0 +1,154 @@
+// src/modules/features/NewOrder/components/Step2_CustomerDetails.tsx 
+import React, { useState, useEffect } from 'react';
+import { useForm } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
+import { IFormInputStep2 } from '../types';
+import Input from "@components/ui/Input";
+import Button from '@components/ui/Button';
+import TextArea from '@components/ui/TextArea';
+import Checkbox from '@components/ui/Checkbox';
+import Dropdown from '@components/ui/Dropdown';
+import './Step2_CustomerDetails.css';
+
+interface Step2Props {
+    onSelectionChange: (isValid: boolean) => void;
+}
+
+const Step2_CustomerDetails: React.FC<Step2Props> = ({ onSelectionChange }) => {
+    const { t } = useTranslation();
+
+    const paymentMethods = [
+        { value: 'credit_card', label: t('enums.paymentMethods.creditCard') },
+        { value: 'cash', label: t('enums.paymentMethods.cash') },
+    ];
+
+    const {
+        register,
+        formState: { errors, isValid },
+        watch,
+        setValue
+    } = useForm<IFormInputStep2>({
+        mode: "onChange"
+    });
+
+    const [isCustomerFound, setIsCustomerFound] = useState<boolean | null>(null);
+    const [feedbackMessage, setFeedbackMessage] = useState<string>("");
+    const phoneValue = watch("customer.phone");
+
+    useEffect(() => {
+        onSelectionChange(isValid);
+    }, [isValid, onSelectionChange]);
+
+    const handleExistingCustomerLogin = () => {
+        if (phoneValue === "0501234567") {
+            setValue("customer.name", "דני כהן", { shouldValidate: true });
+            setIsCustomerFound(true);
+            setFeedbackMessage(t('step2_customerDetails.feedback.customerFound'));
+        } else {
+            setValue("customer.name", "", { shouldValidate: true });
+            setIsCustomerFound(false);
+            setFeedbackMessage(t('step2_customerDetails.feedback.customerNotFound'));
+        }
+        setTimeout(() => setFeedbackMessage(""), 4000);
+    };
+
+    return (
+        <form className="customer-details-form">
+            <div className="form-section">
+                <h3 className="section-title">{t('step2_customerDetails.customerDetailsTitle')}</h3>
+                <div className="form-row">
+                    <div className="input-size">
+                        <Input
+                            label={t('step2_customerDetails.labels.phone')}
+                            type="tel"
+                            isRequired={true} // <-- הוספה
+                            {...register("customer.phone", {
+                                required: true, // <-- שינוי
+                                pattern: {
+                                    value: /^\d{10}$/,
+                                    message: t('common.invalidPhoneNumber')
+                                }
+                            })}
+                            error={errors.customer?.phone?.message}
+                        />
+                    </div>
+                    {feedbackMessage && <div className="feedback-message">{feedbackMessage}</div>}
+                </div>
+                <div className="connect-button-row">
+                    <Button
+                        type="button"
+                        variant="nav-secondary"
+                        size="small"
+                        shape="default"
+                        disabled={!phoneValue || !!errors.customer?.phone}
+                        onClick={handleExistingCustomerLogin}
+                    >
+                        {t('buttons.connectExistingCustomer')}
+                    </Button>
+                </div>
+                <div className="form-row inline-items">
+                    <div className="customer-name-field">
+                        <div className="input-size">
+                            <Input
+                                label={t('step2_customerDetails.labels.customerName')}
+                                type="text"
+                                disabled={isCustomerFound === true}
+                                isRequired={true} // <-- הוספה
+                                {...register("customer.name", { required: true })} // <-- שינוי
+                                error={errors.customer?.name?.message}
+                            />
+                        </div>
+                    </div>
+                    <div className="phone-order-checkbox">
+                        <Checkbox label={t('step2_customerDetails.labels.isPhoneOrder')} {...register("customer.isPhoneOrder")} />
+                    </div>
+                </div>
+                <div className="form-row">
+                    <div className="textArea-size">
+                        <TextArea
+                            label={t('step2_customerDetails.labels.notes')}
+                            placeholder={t('step2_customerDetails.placeholders.orderNotes')}
+                            rows={5}
+                            {...register("customer.notes")}
+                        />
+                    </div>
+                </div>
+                <div className="save-customer-button">
+                    <Button type="button" variant="nav-secondary" size="small" shape="default">
+                        {t('buttons.saveNewCustomer')}
+                    </Button>
+                </div>
+            </div>
+            <div className='form-section'>
+                <h3 className="section-title">{t('step2_customerDetails.paymentTitle')}</h3>
+                <div className="payment">
+                    <div className="pay-size">
+                        <Input label={t('step2_customerDetails.labels.totalAmount')} type="number" disabled {...register("payment.total")} />
+
+                        <Input
+                            label={t('step2_customerDetails.labels.finalAmount')}
+                            type="number"
+                            isRequired={true} 
+                            {...register("payment.finalAmount", {
+                                required: true, 
+                                valueAsNumber: true,
+                                min: { value: 0, message: t('common.valueMustBeAtLeast', { value: 0 }) }
+                            })}
+                            error={errors.payment?.finalAmount?.message}
+                        />
+                    </div>
+                    <div className="kind-size">
+                        <Dropdown
+                            label={t('step2_customerDetails.labels.paymentMethod')}
+                            options={paymentMethods}
+                            isRequired={true}
+                            {...register("payment.method", { required: true })} 
+                            error={errors.payment?.method?.message}
+                        />
+                    </div>
+                </div>
+            </div>
+        </form>
+    );
+};
+export default Step2_CustomerDetails;

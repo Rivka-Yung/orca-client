@@ -1,0 +1,96 @@
+/* src/modules/features/NewOrder/components/Step1_ActivitySelection.css (גרסה דו-כיוונית) */
+.step-container {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.form {
+  background-color: var(--background-white);
+  padding: 32px;
+  border-radius: 16px;
+  box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, 0.06);
+  border: 1px solid #E9ECEF;
+}
+
+.form h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--brand-primary-dark);
+  margin-block-end: 24px;
+  /* במקום margin-bottom */
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+  gap: 24px;
+}
+
+.action-button-container {
+  text-align: center;
+  margin-block-start: 32px;
+  /* במקום margin-top */
+}
+
+/* אזור תוצאות החיפוש */
+.cruise-results-container {
+  background-color: var(--background-white);
+  padding: 32px;
+  border-radius: 16px;
+  box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, 0.06);
+  border: 1px solid #E9ECEF;
+}
+
+.results-title {
+  text-align: start;
+  /* ⭐️ שינוי קריטי: במקום right/left */
+  color: var(--brand-primary-dark);
+  margin-block-end: 20px;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.results-placeholder {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--gray-text-secondary);
+  font-size: 16px;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.open-new-cruise-container {
+  text-align: center;
+  margin-block-start: 24px;
+}
+
+.warning-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: 2px solid;
+
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: bold;
+  margin-left: 8px;
+}
+
+/* ================================== */
+/* === התאמות רספונסיביות למובייל === */
+/* ================================== */
+@media (max-width: 768px) {
+
+  .form,
+  .cruise-results-container {
+    padding-inline: 16px;
+    /* במקום padding רגיל */
+  }
+}

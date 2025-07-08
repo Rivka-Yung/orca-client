@@ -1,0 +1,33 @@
+/* src/modules/pages/CreateOrderPage.css */
+
+.create-order-page-container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+.page-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.page-header h1 {
+  font-size: 28px;
+  font-weight: bold;
+  color: var(--brand-primary-dark);
+}
+
+.page-footer {
+  display: flex;
+  justify-content: space-between;
+  /* ⭐️ זה החלק החשוב שדואג למיקום */
+  align-items: center;
+  margin-top: 40px;
+  padding-top: 24px;
+  /* border-top: 1px solid var(--gray-background-hover); */
+}
+
+.continue-button {
+  margin-right: auto;
+  /* זה הטריק! דוחף את הכפתור הזה שמאלה ככל האפשר */
+}

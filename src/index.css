@@ -1,0 +1,40 @@
+/* src/index.css - מעודכן לפי הפיגמה */
+
+/* 
+  הצבעים והפונטים נלקחו ישירות מה-Local Styles בפיגמה.
+  זה מבטיח אחידות מוחלטת.
+*/
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&display=swap');
+
+:root {
+  /* צבעים ראשיים */
+  --brand-primary-dark: #0A2540;   /* Figma: Primary / Dark Blue */
+  --brand-accent-blue: #0065FF;    /* Figma: Primary / Blue (לכפתורים) */
+  --brand-primary-blue: #2164A7;    /* Figma: Primary / Blue (לכפתורים) */
+   --brand-button-primary: #10316B;  /* הכחול הכהה של כפתור "המשך" */
+  --brand-button-secondary-border: #4D4CAC; /* הסגול של גבול כפתור "חזור" */
+
+  /* גווני אפור */
+  --gray-text-primary: #525F7F;    /* Figma: Greys / Dark */
+  --gray-text-secondary: #8898AA;  /* Figma: Greys / Mid */
+  --gray-border: #CED4DA;          /* Figma: Greys / Light Stroke */
+  --gray-background: #F6F8FA;      /* Figma: Greys / Light BG */
+  --gray-background-hover: #E9ECEF;
+  
+  /* צבעי פידבק */
+  --feedback-error: #DF1B41;       /* Figma: Feedback / Error */
+  --feedback-success: #28a745;     /* (צבע סטנדרטי להצלחה) */
+
+  /* צבעים נוספים */
+  --background-white: #FFFFFF;
+  --text-white: #FFFFFF;
+}
+
+body {
+  margin: 0;
+  font-family: 'Heebo', sans-serif; /* הפונט מהפיגמה */
+  direction: rtl;
+  background-color: var(--gray-background); /* הרקע הכללי מהפיגמה */
+  color: var(--gray-text-primary);
+  font-size: 16px;
+}

@@ -1,0 +1,100 @@
+/* src/modules/features/NewOrder/components/Step2_CustomerDetails.css - גרסה סופית, רספונסיבית ודו-כיוונית */
+
+.customer-details-form {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.form-section {
+    background-color: var(--background-white);
+    padding: 32px;
+    border-radius: 16px;
+    box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, 0.06);
+    border: 1px solid #E9ECEF;
+}
+
+.section-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--brand-primary-dark);
+    margin: 0 0 24px 0;
+    padding-bottom: 30px;
+}
+
+.input-size {
+    max-width: min(300px, 100%);
+}
+
+.textArea-size {
+    max-width: min(600px, 100%);
+}
+
+.pay-size {
+    max-width: min(100px, 100%);
+}
+
+.kind-size {
+    max-width: min(250px, 100%);
+}
+
+/* ------------------------------------ */
+/*      פריסה חדשה באמצעות Flexbox     */
+/* ------------------------------------ */
+
+.form-row {
+    margin-bottom: 24px;
+}
+
+.connect-button-row {
+    margin-bottom: 24px;
+}
+
+.inline-items {
+    display: flex;
+    align-items: flex-end;
+}
+
+.customer-name-field {
+    flex: 2;
+}
+
+.phone-order-checkbox {
+    flex: 3;
+    padding-bottom: 8px;
+    padding-right: 15px;
+}
+
+.save-customer-button {
+    margin-top: 16px;
+    /* 
+      ⭐️ תיקון קריטי ל-RTL/LTR ⭐️
+      החלפנו את 'text-align: left' ב-'text-align: end'.
+      'end' תמיד יתייחס לצד הסיום של כיוון הכתיבה:
+      - שמאל במצב RTL (עברית)
+      - ימין במצב LTR (אנגלית)
+    */
+    text-align: end;
+}
+.payment{
+    padding: 16px;
+}
+/* ======================================= */
+/* === התאמות רספונסיביות למסכים קטנים === */
+/* ======================================= */
+@media (max-width: 768px) {
+
+    .inline-items {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 24px;
+    }
+
+    .phone-order-checkbox {
+        padding-bottom: 0;
+    }
+
+    .form-section {
+        padding: 24px 16px;
+    }
+}

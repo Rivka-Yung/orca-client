@@ -1,0 +1,188 @@
+/* src/components/ui/FormControls.css - מעודכן לפי הפיגמה */
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* "תאריך", "שעה", וכו' */
+.form-group label {
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  /* Medium */
+  color: var(--gray-text-primary);
+}
+
+/* השדה עצמו */
+.form-group input,
+.form-group select {
+  height: 48px;
+  padding: 0 16px;
+  /* 16px ימין-שמאל, 0 למעלה-למטה כי הגובה קבוע */
+  border: 1px solid var(--gray-border);
+  border-radius: 8px;
+  font-size: 16px;
+  font-family: 'Heebo', sans-serif;
+  background-color: var(--background-white);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  -webkit-appearance: none;
+  /* מסיר עיצוב ברירת מחדל מדרופדאונים */
+  -moz-appearance: none;
+  appearance: none;
+
+
+}
+
+
+/* עיצוב הדרופדאון שיראה כמו שדה רגיל */
+.form-group select {
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: left 1rem center;
+  background-size: 16px 12px;
+}
+
+
+
+/* מצב פוקוס */
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--brand-accent-blue);
+  box-shadow: 0 0 0 3px rgba(0, 101, 255, 0.1);
+}
+
+.error-message {
+  color: var(--feedback-error);
+  font-size: 13px;
+  margin-top: 6px;
+  height: 15px;
+}
+
+/* textarea: */
+.form-group textarea {
+  /* מאפיינים משותפים עם input */
+  padding: 12px 16px;
+  border: 1px solid var(--gray-border);
+  border-radius: 8px;
+  font-size: 16px;
+  font-family: 'Heebo', sans-serif;
+  background-color: var(--background-white);
+  transition: border-color 0.2s, box-shadow 0.2s;
+
+  /* 
+    ⭐️ שיפורים אסתטיים ⭐️
+    1. מבטלים את האפשרות למתוח את התיבה.
+    2. מאפשרים גלילה אנכית בעת הצורך.
+  */
+  resize: none;
+  overflow-y: auto;
+
+  min-height: 100px;
+}
+
+/* עיצוב עדין לסרגל הגלילה (עובד בכרומי ובספארי) */
+.form-group textarea::-webkit-scrollbar {
+  width: 8px;
+  /* רוחב הסרגל */
+}
+
+.form-group textarea::-webkit-scrollbar-track {
+  background: transparent;
+  /* רקע שקוף למסילה */
+}
+
+.form-group textarea::-webkit-scrollbar-thumb {
+  background-color: #d6d6d6;
+  /* צבע אפור עדין */
+  border-radius: 4px;
+  /* פינות מעוגלות */
+}
+
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--brand-accent-blue);
+  box-shadow: 0 0 0 3px rgba(0, 101, 255, 0.1);
+}
+
+/* checkbox: */
+/* checkbox: */
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+/* מסתירים את הצ'קבוקס המקורי של הדפדפן */
+.checkbox-group input[type="checkbox"] {
+  display: none;
+}
+
+/* יוצרים ריבוע מותאם אישית במקומו */
+.checkbox-group .checkbox-label::before {
+  content: '';
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--gray-border);
+  border-radius: 4px;
+  /* 
+    שינוי קריטי לתמיכה דו-כיוונית:
+    margin-inline-end ידאג אוטומטית שהרווח יהיה בצד הנכון
+    גם בעברית (RTL) וגם באנגלית (LTR).
+  */
+  margin-inline-end: 10px;
+  vertical-align: middle;
+  background-color: var(--background-white);
+  transition: all 0.2s;
+}
+
+/* עיצוב הריבוע כשהצ'קבוקס מסומן */
+.checkbox-group input[type="checkbox"]:checked+.checkbox-label::before {
+  background-color: var(--brand-accent-blue);
+  border-color: var(--brand-accent-blue);
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3e%3cpath fill='%23fff' d='M6.564.75l-3.59 3.612-1.538-1.55L0 4.26 2.974 7.25 8 2.193z'/%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 50%;
+}
+
+.checkbox-group .checkbox-label {
+  color: var(--gray-text-primary);
+  font-size: 14px;
+}
+
+
+/* src/components/ui/FormControls.css */
+
+.required-asterisk {
+  color: #d32f2f;
+  /* צבע אדום סטנדרטי לשגיאות */
+  margin-inline-start: 4px;
+  /* רווח קטן מהתווית, עובד טוב ב-RTL */
+  font-weight: bold;
+}
+
+
+/* 
+  --- ADD THIS NEW RULE ---
+  סגנון עבור שדות קלט בתוך קבוצה שיש לה שגיאה 
+*/
+.form-group.has-error input,
+.form-group.has-error select {
+  border-color: var(--feedback-error, #d32f2f);
+  /* משתמש במשתנה הקיים או בצבע אדום כברירת מחדל */
+}
+
+/* 
+  אופציונלי: כדי שההדגשה האדומה לא תיעלם במצב פוקוס, 
+  אפשר לדרוס גם את סגנון הפוקוס
+*/
+.form-group.has-error input:focus,
+.form-group.has-error select:focus {
+  border-color: var(--feedback-error, #d32f2f);
+  box-shadow: 0 0 0 3px rgba(211, 47, 47, 0.2);
+  /* צללית אדומה עדינה */
+}

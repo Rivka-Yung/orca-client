@@ -1,0 +1,129 @@
+/* src/components/ui/Button.css (The "Perfect" Version) */
+
+/* ======================================== */
+/* 1. סגנון בסיס משותף לכל הכפתורים        */
+/* ======================================== */
+/* .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  min-width: 140px;
+  padding: 0 32px;
+  font-size: 16px;
+  font-weight: 700;
+  font-family: 'Heebo', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  border: 2px solid transparent; 
+  text-align: center;
+  white-space: nowrap;
+} */
+.button {
+  /* ⭐️ הוצאנו את המאפיינים שקשורים לגודל */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-family: 'Heebo', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  border: 3px solid transparent;
+  text-align: center;
+  /* white-space: nowrap; */
+}
+
+/* ======================================== */
+/* 2. הגדרת גדלי הכפתורים (Size)           */
+/* ======================================== */
+.size-medium {
+  height: 48px;
+  min-width: min(140px, 100%);
+  padding: 0 32px;
+  font-size: 16px;
+}
+
+.size-small {
+  height: 30px;
+  min-width: auto;
+  /* מאפשר לכפתור להיות צר יותר */
+  padding: 0 20px;
+  font-size: 12px;
+}
+
+/* ======================================== */
+/* 2. הגדרת צורות הכפתורים (Shape)         */
+/* ======================================== */
+.shape-default {
+  border-radius: 8px;
+  /* מרובע עם פינות מעוגלות */
+}
+
+.shape-pill {
+  border-radius: 50px;
+  /* צורת גלולה */
+}
+
+/* ======================================== */
+/* 3. הגדרת צבעי הכפתורים (Variants)      */
+/* ======================================== */
+
+/* --- וריאנטים לכפתורי פעולה בטפסים --- */
+.variant-primary {
+  background-color: var(--brand-primary-blue);
+  /* #2164A7 */
+  color: var(--text-white);
+  border-color: var(--brand-primary-blue);
+}
+
+.variant-secondary {
+  background-color: var(--background-white);
+  color: var(--brand-accent-blue);
+  /* #0065FF */
+  border-color: var(--brand-accent-blue);
+}
+
+/* --- וריאנטים לכפתורי ניווט (המשך/חזור) --- */
+.variant-nav-primary {
+  background-color: var(--brand-button-primary);
+  /* #10316B */
+  color: var(--text-white);
+  border-color: var(--brand-button-primary);
+}
+
+.variant-nav-secondary {
+  background-color: var(--background-white);
+  color: var(--brand-button-primary);
+  border-color: var(--brand-button-secondary-border);
+  /* #4D4CAC */
+}
+
+/* ======================================== */
+/* 4. הגדרת מצבי Hover ו-Disabled          */
+/* ======================================== */
+
+/* --- אפקטי Hover --- */
+.button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(17, 34, 62, 0.15);
+}
+
+.variant-primary:hover:not(:disabled),
+.variant-nav-primary:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.variant-secondary:hover:not(:disabled),
+.variant-nav-secondary:hover:not(:disabled) {
+  background-color: var(--gray-background-hover);
+}
+
+/* --- מצב Disabled --- */
+.button:disabled {
+  background-color: #D6D9E0;
+  border-color: #D6D9E0;
+  color: #97A0AF;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
