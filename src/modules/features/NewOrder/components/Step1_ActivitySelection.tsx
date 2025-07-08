@@ -10,7 +10,6 @@ import './Step1_ActivitySelection.css';
 import CruiseResultCard from './CruiseResultCard';
 import { CruiseData, IFormInputStep1 } from '../types';
 
-
 const mockSearchResults = {
     exactMatch: { cruiseId: 1042, activityType: 'בננות', time: '13:30', participants: 5, populationType: 'משפחות', status: 'exact' as const },
     halfHourBefore: [{ cruiseId: 1039, activityType: 'בננות', time: '13:00', participants: 3, populationType: 'משפחות', status: 'before' as const }],
@@ -24,7 +23,6 @@ interface Step1Props {
 const Step1_ActivitySelection: React.FC<Step1Props> = ({ onSelectionChange }) => {
     const { t } = useTranslation();
 
-  
     const populationTypes = useMemo(() => [
         { value: 'families', label: t('enums.populationTypes.families') },
         { value: 'women_only', label: t('enums.populationTypes.women_only') },
@@ -38,7 +36,11 @@ const Step1_ActivitySelection: React.FC<Step1Props> = ({ onSelectionChange }) =>
     ], [t]);
 
     const { register, handleSubmit, formState: { errors } } = useForm<IFormInputStep1>({
-        defaultValues: { date: new Date().toISOString().split('T')[0] }
+        // defaultValues: { date: new Date().toISOString().split('T')[0] }
+        defaultValues: {
+            date: ''
+        },
+        mode: 'onTouched'
     });
 
     const [searchResults, setSearchResults] = useState<typeof mockSearchResults | null>(null);
@@ -73,12 +75,56 @@ const Step1_ActivitySelection: React.FC<Step1Props> = ({ onSelectionChange }) =>
                 <h3>{t('step1_activitySelection.title')}</h3>
                 <form onSubmit={handleSubmit(onSubmit)}>
                     <div className="form-grid">
-                        <Input label={t('step1_activitySelection.labels.date')} type="date" {...register("date", { required: t('common.fieldIsRequired') })} error={errors.date?.message} />
-                        <Input label={t('step1_activitySelection.labels.time')} type="time" {...register("time", { required: t('common.fieldIsRequired') })} error={errors.time?.message} />
-                        <Dropdown label={t('step1_activitySelection.labels.populationType')} options={populationTypes} {...register("populationType", { required: t('common.fieldIsRequired') })} error={errors.populationType?.message} />
-                        <Dropdown label={t('step1_activitySelection.labels.activityType')} options={activityTypes} {...register("activityType", { required: t('common.fieldIsRequired') })} error={errors.activityType?.message} />
-                        <Input label={t('step1_activitySelection.labels.participantsActivity')} type="number" {...register("participantsActivity", { required: t('common.fieldIsRequired'), min: { value: 1, message: t('common.valueMustBeAtLeast', { value: 1 }) } })} error={errors.participantsActivity?.message} />
-                        <Input label={t('step1_activitySelection.labels.participantsBoat')} type="number" {...register("participantsBoat", { min: { value: 1, message: t('common.valueMustBeAtLeast', { value: 1 }) } })} error={errors.participantsBoat?.message} />
+
+                        <Input
+                            label={t('step1_activitySelection.labels.date')}
+                            type="date"
+                            isRequired={true}
+
+                            {...register("date", { required: t('common.fieldIsRequired') })}
+                            error={errors.date?.message}
+                        />
+                        <Input
+                            label={t('step1_activitySelection.labels.time')}
+                            type="time"
+                            isRequired={true}
+                            {...register("time", { required: t('common.fieldIsRequired') })}
+                            error={errors.time?.message}
+                        />
+                        <Dropdown
+                            label={t('step1_activitySelection.labels.populationType')}
+                            options={populationTypes}
+                            isRequired={true}
+                            {...register("populationType", { required: t('common.fieldIsRequired') })}
+                            error={errors.populationType?.message}
+                        />
+                        <Dropdown
+                            label={t('step1_activitySelection.labels.activityType')}
+                            options={activityTypes}
+                            isRequired={true}
+                            {...register("activityType", { required: t('common.fieldIsRequired') })}
+                            error={errors.activityType?.message}
+                        />
+                        <Input
+                            label={t('step1_activitySelection.labels.participantsActivity')}
+                            type="number"
+                            isRequired={true}
+                            {...register("participantsActivity", {
+                                required: t('common.fieldIsRequired'),
+                                min: { value: 1, message: t('common.valueMustBeAtLeast', { value: 1 }) }
+                            })}
+                            error={errors.participantsActivity?.message}
+                        />
+
+                        <Input
+                            label={t('step1_activitySelection.labels.participantsBoat')}
+                            type="number"
+                            {...register("participantsBoat", {
+                                min: { value: 1, message: t('common.valueMustBeAtLeast', { value: 1 }) }
+                            })}
+                            error={errors.participantsBoat?.message}
+                        />
+
                     </div>
                     <div className="action-button-container">
                         <Button type="submit" variant="primary" shape="default">{t('buttons.checkAvailability')}</Button>
@@ -86,6 +132,7 @@ const Step1_ActivitySelection: React.FC<Step1Props> = ({ onSelectionChange }) =>
                 </form>
             </div>
             <div className="cruise-results-container">
+
                 <h3 className="results-title">{t('step1_activitySelection.resultsTitle')}</h3>
                 {!searchResults ? (
                     <div className="results-placeholder">

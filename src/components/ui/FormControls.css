@@ -153,3 +153,36 @@
   color: var(--gray-text-primary);
   font-size: 14px;
 }
+
+
+/* src/components/ui/FormControls.css */
+
+.required-asterisk {
+  color: #d32f2f;
+  /* צבע אדום סטנדרטי לשגיאות */
+  margin-inline-start: 4px;
+  /* רווח קטן מהתווית, עובד טוב ב-RTL */
+  font-weight: bold;
+}
+
+
+/* 
+  --- ADD THIS NEW RULE ---
+  סגנון עבור שדות קלט בתוך קבוצה שיש לה שגיאה 
+*/
+.form-group.has-error input,
+.form-group.has-error select {
+  border-color: var(--feedback-error, #d32f2f);
+  /* משתמש במשתנה הקיים או בצבע אדום כברירת מחדל */
+}
+
+/* 
+  אופציונלי: כדי שההדגשה האדומה לא תיעלם במצב פוקוס, 
+  אפשר לדרוס גם את סגנון הפוקוס
+*/
+.form-group.has-error input:focus,
+.form-group.has-error select:focus {
+  border-color: var(--feedback-error, #d32f2f);
+  box-shadow: 0 0 0 3px rgba(211, 47, 47, 0.2);
+  /* צללית אדומה עדינה */
+}

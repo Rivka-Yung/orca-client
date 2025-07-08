@@ -1,21 +1,37 @@
 // src/components/ui/Input.tsx
-import React from 'react';
-import './FormControls.css'; // קובץ CSS משותף לכל פקדי הטופס
 
+import React, { forwardRef, InputHTMLAttributes } from 'react';
+import './FormControls.css';
 
-interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
+interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   label: string;
   error?: string;
-  
+  isRequired?: boolean;
 }
 
-const Input: React.FC<InputProps> = ({ label, name, error, ...rest }) => {
-  return (
-    <div className="form-group">
-      <label htmlFor={name}>{label}</label>
-      <input id={name} name={name} {...rest} />
-      {error && <span className="error-message">{error}</span>}
-    </div>
-  );
-};
+const Input = forwardRef<HTMLInputElement, InputProps>(
+  ({ label, name, error, isRequired, ...rest }, ref) => {
+    // --- START CHANGED BLOCK ---
+    const containerClasses = ['form-group'];
+    if (error) {
+      containerClasses.push('has-error');
+    }
+    // --- END CHANGED BLOCK ---
+
+    return (
+      // --- CHANGED LINE ---
+      <div className={containerClasses.join(' ')}>
+        <label htmlFor={name}>
+          {label}
+          {isRequired && <span className="required-asterisk"> *</span>}
+        </label>
+        <input id={name} name={name} ref={ref} {...rest} />
+        {error && <span className="error-message">{error}</span>}
+      </div>
+    );
+  }
+);
+
+Input.displayName = 'Input';
+
 export default Input;

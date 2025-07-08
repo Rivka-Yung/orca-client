@@ -61,8 +61,9 @@ const Step2_CustomerDetails: React.FC<Step2Props> = ({ onSelectionChange }) => {
                         <Input
                             label={t('step2_customerDetails.labels.phone')}
                             type="tel"
+                            isRequired={true} // <-- הוספה
                             {...register("customer.phone", {
-                                required: t('common.fieldIsRequired'),
+                                required: true, // <-- שינוי
                                 pattern: {
                                     value: /^\d{10}$/,
                                     message: t('common.invalidPhoneNumber')
@@ -92,7 +93,8 @@ const Step2_CustomerDetails: React.FC<Step2Props> = ({ onSelectionChange }) => {
                                 label={t('step2_customerDetails.labels.customerName')}
                                 type="text"
                                 disabled={isCustomerFound === true}
-                                {...register("customer.name", { required: t('common.fieldIsRequired') })}
+                                isRequired={true} // <-- הוספה
+                                {...register("customer.name", { required: true })} // <-- שינוי
                                 error={errors.customer?.name?.message}
                             />
                         </div>
@@ -126,10 +128,10 @@ const Step2_CustomerDetails: React.FC<Step2Props> = ({ onSelectionChange }) => {
                         <Input
                             label={t('step2_customerDetails.labels.finalAmount')}
                             type="number"
+                            isRequired={true} 
                             {...register("payment.finalAmount", {
-                                required: t('common.fieldIsRequired'),
+                                required: true, 
                                 valueAsNumber: true,
-                              
                                 min: { value: 0, message: t('common.valueMustBeAtLeast', { value: 0 }) }
                             })}
                             error={errors.payment?.finalAmount?.message}
@@ -139,7 +141,8 @@ const Step2_CustomerDetails: React.FC<Step2Props> = ({ onSelectionChange }) => {
                         <Dropdown
                             label={t('step2_customerDetails.labels.paymentMethod')}
                             options={paymentMethods}
-                            {...register("payment.method", { required: t('common.fieldIsRequired') })}
+                            isRequired={true}
+                            {...register("payment.method", { required: true })} 
                             error={errors.payment?.method?.message}
                         />
                     </div>

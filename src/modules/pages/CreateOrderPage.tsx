@@ -15,7 +15,7 @@ import Step3_Summary from '@modules/features/NewOrder/components/Step3_Summary';
 import { CruiseSelectionData, CustomerData, PaymentData } from '../features/NewOrder/types';
 
 const CreateOrderPage: React.FC = () => {
-    const { t } = useTranslation(); 
+    const { t } = useTranslation();
 
     const [currentStep, setCurrentStep] = useState<number>(1);
     const [isStepComplete, setIsStepComplete] = useState<boolean>(false);
@@ -30,11 +30,11 @@ const CreateOrderPage: React.FC = () => {
         paymentData: { method: 'אשראי', finalAmount: 650 },
     };
 
-    
+
     const handleNext = () => {
         if (isStepComplete && currentStep < 3) {
             setCurrentStep(currentStep + 1);
-            setIsStepComplete(false); 
+            setIsStepComplete(false);
         } else if (currentStep === 3) {
             console.log("Submitting final order...");
             // לוגיקת שליחה ל-API
@@ -44,7 +44,7 @@ const CreateOrderPage: React.FC = () => {
     const handleBack = () => {
         if (currentStep > 1) {
             setCurrentStep(currentStep - 1);
-            setIsStepComplete(true); 
+            setIsStepComplete(true);
         }
     };
 
@@ -56,12 +56,12 @@ const CreateOrderPage: React.FC = () => {
     return (
         <div className="create-order-page-container">
             <header className="page-header">
-              
+
                 <h1>{t('page.createOrder.title')}</h1>
             </header>
 
             <main className="page-content">
-              
+
                 <NewOrderStepper currentStep={currentStep} />
 
                 {currentStep === 1 && (
@@ -96,7 +96,7 @@ const CreateOrderPage: React.FC = () => {
                 <Button
                     variant="nav-primary"
                     shape="pill"
-                    disabled={!isStepComplete}
+                    disabled={currentStep != 3 && !isStepComplete}
                     className='continue-button'
                     onClick={handleNext}
                 >
