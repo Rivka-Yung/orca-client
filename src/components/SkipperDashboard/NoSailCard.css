@@ -1,0 +1,16 @@
+.no-sails-card {
+    border-radius: 12px;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.1);
+    margin: 1.5rem auto;
+    max-width: 1200px;
+    overflow: hidden;
+    background-color: white;
+    border: 1px solid #ddd;
+}
+
+.no-sails-message {
+    margin-top: 0.75rem;
+    color: #666;
+    font-style: italic;
+    text-align: center;
+}

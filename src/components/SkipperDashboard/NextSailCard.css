@@ -1,0 +1,15 @@
+.next-sail-info {
+  background-color: #f7f6f8;
+  padding: 1rem;
+  direction: rtl;
+  text-align: right;
+  display: flex;
+  gap: 0.85rem;
+}
+
+.no-next-sail {
+  margin-top: 0.75rem;
+  color: #666;
+  font-style: italic;
+  text-align: center;
+}

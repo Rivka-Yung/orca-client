@@ -132,5 +132,36 @@
         "3": "Kamikaze (Gate C)",
         "4": "Torpedo (Gate D)",
         "5": "Levi (Optional)"
+    },
+    "SkipperDashboard": {
+      "boatInSea": "Boat at Sea",
+      "boatWaiting": "Boat Waiting to Depart",
+      "escortRequired": "Escort Required",
+      "escortNotRequired": "No Escort Required",
+      "gate": "Gate",
+      "updateExit": "Update Exit",
+      "updateBackBout": "Update Boat Return",
+      "statusUpdatedDeparted": "Status Updated: Boat Departed",
+      "statusUpdatedReturned": "Status Updated: Boat Returned",
+      "noUpcomingSail": "No Upcoming Sail for the Boat",
+      "noUpcomingSails": "No Upcoming Sails for the Boat",
+      "yes": "Yes",
+      "no": "No",
+      "hourExit": "Exit Hour",
+      "activityType": "Activity Type",
+      "peopleCount": "People Count",
+      "closeNextSail": "Close Next Sail",
+      "viewNextSail": "View Next Sail",
+      "typeClient": "Client Type",
+      "sailType": "Sail Type",
+      "peopleInSail": "People in Sail",
+      "peopleInActivity": "People in Activity",
+      "sail": "Sail",
+      "tilCachol": "Til Cachol",
+      "bananot": "Bananot",
+      "youth": "Youth",
+      "SfinatGali": "Sfinat Gali",
+      "nameClient": "Tomer Levi",
+      "glishatRuach": "glishat Ruach"
     }
-}
+  }
