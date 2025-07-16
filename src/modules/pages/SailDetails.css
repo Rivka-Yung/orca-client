@@ -4,13 +4,11 @@
   margin: 0 auto;
   padding: 2rem;
   
-  /* הגדרות Flexbox לסידור האלמנטים */
   display: flex;
   flex-direction: column;
   align-items: center;
 
-  /* ✅ התיקון: הקטנת הרווח בין הקומפוננטות */
-  gap: 1.5rem; /* הרווח הקודם היה 2rem */
+  gap: 1.5rem; 
 }
 
 h1 {

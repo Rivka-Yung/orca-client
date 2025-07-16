@@ -1,6 +1,3 @@
-
-
-/* עיצוב הכרטיס הראשי - בדיוק כמו בתמונה */
 .capacity-summary-card {
   background-color: #ffffff;
   border-radius: 8px;
@@ -9,52 +6,50 @@
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   max-width: 1410px;
   box-sizing: border-box;
-  width: 100%; 
+  width: 100%;
+  margin-bottom: 4%;
 }
 
-/* כותרת הכרטיס */
 .card-header {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-items: center;
   margin-bottom: 20px;
   padding-bottom: 16px;
-  /* קו תחתון כהה, בדיוק כמו בתמונה */
-  border-bottom: 2px solid #0d2847;
+  border-bottom: 3px solid #0d2847;
+}
+
+.card-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px; 
 }
 
 .card-title {
   font-size: 1.2rem;
   font-weight: 700;
-  color: #374151;
+  color: #0d2847;
   margin: 0;
 }
 
 .eye-icon {
   font-size: 1.5rem;
-  color: #6b7280;
+  color: #0d2847;
 }
 
-/* קונטיינר המדדים - יצירת הריבועים המחוברים */
 .metrics-container {
   display: flex;
-  background-color: #f8fafc; /* רקע אפרפר לכל הריבועים */
-  border: 1px solid #e2e8f0;
-  border-radius: 8px; /* פינות מעוגלות לקונטיינר החיצוני */
-  overflow: hidden; /* מבטיח שהתוכן הפנימי לא יחרוג מהפינות המעוגלות */
+  gap: 16px;
   margin-bottom: 24px;
 }
 
-/* כל ריבוע מדד */
 .metric-item {
-  flex: 1; /* נותן לכל ריבוע רוחב שווה */
+  flex: 1;
   text-align: center;
   padding: 20px 10px;
-}
-
-/* הוספת קו מפריד אנכי בין הריבועים */
-.metric-item:not(:first-child) {
-  border-right: 1px solid #e2e8f0;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
 }
 
 /* תווית המדד */
@@ -76,14 +71,16 @@
 .metric-value.green {
   color: #16a34a;
 }
+
 .metric-value.blue {
   color: #2563eb;
 }
+
 .metric-value.dark-blue {
   color: #1e40af;
 }
 
-/* כותרת משנה (4 שיט 2 פעילות) */
+/* כותרת משנה (שיט, פעילות) */
 .metric-subtitle {
   font-size: 0.875rem;
   color: #64748b;
@@ -108,18 +105,20 @@
   border-radius: 10px;
 }
 
-/* רספונסיביות למסכים קטנים (עד 768px) */
 @media (max-width: 768px) {
-  .metrics-container {
-    flex-direction: column; /* הצג ריבועים אחד מתחת לשני */
+.capacity-summary-card {
+      margin-bottom: 10%;
   }
-
-  .metric-item:not(:first-child) {
-    border-right: none; /* הסר קו מפריד אנכי */
-    border-top: 1px solid #e2e8f0; /* הוסף קו מפריד אופקי */
+  .metrics-container {
+    flex-direction: column;
   }
 
   .metric-value {
-    font-size: 2.25rem; /* הקטנת המספרים למסכים צרים */
+    font-size: 2.25rem;
+  }
+}
+@media (max-width: 550px) {
+  .capacity-summary-card {
+    margin-bottom: 35%;
   }
 }

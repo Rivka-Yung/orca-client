@@ -27,48 +27,57 @@ const Details: React.FC<SailDetailsProps> = ({ sailData }) => {
     date: '2025-07-08',
     planned_start_time: '10:00',
     id: 101,
-    departure_location: 'טירפון',
+    departure_location: 'טיפון',
     num_additional_family_members: 3,
     num_people_sail: 6,
     population_type_id: 'בנות בלבד',
     is_private_group: false,
-    activityDescription: 'בנות',
+    activityDescription: 'פעילות העצמה לבנות נוער',
     end_time: '12:15',
     actual_start_time: '10:15',
     hasReturn: false,
-    notes: 'דקות לפני השעה המתוכננת.',
+    notes: 'הקבוצה הגיעה 15 דקות לפני השעה המתוכננת.',
   };
-
+  
+  // שימוש בנתוני ברירת מחדל אם sailData לא סופק
   const data = sailData || defaultData;
 
   const formatValue = (
     value: any,
     type: 'text' | 'number' | 'boolean' | 'time' | 'date' = 'text'
   ): string => {
+    // ולידציה בסיסית: טיפול בערכים ריקים, null, או undefined
     if (value === null || value === undefined || value === '') {
-      return type === 'number' ? '0' : t('sailDetails.values.notAvailable', 'לא זמין');
+      if (type === 'number') {
+        return '0'; 
+      }
+      return '-'; 
     }
 
     switch (type) {
       case 'date':
         try {
           const date = new Date(value);
-          if (isNaN(date.getTime())) return t('sailDetails.values.notAvailable', 'לא זמין');
+          if (isNaN(date.getTime())) return '-'; 
           const day = date.getDate().toString().padStart(2, '0');
           const month = (date.getMonth() + 1).toString().padStart(2, '0');
           const year = date.getFullYear();
-          return `${day}/${month}/${year}`;
+          return `${day}/${month}/${year}`; 
         } catch (error) {
-          return t('sailDetails.values.notAvailable', 'לא זמין');
+          return '-';
         }
+
       case 'boolean':
         return value ? t('sailDetails.values.yes', 'כן') : t('sailDetails.values.no', 'לא');
+
       case 'number':
         const number = Number(value);
         return isNaN(number) ? '0' : Math.floor(number).toString();
+
       case 'time':
-        if (typeof value !== 'string' || !value.includes(':')) return t('sailDetails.values.invalidTime', '-');
+        if (typeof value !== 'string' || !value.includes(':')) return '-';
         return value.substring(0, 5);
+
       default:
         return String(value);
     }
@@ -77,7 +86,7 @@ const Details: React.FC<SailDetailsProps> = ({ sailData }) => {
   return (
     <div className="details-page-wrapper">
       <h1 className="sail-number-header">
-        {t('sailDetails.sailNumberHeader', { id: data.id })}
+        {t('sailDetails.sailNumberHeader', { id: formatValue(data.id) })}
       </h1>
 
       <div className="sail-details-container">
@@ -87,11 +96,10 @@ const Details: React.FC<SailDetailsProps> = ({ sailData }) => {
         </div>
 
         <div className="sail-details-grid">
-          {/* שורה 1 */}
           <div className="detail-row">
             <div className="detail-item">
               <span className="detail-label">{t('sailDetails.labels.sailId')}</span>
-              <span className="detail-value">{formatValue(data.id)}</span>
+              <span className="detail-value">{formatValue(data.id, 'number')}</span>
             </div>
             <div className="detail-item">
               <span className="detail-label">{t('sailDetails.labels.date')}</span>
@@ -115,7 +123,7 @@ const Details: React.FC<SailDetailsProps> = ({ sailData }) => {
             </div>
             <div className="detail-item">
               <span className="detail-label">{t('sailDetails.labels.boatName')}</span>
-              <span className="detail-value">{formatValue(data.departure_location)}</span>
+              <span className="detail-value">{formatValue(data.departure_location, 'text')}</span>
             </div>
           </div>
 
@@ -123,11 +131,11 @@ const Details: React.FC<SailDetailsProps> = ({ sailData }) => {
           <div className="detail-row">
             <div className="detail-item">
               <span className="detail-label">{t('sailDetails.labels.activityDescription')}</span>
-              <span className="detail-value">{formatValue(data.activityDescription)}</span>
+              <span className="detail-value">{formatValue(data.activityDescription, 'text')}</span>
             </div>
             <div className="detail-item">
               <span className="detail-label">{t('sailDetails.labels.populationType')}</span>
-              <span className="detail-value">{formatValue(data.population_type_id)}</span>
+              <span className="detail-value">{formatValue(data.population_type_id, 'text')}</span>
             </div>
             <div className="detail-item">
               <span className="detail-label">{t('sailDetails.labels.isPrivateGroup')}</span>
@@ -152,14 +160,12 @@ const Details: React.FC<SailDetailsProps> = ({ sailData }) => {
           </div>
 
           {/* שורת הערות */}
-          {data.notes && (
-            <div className="detail-row notes-row">
-              <div className="detail-item">
-                <span className="detail-label">{t('sailDetails.labels.notes')}</span>
-                <span className="detail-value">{formatValue(data.notes)}</span>
-              </div>
+          <div className="detail-row notes-row">
+            <div className="detail-item">
+              <span className="detail-label">{t('sailDetails.labels.notes')}</span>
+              <span className="detail-value">{formatValue(data.notes, 'text')}</span>
             </div>
-          )}
+          </div>
         </div>
       </div>
     </div>

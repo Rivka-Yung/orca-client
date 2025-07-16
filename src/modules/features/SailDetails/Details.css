@@ -1,16 +1,11 @@
-/* =================================
-   Details Component - Final & Pixel-Perfect CSS
-   ================================= */
 
-/* עטיפה כללית לדף, עם רקע להדגשת הכרטיס */
 .details-page-wrapper {
-    /* direction: rtl; */
+    direction: rtl;
     display: flex;
     flex-direction: column;
     width: 100%;
 }
 
-/* כותרת ראשית של העמוד */
 .sail-number-header {
     color: #0d3d6f;
     font-size: 28px;
@@ -21,23 +16,21 @@
     text-align: right;
 }
 
-/* קונטיינר הכרטיס הראשי - רקע לבן */
 .sail-details-container {
     background-color: #ffffff;
     border-radius: 8px;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
     border: 1px solid #e1e4e8;
-    width: 100%; /* ✅ תופס את מלוא רוחב הקונטיינר האב */
-    max-width: 1410px; /* ✅ הגדרת רוחב מירבי אחיד, זהה לקונטיינר השני */
-    margin: 0 auto; /* ✅ מרכוז אוטומטי (אופקי) */
+    width: 100%; 
+    max-width: 1410px; 
+    margin: 0 auto; 
     padding: 24px 32px;
-    box-sizing: border-box; /* ✅ מבטיח שה-padding לא ישפיע על הרוחב הסופי */
+    box-sizing: border-box; 
 }
 
-/* כותרת פנימית - מקבלת את הקו התחתון לכל הרוחב */
 .sail-details-header {
     display: flex;
-    justify-content: flex-end;
+    justify-content: flex-start;
     align-items: center;
     gap: 10px;
     border-bottom: 3px solid #0d3d6f;
@@ -80,7 +73,6 @@
     gap: 24px;
     padding: 18px 0;
     border-bottom: 1px dotted #d0d7de;
-    /* קו מנוקד בין השורות */
 }
 
 /* הסרת הקו התחתון מהשורה האחרונה */
@@ -94,7 +86,6 @@
     text-align: right;
 }
 
-/* סגנון התווית - משקל רגיל וצבע אפרפר */
 .detail-label {
     color: #000000;
     font-size: 14px;
@@ -103,7 +94,6 @@
     display: block;
 }
 
-/* סגנון הערך - משקל מודגש וצבע כהה */
 .detail-value {
     color: #000000;
     font-size: 14px;
@@ -117,10 +107,8 @@
 
 .notes-row .detail-item {
     grid-column: 1 / 2;
-    /* בכיוון RTL, זהו הטור הימני ביותר */
 }
 
-/* רספונסיביות */
 @media (max-width: 900px) {
     .detail-row {
         grid-template-columns: repeat(2, 1fr);
@@ -138,7 +126,6 @@
 
     .sail-details-container {
         padding: 16px;
-        /* אין צורך לשנות את הרוחב, הוא יתאים את עצמו */
     }
 
     .sail-number-header {

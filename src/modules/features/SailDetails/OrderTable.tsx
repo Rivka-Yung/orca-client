@@ -1,28 +1,27 @@
-// קובץ: OrderDetailsTable.tsx
-
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import OrderRow from './OrderRow';
+import { HiOutlineExternalLink } from 'react-icons/hi';
 import './OrderTable.css';
 
-// הגדרת טיפוס הנתונים
 interface Order {
   orderNumber: number;
   customerName: string;
-  phone: string;
+  phone: string | null;
   passengersSail: number;
   passengersActivity: number;
+  orderDate: string | null; 
+  finalPrice: number;    
   currency: string;
   paymentType: 'credit' | 'cash' | 'transfer' | 'bit';
   commentsKey: 'none' | 'payment_due' | 'large_group' | 'equipment_only';
 }
 
-// נתונים לדוגמה
 const MOCK_ORDERS: Order[] = [
-  { orderNumber: 501, customerName: 'דני כהן', phone: '050-1234567', passengersSail: 4, passengersActivity: 3, currency: 'ש"ח', paymentType: 'credit', commentsKey: 'none' },
-  { orderNumber: 502, customerName: 'שרה לוי', phone: '052-9876543', passengersSail: 2, passengersActivity: 2, currency: 'ש"ח', paymentType: 'cash', commentsKey: 'payment_due' },
-  { orderNumber: 503, customerName: 'אלי מזרחי', phone: '054-1112233', passengersSail: 8, passengersActivity: 0, currency: 'ש"ח', paymentType: 'transfer', commentsKey: 'large_group' },
-  { orderNumber: 504, customerName: 'מירב לוי', phone: '058-7654321', passengersSail: 0, passengersActivity: 1, currency: 'ש"ח', paymentType: 'bit', commentsKey: 'equipment_only' },
+  { orderNumber: 501, customerName: 'דני כהן', phone: '050-1234567', passengersSail: 4, passengersActivity: 3, orderDate: '2025-07-10', finalPrice: 450, currency: 'ש"ח', paymentType: 'credit', commentsKey: 'none' },
+  { orderNumber: 502, customerName: 'שרה לוי', phone: '052-9876543', passengersSail: 2, passengersActivity: 2, orderDate: '2025-07-11', finalPrice: 300, currency: 'ש"ח', paymentType: 'cash', commentsKey: 'payment_due' },
+  { orderNumber: 503, customerName: 'אלי מזרחי', phone: '054-1112233', passengersSail: 8, passengersActivity: 0, orderDate: '2025-07-12', finalPrice: 800, currency: 'ש"ח', paymentType: 'transfer', commentsKey: 'large_group' },
+  { orderNumber: 504, customerName: '', phone: null, passengersSail: -1, passengersActivity: 0, orderDate: null, finalPrice: -100, currency: 'ש"ח', paymentType: 'bit', commentsKey: 'equipment_only' },
 ];
 
 const OrderDetailsTable: React.FC = () => {
@@ -31,26 +30,9 @@ const OrderDetailsTable: React.FC = () => {
   return (
     <div className="orders-card">
       <div className="card-header">
-        {/* שימוש ב-flexbox כדי למקם את הכותרת והאייקון */}
         <div className="title-container">
+          <HiOutlineExternalLink className="header-icon" />
           <h2 className="card-title">{t('shipmentOrders.pageTitle')}</h2>
-          {/* הוספת אייקון SVG */}
-          <svg
-            className="header-icon"
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-            <polyline points="15 3 21 3 21 9" />
-            <line x1="10" y1="14" x2="21" y2="3" />
-          </svg>
         </div>
       </div>
 
@@ -63,6 +45,7 @@ const OrderDetailsTable: React.FC = () => {
               <th>{t('shipmentOrders.phone')}</th>
               <th>{t('shipmentOrders.passengersSail')}</th>
               <th>{t('shipmentOrders.passengersActivity')}</th>
+              <th>{t('shipmentOrders.orderDate')}</th>
               <th>{t('shipmentOrders.finalPrice')}</th>
               <th>{t('shipmentOrders.paymentType')}</th>
               <th>{t('shipmentOrders.comments')}</th>

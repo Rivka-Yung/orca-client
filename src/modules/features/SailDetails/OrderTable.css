@@ -1,6 +1,4 @@
-/* ======================================================= */
-/*             עיצוב בסיסי (תצוגת Desktop)                 */
-/* ======================================================= */
+
 
 .orders-card {
     background-color: white;
@@ -9,23 +7,25 @@
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
     width: 100%;
     max-width: 1410px;
-    margin: 0 auto; /* ✅ התיקון: הורדנו את המרווח האנכי (20px) */
+    margin: 0 auto; 
     padding: 24px;
     box-sizing: border-box;
 }
 
-/* ✅ תיקון: יישור הכותרת והאייקון באותה שורה */
 .card-header {
     display: flex;
-    justify-content: flex-end;
-    /* יישור לימין */
+    justify-content: flex-start; 
     align-items: center;
-    gap: 10px;
     border-bottom: 3px solid #0d3d6f;
-    /* קו מוצק שנמתח לכל הרוחב */
     padding-bottom: 16px;
     margin-bottom: 8px;
     margin-top: 2%;
+}
+
+.title-container {
+    display: flex;          
+    align-items: center;     
+    gap: 10px;               
 }
 
 .card-title {
@@ -42,7 +42,7 @@
     flex-shrink: 0;
 }
 
-/* ✅ תיקון: קונטיינר הטבלה תמיד יאפשר גלילה אם התוכן חורג */
+/* קונטיינר הטבלה תמיד יאפשר גלילה אם התוכן חורג */
 .table-container {
     overflow-x: auto;
 }
@@ -51,7 +51,7 @@
     width: 100%;
     border-collapse: collapse;
     text-align: right;
-    /* ✅ קריטי: הגדרת רוחב מינימלי כדי לכפות גלילה במובייל */
+    /*  הגדרת רוחב מינימלי כדי לכפות גלילה במובייל */
     min-width: 900px;
 }
 
@@ -120,14 +120,9 @@
 }
 
 
-/* ======================================================= */
-/*          ✅ התאמות קלות למסכים קטנים                    */
-/* ======================================================= */
 @media (max-width: 767px) {
     .orders-card {
-        /* במובייל, אין צורך לשנות את הרוחב. הוא יתאים את עצמו אוטומטית ל-100% */
         padding: 15px;
-        /* במובייל, אפשר להצמיד לקצוות המסך אם רוצים */
         border-radius: 0;
         border-left: none;
         border-right: none;

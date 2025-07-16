@@ -203,6 +203,7 @@
         "phone": "Phone",
         "passengersSail": "Passengers (Sail)",
         "passengersActivity": "Passengers (Activity)",
+        "orderDate": "Order Date",
         "finalPrice": "Final Price",
         "paymentType": "Payment Type",
         "comments": "Comments",
@@ -221,5 +222,10 @@
             "large_group": "Large group,\nrequires\napproval",
             "equipment_only": "Equipment order\nonly"
         }
+    },
+    "sailActionBar": {
+        "addOrder": "Add New Order to This Sail",
+        "editSail": "Edit Sail Details",
+        "backToList": "Back to Sails List"
     }
 }
