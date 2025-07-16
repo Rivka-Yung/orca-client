@@ -45,14 +45,14 @@ module.exports = {
     plugins: [
         new HtmlWebpackPlugin({
             template: './index.html',
-            // favicon: './public/favicon.ico' // הוסף אם יש לך favicon
+            // favicon: './public/favicon.ico' 
         }),
         new Dotenv({
-            path: './.env', // הנתיב לקובץ ה-.env שלך
-            safe: true, // אם true, יוודא שכל המשתנים מקובץ .env.example קיימים
-            systemvars: true, // יטען גם משתני סביבה מהמערכת
-            silent: true, // לא יציג אזהרות לקונסול
-            defaults: false // לא יטען קובץ .env.defaults
+            path: './.env', 
+            safe: true, 
+            systemvars: true, 
+            silent: true, 
+            defaults: false 
         })
     ],
     devServer: {
@@ -60,7 +60,7 @@ module.exports = {
             directory: path.join(__dirname, 'public'),
         },
         compress: true,
-        port: 3000,
+        port: 8080,
         hot: true,
         open: true,
         historyApiFallback: true,

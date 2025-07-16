@@ -2,13 +2,9 @@ import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit';
 import metadataService from '../../services/metadata.service';
 
 
-interface Activity { id: number; name: string; /* ...שדות נוספים */ }
-
-
-
 // זהו הטיפוס של האובייקט המלא שה-API מחזיר
 interface Metadata {
-    activities: Activity[];
+    activities: any[];
     populationTypes: any[];
     permissions: any[];
 }
@@ -22,9 +18,9 @@ interface MetadataState {
 
 
 export const fetchMetadata = createAsyncThunk<
-    Metadata, 
-    void,    
-    { rejectValue: string } 
+    Metadata,
+    void,
+    { rejectValue: string }
 >(
     'metadata/fetch',
     async (_, thunkAPI) => {
@@ -56,7 +52,7 @@ const metadataSlice = createSlice({
             .addCase(fetchMetadata.pending, (state) => {
                 state.status = 'loading';
             })
-            .addCase(fetchMetadata.fulfilled, (state, action: PayloadAction<Metadata>) => { 
+            .addCase(fetchMetadata.fulfilled, (state, action: PayloadAction<Metadata>) => {
                 state.status = 'succeeded';
                 state.data = action.payload;
             })
