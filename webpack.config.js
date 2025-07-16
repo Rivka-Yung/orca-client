@@ -1,4 +1,5 @@
 const path = require('path');
+const Dotenv = require('dotenv-webpack');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 
 module.exports = {
@@ -28,7 +29,7 @@ module.exports = {
                     filename: 'assets/[name].[hash][ext][query]'
                 }
             },
-          
+
         ],
     },
     resolve: {
@@ -44,8 +45,15 @@ module.exports = {
     plugins: [
         new HtmlWebpackPlugin({
             template: './index.html',
-            // favicon: './public/favicon.ico' // הוסף אם יש לך favicon
+            // favicon: './public/favicon.ico' 
         }),
+        new Dotenv({
+            path: './.env', 
+            safe: true, 
+            systemvars: true, 
+            silent: true, 
+            defaults: false 
+        })
     ],
     devServer: {
         static: {
