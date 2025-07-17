@@ -109,30 +109,43 @@
     "dropdown": {
         "selectPlaceholder": "اختر..."
     },
-    "grid": {
-        "tableLabel": "جدول حالة الإبحار حسب الوقت والقوارب",
-        "columnBoat": "قارب",
-        "rowTime": "صف للوقت"
-    },
-    "sail": {
-        "addBooking": "إضافة حجز للإبحار",
-        "createNew": "إنشاء إبحار جديد",
-        "phoneBooking": "حجز هاتفي",
-        "departureTime": "وقت المغادرة",
-        "notes": "ملاحظات الإبحار",
-        "total": "الإجمالي",
-        "populationType": "نوع العميل",
-        "numberTwo": "*رقم 2",
-        "customerName": "الاسم",
-        "clickForDetails": "انقر للتفاصيل"
-    },
+      "grid": {
+  "loading": "جاري تحميل البيانات",
+  "error": "حدث خطأ أثناء تحميل البيانات",
+  "noData": "لا توجد بيانات للعرض",
+  "tableLabel": "جدول الإبحار",
+  "columnBoat": "قارب",
+  "rowTime": "صف للوقت"
+},
+      "sail": {
+    "addBooking": "إضافة حجز",
+    "createNew": "إنشاء رحلة جديدة",
+    "phoneBooking": "حجز هاتفي",
+    "departureTime": "وقت المغادرة",
+    "bookingList": "قائمة الحجوزات",
+    "customerName": "اسم العميل",
+    "notes": "ملاحظات الرحلة",
+    "total": "الإجمالي",
+    "populationType": "نوع المجموعة",
+    "numberTwo": "*رقم 2",
+    "phoneLabel": "الهاتف",
+    "clickForDetails": "اضغط للتفاصيل",
+    "inActivity": "قيد النشاط",
+       "noPhoneNumber": "لا يوجد رقم هاتف لهذا الزبون.",
+    "dialPrompt": "هل تريد الاتصال بهذا الرقم؟",
+      "dialButton": "اتصل",
+    "cancelButton": "إلغاء",
+    "closeButton": "إغلاق"
+  
+  },
     "boats": {
-        "1": "الصاروخ الأزرق (البوابة أ)",
-        "2": "إعصار (البوابة ب)",
-        "3": "كاميكازي (البوابة ج)",
-        "4": "طوربيد (البوابة د)",
-        "5": "ليفي (اختياري)"
-    },
+    "blue_missile_gate_a": " الصاروخ الأزرق (بوابة أ)",
+    "typhoon_gate_b": " تايفون (بوابة ب)",
+    "kamikaze_gate_c": " كاميكازي (بوابة ج)",
+    "torpedo_gate_d": " טורبيدو (بوابة د)",
+    "levi_optional": " ليفي (اختياري)",
+    "inactiveBoat": "القارب غير نشط"
+  },
     "SkipperDashboard": {
         "boatInSea": "القارب في البحر",
         "boatWaiting": "القارب بانتظار الانطلاق",
