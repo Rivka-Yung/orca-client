@@ -18,7 +18,8 @@
         "openNewCruise": "Open New Cruise",
         "connectExistingCustomer": "Connect Existing Customer",
         "saveNewCustomer": "Save New Customer",
-        "edit": "Edit"
+        "edit": "Edit",
+        "loading": "Loading..."
     },
     "newOrderStepper": {
         "step1_activity": "Select Activity",
