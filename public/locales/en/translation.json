@@ -109,30 +109,43 @@
     "dropdown": {
         "selectPlaceholder": "Select..."
     },
-    "grid": {
-        "tableLabel": "Sails status table by time and boats",
-        "columnBoat": "Boat",
-        "rowTime": "Row for time"
-    },
-    "sail": {
-        "addBooking": "Add booking to sail",
-        "createNew": "Create new sail",
-        "phoneBooking": "Phone booking",
-        "departureTime": "Departure time",
-        "notes": "Sail notes",
-        "total": "Total",
-        "populationType": "Customer type",
-        "numberTwo": "*Number 2",
-        "customerName": "Name",
-        "clickForDetails": "Click for details"
-    },
-    "boats": {
-        "1": "Blue Missile (Gate A)",
-        "2": "Typhoon (Gate B)",
-        "3": "Kamikaze (Gate C)",
-        "4": "Torpedo (Gate D)",
-        "5": "Levi (Optional)"
-    },
+     "grid": {
+  "loading": "Loading data",
+  "error": "An error occurred while loading data",
+  "noData": "No data to display",
+  "tableLabel": "Sailing Table",
+  "columnBoat": "Boat",
+  "rowTime": "Row for Time"
+},
+   "sail": {
+    "addBooking": "Add Booking",
+    "createNew": "Create New Sail",
+    "phoneBooking": "Phone Booking",
+    "departureTime": "Departure Time",
+    "bookingList": "Bookings List",
+    "customerName": "Customer Name",
+    "notes": "Sail Notes",
+    "total": "Total",
+    "populationType": "Population Type",
+    "numberTwo": "*Number 2",
+    "phoneLabel": "Phone",
+    "clickForDetails": "Click for details",
+    "inActivity": "In Activity",
+      "noPhoneNumber": "No phone number available for this customer.",
+    "dialPrompt": "Do you want to dial this number?",
+        "dialButton": "Dial",
+    "cancelButton": "Cancel",
+    "closeButton": "Close"
+   
+  },
+   "boats": {
+    "blue_missile_gate_a": " Blue Missile (Gate A)",
+    "typhoon_gate_b": " Typhoon (Gate B)",
+    "kamikaze_gate_c": " Kamikaze (Gate C)",
+    "torpedo_gate_d": " Torpedo (Gate D)",
+    "levi_optional": " Levi (Optional)",
+    "inactiveBoat": "Boat Inactive"
+  },
     "SkipperDashboard": {
       "boatInSea": "Boat at Sea",
       "boatWaiting": "Boat Waiting to Depart",

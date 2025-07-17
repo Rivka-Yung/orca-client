@@ -1,37 +1,47 @@
+
 import { useTranslation } from 'react-i18next';
-
-
-import './SailItem.css';
 import { Sail, Booking } from './types'; 
 
-import {populationMap,activityMap} from './translationMaps';
+import './SailItem.css';
 
-
-// הגדרנו את ה-props של הקומפוננטה
 interface SailItemProps {
-  sail?: Sail; // ה-prop הוא אופציונלי, בדיוק כמו בקוד המקורי
+  sail?: Sail;
 }
-
-// ==================== סוף התיקון ====================
-
-
-// 2. החלפת 'any' בטיפוס שהגדרנו
 const SailItem = ({ sail }: SailItemProps) => {
-  // const { t } = useTranslation();
-
   const { t, i18n } = useTranslation();
-const isRtl = i18n.dir() === 'rtl';
+  const isRtl = i18n.dir() === 'rtl';
 
-  // הלוגיקה כאן נשארת זהה לחלוטין
-  const getStatusClass = (status: string) => {
-    switch (status) {
-      case 'יצאה': return 'status-at-sea';
-      case 'הסירה הבאה בתור': return 'status-next';
-      case 'הזמנה באיחור': return 'status-expired';
-      case 'טרם יצאה': return 'status-pending';
-      default: return 'status-pending';
+  const getStatusClass = (sail: Sail): string => {
+    // קבוע לדקות איחור
+    const LATE_THRESHOLD_MINUTES = 15;
+
+    // 1. אם יש זמן יציאה בפועל -> הסירה בים (כחול)
+    if (sail.actual_start_time) {
+      return 'status-at-sea';
     }
+
+    // 2. אם יש שיוט הבא (ורוד)
+        if (sail.is_next_sail) {
+        return 'status-next';
+    }
+    // 3. בדוק אם יש איחור בהזמנה טלפונית (אדום)
+    const hasPhoneBooking = sail.bookings?.some((booking: Booking) => booking.is_phone_booking);
+    if (hasPhoneBooking) {
+        const plannedTime = new Date(sail.planned_start_time).getTime();
+        const now = new Date().getTime();
+        // מחשבים את הפרש הזמן בדקות
+        const diffMinutes = (now - plannedTime) / (1000 * 60);
+
+        if (diffMinutes >= LATE_THRESHOLD_MINUTES) {
+            return 'status-expired';
+        }
+    }
+
+    // 4. ברירת מחדל: השיוט עדיין ממתין (לבן)
+    // בעתיד אפשר להוסיף פה את הסטטוס ה"ורוד" (status-next) אם תרצי
+    return 'status-pending'; 
   };
+
 
   const handleAddBooking = () => {
     console.log('+');
@@ -41,81 +51,68 @@ const isRtl = i18n.dir() === 'rtl';
   };
 
   const handleCustomerClick = (customerName: string, customerPhone: string) => {
-    alert(`${customerName}\nטלפון: ${customerPhone}`);
+    alert(`${customerName}\n${t('sail.phoneLabel')}: ${customerPhone}`);
   };
-
-
-
 
   const getTotalParticipants = () => {
-  if (!sail?.bookings) return { breakdown: '', total: 0 };
-
-  let totalSail = 0;
-  let totalActivity = 0;
-
-  sail.bookings.forEach((booking: Booking) => {
-    totalSail += booking.num_people_sail || 0;
-    totalActivity += booking.num_people_activity || 0;
-  });
-
-  const parts = [];
-  const activityKey = activityMap[sail.main_activity]; // ממפה את הפעילות
-  if (totalActivity > 0 && activityKey) {
-    parts.push(`${totalActivity} ${t(`enums.activityTypes.${activityKey}`)}`);
-  }
-  if (totalSail > 0) {
-    parts.push(`${totalSail} ${t('grid.columnBoat')}`); // במקום לכתוב "סירה"
-  }
-
-  return {
-    total: totalSail + totalActivity,
-    breakdown: parts.join(', ')
+    if (!sail) return { breakdown: '', total: 0 };
+    const parts = [];
+    if (sail.total_people_on_activity > 0) {
+      parts.push(`${sail.total_people_on_activity} ${t('sail.inActivity', 'בפעילות')}`);
+    }
+    if (sail.total_people_on_sail > 0) {
+      parts.push(`${sail.total_people_on_sail} ${t('grid.columnBoat')}`);
+    }
+    return {
+      total: sail.total_people_on_sail + sail.total_people_on_activity,
+      breakdown: parts.join(', ')
+    };
   };
-};
- 
 
-  const hasPhoneBooking = sail?.bookings?.some((booking: Booking) => booking.is_phone_booking);
-  const statusClass = getStatusClass(sail?.status || ''); // הוספנו fallback למקרה ש-sail.status לא קיים
-  const participantsSummary = getTotalParticipants();
-
+  // אם אין נתוני שיוט (תא ריק)
   if (!sail) {
     return (
       <div className="sail-item empty">
         <div className="top-row">
-          {/* ==================== שינוי כאן ==================== */}
           <button className="add-button" onClick={handleAddBooking} aria-label={t('sail.addBooking')}>+</button>
         </div>
         <div className="create-new-sail" onClick={handleAddNewBooking}
           onKeyDown={(e) => e.key === 'Enter' && handleAddNewBooking()}
           role="button"
           tabIndex={0}
-          // ==================== שינוי כאן ====================
           aria-label={t('sail.createNew')}>
-          {/* ==================== שינוי כאן ==================== */}
           {t('sail.createNew')}
         </div>
       </div>
     );
   }
+  
+  // קביעת הסטטוס והמשתנים האחרים
+  const hasPhoneBooking = sail.bookings?.some((booking: Booking) => booking.is_phone_booking);
+  const statusClass = getStatusClass(sail); // <--- שימוש בפונקציה המשודרגת
+  const participantsSummary = getTotalParticipants();
+  
+  const displayTime = new Date(sail.planned_start_time).toLocaleTimeString('he-IL', {
+    hour: '2-digit',
+    minute: '2-digit'
+  });
 
-   return (
+  return (
+    // כאן אנחנו משתמשים ב-statusClass שהתקבל
     <div className={`sail-item ${statusClass}`} dir={isRtl ? 'rtl' : 'ltr'}>
-
-    {/* <div className={`sail-item ${statusClass}`}> */}
       <div className="top-row">
         <button className="add-button" onClick={handleAddBooking} aria-label={t('sail.addBooking')}>+</button>
         {hasPhoneBooking && <div className="phone-text" aria-label={t('sail.phoneBooking')}>{t('sail.phoneBooking')}</div>}
       </div>
-      <div className="departure-time">{t('sail.departureTime')}: {sail.planned_start_time}</div>
+      <div className="departure-time">{t('sail.departureTime')}: {displayTime}</div>
       <hr className="divider" aria-hidden="true" />
       <div className="bookings-list" role="region" aria-label={t('sail.bookingList')}>
-        {/* 4. החלפת 'any' בטיפוס Booking גם כאן */}
         {sail.bookings?.map((booking: Booking) => (
           <div key={booking.booking_id} className="booking-item">
             <div
               className="customer-name"
-              onClick={() => handleCustomerClick(booking.customer_name, booking.customer_phone)}
-              onKeyDown={(e) => e.key === 'Enter' && handleCustomerClick(booking.customer_name, booking.customer_phone)}
+              onClick={() => handleCustomerClick(booking.customer_name, booking.customer_phone_number)}
+              onKeyDown={(e) => e.key === 'Enter' && handleCustomerClick(booking.customer_name, booking.customer_phone_number)}
               role="button"
               tabIndex={0}
               aria-label={`${t('sail.customerName')}: ${booking.customer_name}, ${t('sail.clickForDetails')}`}
@@ -123,31 +120,27 @@ const isRtl = i18n.dir() === 'rtl';
               {t('sail.customerName')}: {booking.customer_name}
             </div>
             <div className="participant-count">
-              {/* שיט: {booking.num_people_activity || 0} {sail.main_activity}, {booking.num_people_sail || 0} סירה */}
-              {t('sail.total')}: {booking.num_people_activity || 0} {t(`enums.activityTypes.${activityMap[sail.main_activity]}`)}, {booking.num_people_sail || 0} {t('grid.columnBoat')}
-
+              {t('sail.total')}: {booking.num_people_activity || 0} {t('sail.inActivity', 'בפעילות')}, {booking.num_people_sail || 0} {t('grid.columnBoat')}
             </div>
             <hr className="divider" aria-hidden="true" />
           </div>
         ))}
       </div>
-      {sail.notes?.trim() && (
-        <div className="sail-notes" aria-label={`${t('sail.notes')}: ${sail.notes}`}>
-          {t('sail.notes')}: {sail.notes}
+      {sail.sail_notes?.trim() && (
+        <div className="sail-notes" aria-label={`${t('sail.notes')}: ${sail.sail_notes}`}>
+          {t('sail.notes')}: {sail.sail_notes}
         </div>
       )}
       <div className="footer-box">
         <div className="participants-summary">
           {t('sail.total')}: {participantsSummary.breakdown}
         </div>
-        <div className="population-summary" aria-label={`${t('sail.populationType')}: ${sail.population_type}`}>
-          {/* {t('sail.populationType')}: {sail.population_type} */}
-          {t('sail.populationType')}: {t(`enums.populationTypes.${populationMap[sail.population_type]}`)}
-
+        <div className="population-summary" aria-label={`${t('sail.populationType')}: ${sail.population_type_name}`}>
+          {t('sail.populationType')}: {sail.population_type_name}
         </div>
       </div>
-      <div className="orca-escort-placeholder">
-        {sail.requires_orca_escort_2 && (
+         <div className="orca-escort-placeholder">
+        {sail.require_orca_escort && (
           <div className="orca-escort-text" aria-label={t('sail.numberTwo')}>{t('sail.numberTwo')}</div>
         )}
       </div>
