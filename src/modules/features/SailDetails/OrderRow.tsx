@@ -46,27 +46,40 @@ const OrderRow: React.FC<OrderRowProps> = ({ order }) => {
 
       case 'phone':
         if (typeof value !== 'string') return '-';
-        return value;
+
+        // מסיר תווים לא מספריים (כמו רווחים, מקפים, סוגריים)
+        const digitsOnly = value.replace(/\D/g, '');
+
+        // בודק שאורך המספר הוא 9 או 10 ספרות
+        if (digitsOnly.length < 9 || digitsOnly.length > 10) return '-';
+        return digitsOnly;
+
+      case 'number':
+        {
+          let numValue = Number(value);
+          if (isNaN(numValue) || numValue < 0) {
+            numValue = 0;
+          }
+          const rounded = Math.floor(numValue); 
+          return rounded.toString();
+        }
 
       case 'price':
-      case 'number':
-        let num = Number(value);
-        if (isNaN(num) || num < 0) {
-          num = 0; 
+        {
+          let priceValue = Number(value);
+          if (isNaN(priceValue) || priceValue < 0) {
+            priceValue = 0;
+          }
+          return `${priceValue.toFixed(2)} ${order.currency}`;
         }
-        const displayValue = Math.floor(num).toString();
 
-        if (type === 'price') {
-          return `${displayValue} ${order.currency}`;
-        }
-        return displayValue;
 
       case 'text':
       default:
         return String(value);
     }
   };
-  
+
   const commentText = t(`shipmentOrders.commentsText.${order.commentsKey}`);
 
   return (

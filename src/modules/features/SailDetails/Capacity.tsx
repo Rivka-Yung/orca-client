@@ -17,7 +17,6 @@ const CapacitySummaryCard: React.FC<CapacitySummaryCardProps> = ({
   const { t } = useTranslation();
 
   const validatedMaxCapacity = Math.max(0, Math.floor(maxCapacity || 0));
-
   const validatedOccupancySail = Math.max(0, Math.floor(occupancySail || 0));
   const validatedOccupancyActivity = Math.max(0, Math.floor(occupancyActivity || 0));
   const totalCurrentOccupancy = validatedOccupancySail + validatedOccupancyActivity;
@@ -38,19 +37,16 @@ const CapacitySummaryCard: React.FC<CapacitySummaryCardProps> = ({
       </div>
 
       <div className="metrics-container">
-        {/* מדד: קיבולת מירבית */}
         <div className="metric-item">
           <div className="metric-label">{t('capacitySummary.maxCapacity')}</div>
           <div className="metric-value dark-blue">{validatedMaxCapacity}</div>
         </div>
 
-        {/* מדד: תפוסה נוכחית */}
         <div className="metric-item">
           <div className="metric-label">{t('capacitySummary.currentOccupancy')}</div>
           <div className="metric-value blue">{totalCurrentOccupancy}</div>
         </div>
 
-        {/* מדד: מקומות פנויים */}
         <div className="metric-item">
           <div className="metric-label">{t('capacitySummary.availableSpots')}</div>
           <div className="metric-value green">{availableSpots}</div>

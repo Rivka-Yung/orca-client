@@ -3,44 +3,42 @@ import './ButtonDetail.css';
 import { useTranslation } from 'react-i18next';
 
 interface SailActionBarProps {
-    // onAddClick: () => void;
-    // onUpdateClick: () => void;
-    // onSettingsClick: () => void;
-    isAddDisabled?: boolean;
-    isUpdateDisabled?: boolean;
-    isSettingsDisabled?: boolean;
+  isAddDisabled?: boolean;
+  isUpdateDisabled?: boolean;
+  isSettingsDisabled?: boolean;
 }
 
 const SailActionBar: React.FC<SailActionBarProps> = ({
-    
+  isAddDisabled = false,
+  isUpdateDisabled = false,
+  isSettingsDisabled = false,
 }) => {
-    const { t } = useTranslation();
+  const { t } = useTranslation();
 
-    return (
-        <div className="sail-action-bar">
-            {/* כפתור חזרה לרשימה */}
-            <button
-                className="action-button secondary-action"
-            >
-                {t('sailActionBar.backToList')}
-            </button>
+  return (
+    <div className="sail-action-bar">
+      <button
+        className="action-button secondary-action"
+        disabled={isSettingsDisabled}
+      >
+        {t('sailActionBar.backToList')}
+      </button>
 
-            {/* כפתור עריכה */}
-            <button
-                className="action-button secondary-action"
+      <button
+        className="action-button secondary-action"
+        disabled={isUpdateDisabled}
+      >
+        {t('sailActionBar.editSail')}
+      </button>
 
-            >
-                {t('sailActionBar.editSail')}
-            </button>
-
-            {/* כפתור הוספת הזמנה */}
-            <button
-                className="action-button primary-action"
-            >
-                {t('sailActionBar.addOrder')}
-            </button>
-        </div>
-    );
+      <button
+        className="action-button primary-action"
+        disabled={isAddDisabled}
+      >
+        {t('sailActionBar.addOrder')}
+      </button>
+    </div>
+  );
 };
 
 export default SailActionBar;
