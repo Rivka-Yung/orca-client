@@ -118,15 +118,20 @@
   "rowTime": "صف للوقت"
 },
       "sail": {
+            "participantBreakdown": "الإجمالي: {{activityCount}} في النشاط، {{sailCount}} في القارب",
+           "departureTime": "وقت المغادرة: {{time}}",
+    "notes": "ملاحظات الرحلة: {{notes}}",
+    "populationType": "نوع العميل: {{type}}",
+    "totalSummary": "الإجمالي: {{summary}}",
+        "customerName": "اسم العميل: {{name}}",
     "addBooking": "إضافة حجز",
     "createNew": "إنشاء رحلة جديدة",
     "phoneBooking": "حجز هاتفي",
-    "departureTime": "وقت المغادرة",
+
     "bookingList": "قائمة الحجوزات",
-    "customerName": "اسم العميل",
-    "notes": "ملاحظات الرحلة",
+
     "total": "الإجمالي",
-    "populationType": "نوع المجموعة",
+
     "numberTwo": "*رقم 2",
     "phoneLabel": "الهاتف",
     "clickForDetails": "اضغط للتفاصيل",
@@ -138,14 +143,13 @@
     "closeButton": "إغلاق"
   
   },
-    "boats": {
-    "blue_missile_gate_a": " الصاروخ الأزرق (بوابة أ)",
-    "typhoon_gate_b": " تايفون (بوابة ب)",
-    "kamikaze_gate_c": " كاميكازي (بوابة ج)",
-    "torpedo_gate_d": " טורبيدو (بوابة د)",
-    "levi_optional": " ليفي (اختياري)",
-    "inactiveBoat": "القارب غير نشط"
-  },
+      "boats": {
+      "1": "الصاروخ الأزرق (بوابة أ)",
+      "2": "تايفون (بوابة ب)",
+      "3": "بيدو (بوابة د)",
+      "4": "ليفي (اختياري)",
+      "5": "كاميكازي (بوابة ج)"
+    },
     "SkipperDashboard": {
         "boatInSea": "القارب في البحر",
         "boatWaiting": "القارب بانتظار الانطلاق",

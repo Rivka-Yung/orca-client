@@ -27,6 +27,7 @@ export interface Sail {
   total_people_on_activity: number;
   bookings: Booking[];
    is_next_sail?: boolean; 
+   status:string
  
 }
 
