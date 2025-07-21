@@ -109,46 +109,42 @@
     "dropdown": {
         "selectPlaceholder": "اختر..."
     },
-      "grid": {
-  "loading": "جاري تحميل البيانات",
-  "error": "حدث خطأ أثناء تحميل البيانات",
-  "noData": "لا توجد بيانات للعرض",
-  "tableLabel": "جدول الإبحار",
-  "columnBoat": "قارب",
-  "rowTime": "صف للوقت"
-},
-      "sail": {
-            "participantBreakdown": "الإجمالي: {{activityCount}} في النشاط، {{sailCount}} في القارب",
-           "departureTime": "وقت المغادرة: {{time}}",
-    "notes": "ملاحظات الرحلة: {{notes}}",
-    "populationType": "نوع العميل: {{type}}",
-    "totalSummary": "الإجمالي: {{summary}}",
+    "grid": {
+        "loading": "جاري تحميل البيانات",
+        "error": "حدث خطأ أثناء تحميل البيانات",
+        "noData": "لا توجد بيانات للعرض",
+        "tableLabel": "جدول الإبحار",
+        "columnBoat": "قارب",
+        "rowTime": "صف للوقت"
+    },
+    "sail": {
+        "participantBreakdown": "الإجمالي: {{activityCount}} في النشاط، {{sailCount}} في القارب",
+        "departureTime": "وقت المغادرة: {{time}}",
+        "notes": "ملاحظات الرحلة: {{notes}}",
+        "populationType": "نوع العميل: {{type}}",
+        "totalSummary": "الإجمالي: {{summary}}",
         "customerName": "اسم العميل: {{name}}",
-    "addBooking": "إضافة حجز",
-    "createNew": "إنشاء رحلة جديدة",
-    "phoneBooking": "حجز هاتفي",
-
-    "bookingList": "قائمة الحجوزات",
-
-    "total": "الإجمالي",
-
-    "numberTwo": "*رقم 2",
-    "phoneLabel": "الهاتف",
-    "clickForDetails": "اضغط للتفاصيل",
-    "inActivity": "قيد النشاط",
-       "noPhoneNumber": "لا يوجد رقم هاتف لهذا الزبون.",
-    "dialPrompt": "هل تريد الاتصال بهذا الرقم؟",
-      "dialButton": "اتصل",
-    "cancelButton": "إلغاء",
-    "closeButton": "إغلاق"
-  
-  },
-      "boats": {
-      "1": "الصاروخ الأزرق (بوابة أ)",
-      "2": "تايفون (بوابة ب)",
-      "3": "بيدو (بوابة د)",
-      "4": "ليفي (اختياري)",
-      "5": "كاميكازي (بوابة ج)"
+        "addBooking": "إضافة حجز",
+        "createNew": "إنشاء رحلة جديدة",
+        "phoneBooking": "حجز هاتفي",
+        "bookingList": "قائمة الحجوزات",
+        "total": "الإجمالي",
+        "numberTwo": "*رقم 2",
+        "phoneLabel": "الهاتف",
+        "clickForDetails": "اضغط للتفاصيل",
+        "inActivity": "قيد النشاط",
+        "noPhoneNumber": "لا يوجد رقم هاتف لهذا الزبون.",
+        "dialPrompt": "هل تريد الاتصال بهذا الرقم؟",
+        "dialButton": "اتصل",
+        "cancelButton": "إلغاء",
+        "closeButton": "إغلاق"
+    },
+    "boats": {
+        "1": "الصاروخ الأزرق (بوابة أ)",
+        "2": "تايفون (بوابة ب)",
+        "3": "بيدو (بوابة د)",
+        "4": "ليفي (اختياري)",
+        "5": "كاميكازي (بوابة ج)"
     },
     "SkipperDashboard": {
         "boatInSea": "القارب في البحر",

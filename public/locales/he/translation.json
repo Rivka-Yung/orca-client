@@ -117,13 +117,11 @@
     "rowTime": "שורה לשעה"
   },
   "sail": {
-      "participantBreakdown": "סה\"כ: {{activityCount}} בפעילות, {{sailCount}} בסירה",
-   "departureTime": "שעת יציאת סירה: {{time}}",
+    "participantBreakdown": "סה\"כ: {{activityCount}} בפעילות, {{sailCount}} בסירה",
+    "departureTime": "שעת יציאת סירה: {{time}}",
     "notes": "הערות לשיוט: {{notes}}",
     "populationType": "סוג לקוח: {{type}}",
     "totalSummary": "סה\"כ: {{summary}}",
-
-
     "customerName": "שם לקוח: {{name}}",
     "addBooking": "הוספת הזמנה לשיוט",
     "createNew": "צור שיוט חדש",
@@ -131,25 +129,22 @@
     "bookingList": "רשימת הזמנות",
     "total": "סה\"כ",
     "numberTwo": "*מספר 2",
- "phoneLabel": "טלפון" ,
+    "phoneLabel": "טלפון",
     "clickForDetails": "לחץ לפרטים",
-     "inActivity": "בפעילות",
- "noPhoneNumber": "לא קיים מספר טלפון ללקוח זה.",
+    "inActivity": "בפעילות",
+    "noPhoneNumber": "לא קיים מספר טלפון ללקוח זה.",
     "dialPrompt": "האם לחייג למספר זה?",
-      "dialButton": "חייג",
+    "dialButton": "חייג",
     "cancelButton": "ביטול",
     "closeButton": "סגור"
-  
-
-
-     
-  },  "boats": {
-      "1": "טיל כחול (שער א)",
-      "2": "טייפון (שער ב)",
-      "3": "טורפדו (שער ד)",
-      "4": "לוי (אופציונלי)",
-      "5": "קמיקזה (שער ג)"
-    },
+  },
+  "boats": {
+    "1": "טיל כחול (שער א)",
+    "2": "טייפון (שער ב)",
+    "3": "טורפדו (שער ד)",
+    "4": "לוי (אופציונלי)",
+    "5": "קמיקזה (שער ג)"
+  },
   "SkipperDashboard": {
     "boatInSea": "הסירה בים",
     "boatWaiting": "הסירה ממתינה לצאת",
