@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Build artifacts
+dist/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+*.log
+.env
+.env.*
+.vscode/
+.idea/
+coverage/
+
+
+package-lock.json
+#README.md
+
+# Ignore CSS files not required for production
+src/App.css
+src/App.styles.css
+src/LanguageSelector.css
+src/index.css
+
+# Ignore test/demo pages
+src/pages/TestPage.tsx
+src/pages/SecondTestPage.jsx

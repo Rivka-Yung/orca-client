@@ -1,0 +1,162 @@
+.registration-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #003366;
+  font-family: 'Heebo', sans-serif;
+}
+
+.registration-card {
+  background: white;
+  border-radius: 8px;
+  padding: 2.5rem 2rem;
+  width: 100%;
+  max-width: 350px;
+  text-align: center;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  direction: rtl;
+}
+
+.logo-circle {
+  background: #003366;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  margin: 0 auto 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+
+.logo-circle span {
+  color: white;
+  font-size: 36px;
+}
+
+.registration-title {
+  color: #003366;
+  font-size: 24px;
+  margin-bottom: 2rem;
+}
+
+.form-input {
+  width: 100%;
+  max-width: 320px;
+  padding: 0.75rem;
+  margin: 0 0 1rem 0;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  text-align: right;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.role-buttons-container {
+  display: flex;
+  gap: 12px;
+  margin: 1rem 0;
+  width: 100%;
+  justify-content: center;
+  padding: 0;
+}
+
+.role-button {
+  background-color: #f0f0f0;
+  border: 1px solid #b0b0b0;
+  color: #333;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  flex: 1;
+}
+
+.role-button.active {
+  background-color: #40A9FF;
+  color: white;
+  border: none;
+}
+
+.register-link-container {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+
+.register-link {
+  color: #40A9FF;
+  text-decoration: none;
+  margin-right: 5px;
+}
+
+.submit-btn {
+  width: 100%;
+  background-color: #002b5c;;
+  color: white;
+  padding: 0.75rem;
+  border: none;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+  cursor: pointer;
+}
+
+.submit-btn:hover {
+  background-color: #001e40;
+}
+
+.additional-btn {
+  width: 100%;
+  background-color: #F0F0F0;
+  color: #333;
+  padding: 0.75rem;
+  border: none;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+  cursor: pointer;
+}
+.error-msg {
+  color: #d32f2f;
+  font-size: 0.8rem;
+  margin-top: -10px;
+  margin-bottom: 10px;
+  padding-right: 4px;
+}
+.loading-spinner {
+  text-align: center;
+  color: #40A9FF;
+  font-weight: bold;
+}
+.loading-spinner::after {
+  content: "";
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border: 3px solid #40A9FF;
+  border-top: 3px solid transparent;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* Toastify custom styles */
+.Toastify__toast {
+  font-family: 'Rubik', 'Heebo', sans-serif;
+  font-size: 14px;
+}
+
+.Toastify__toast--success {
+  background: #4caf50;
+}
+
+.Toastify__toast--error {
+  background: #f44336;
+}
