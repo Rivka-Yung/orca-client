@@ -88,10 +88,10 @@ const Step1_ActivitySelection: React.FC<Step1Props> = ({ onSelectionChange }) =>
 
     const [isLoading, setIsLoading] = useState<boolean>(false);
 
-  
+
     const onSubmit: SubmitHandler<IFormInputStep1> = async (data) => {
-        setIsLoading(true);
-        setSearchResults(null); 
+        // setIsLoading(true);
+        setSearchResults(null);
         setSelectedCruiseId(null);
 
         const params: CheckAvailabilityParams = {
@@ -106,7 +106,7 @@ const Step1_ActivitySelection: React.FC<Step1Props> = ({ onSelectionChange }) =>
         console.log('Submitting to the REAL server with params:', params);
 
         try {
-           
+
             const results: AvailableSailResponse = await bookingService.checkAvailability(params);
 
             console.log('Received from server:', results);
@@ -118,7 +118,7 @@ const Step1_ActivitySelection: React.FC<Step1Props> = ({ onSelectionChange }) =>
 
         } catch (error) {
             console.error("Failed to check availability:", error);
-           
+
             setMessage("An error occurred while searching. Please try again.");
         } finally {
             setIsLoading(false);
@@ -208,7 +208,7 @@ const Step1_ActivitySelection: React.FC<Step1Props> = ({ onSelectionChange }) =>
             <div className="cruise-results-container">
 
                 <h3 className="results-title">{t('step1_activitySelection.resultsTitle')}</h3>
-                {!searchResults ? (
+                {!searchResults || !searchResults?.exactMatch ?(
                     <div className="results-placeholder">
                         <span className="warning-circle">!</span>
                         {message}
