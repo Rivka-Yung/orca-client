@@ -75,6 +75,11 @@
   flex: 1;
 }
 
+.role-button:hover {
+  border-color: #40A9FF;
+  color: #40A9FF;
+}
+
 .role-button.active {
   background-color: #40A9FF;
   color: white;
