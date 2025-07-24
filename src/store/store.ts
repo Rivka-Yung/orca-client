@@ -1,11 +1,17 @@
 import { configureStore } from '@reduxjs/toolkit';
 import metadataReducer from './slices/metadataSlice';
+// import newOrderReducer from './slices/newOrderSlice';
+import stepperReducer from './slices/newOrder/stepperSlice';
+import orderReducer from './slices/newOrder/orderSlice';
 
 
 export const store = configureStore({
     reducer: {
         metadata: metadataReducer,
-        
+        stepper: stepperReducer,
+        order: orderReducer,
+
+
     },
 });
 

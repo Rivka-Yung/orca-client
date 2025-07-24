@@ -1,25 +1,38 @@
 // src/modules/pages/CreateOrderPage.tsx 
 
-import React, { useState } from 'react';
+import React from 'react'; 
 import './CreateOrderPage.css';
 import { useTranslation } from 'react-i18next';
 
-// -- Imports for UI Components --
+
+import { useAppSelector, useAppDispatch } from '../../store/reduxHooks'; 
+import {
+    selectCurrentStep,
+    selectIsStepComplete,
+    goToNextStep,
+    goToPreviousStep,
+    goToStep
+} from '../../store/slices/newOrder/stepperSlice';
+
+
 import NewOrderStepper from '../features/NewOrder/components/NewOrderStepper';
 import Button from '@components/ui/Button';
 import Step1_ActivitySelection from '@modules/features/NewOrder/components/Step1_ActivitySelection';
 import Step2_CustomerDetails from '@modules/features/NewOrder/components/Step2_CustomerDetails';
 import Step3_Summary from '@modules/features/NewOrder/components/Step3_Summary';
 
-// -- Import Types for Mock Data --
+
 import { CruiseSelectionData, CustomerData, PaymentData } from '../features/NewOrder/types';
 
 const CreateOrderPage: React.FC = () => {
     const { t } = useTranslation();
+    const dispatch = useAppDispatch();
 
-    const [currentStep, setCurrentStep] = useState<number>(1);
-    const [isStepComplete, setIsStepComplete] = useState<boolean>(false);
-    // נתוני דמה לצורך תצוגת שלב 3
+   
+    const currentStep = useAppSelector(selectCurrentStep);
+    const isStepComplete = useAppSelector(selectIsStepComplete);
+
+   
     const mockDataForSummary: {
         cruiseData: CruiseSelectionData;
         customerData: CustomerData;
@@ -30,50 +43,40 @@ const CreateOrderPage: React.FC = () => {
         paymentData: { method: 'אשראי', finalAmount: 650 },
     };
 
-
     const handleNext = () => {
-        if (isStepComplete && currentStep < 3) {
-            setCurrentStep(currentStep + 1);
-            setIsStepComplete(false);
+        if (isStepComplete[currentStep] && currentStep < 3) {
+            dispatch(goToNextStep());
         } else if (currentStep === 3) {
             console.log("Submitting final order...");
-            // לוגיקת שליחה ל-API
+            // כאן תהיה קריאה ל-thunk של שליחת ההזמנה
         }
     };
 
     const handleBack = () => {
-        if (currentStep > 1) {
-            setCurrentStep(currentStep - 1);
-            setIsStepComplete(true);
-        }
+        dispatch(goToPreviousStep());
     };
 
-    const handleEdit = (step: number) => {
-        setCurrentStep(step);
-        setIsStepComplete(true);
-    };
+    // const handleEdit = (step: number) => {
+    //     dispatch(goToStep(step));
+    // };
+
+    
 
     return (
         <div className="create-order-page-container">
             <header className="page-header">
-
                 <h1>{t('page.createOrder.title')}</h1>
             </header>
 
             <main className="page-content">
-
                 <NewOrderStepper currentStep={currentStep} />
 
                 {currentStep === 1 && (
-                    <Step1_ActivitySelection
-                        onSelectionChange={setIsStepComplete}
-                    />
+                    <Step1_ActivitySelection /> 
                 )}
 
                 {currentStep === 2 && (
-                    <Step2_CustomerDetails
-                        onSelectionChange={setIsStepComplete}
-                    />
+                    <Step2_CustomerDetails /> 
                 )}
 
                 {currentStep === 3 && (
@@ -81,7 +84,7 @@ const CreateOrderPage: React.FC = () => {
                         cruiseData={mockDataForSummary.cruiseData}
                         customerData={mockDataForSummary.customerData}
                         paymentData={mockDataForSummary.paymentData}
-                        onEdit={handleEdit}
+
                     />
                 )}
             </main>
@@ -96,7 +99,7 @@ const CreateOrderPage: React.FC = () => {
                 <Button
                     variant="nav-primary"
                     shape="pill"
-                    disabled={currentStep != 3 && !isStepComplete}
+                    disabled={currentStep !== 3 && !isStepComplete[currentStep]}
                     className='continue-button'
                     onClick={handleNext}
                 >

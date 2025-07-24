@@ -5,7 +5,7 @@ import DashboardGrid from '@modules/pages/DashboardGrid';
 import CreateOrderPage from '@modules/pages/CreateOrderPage';
 import SkipperDashboard from '@components/SkipperDashboard/SkipperDashboard';
 import { fetchMetadata } from './store/slices/metadataSlice';
-import { useAppDispatch, useAppSelector } from './hooks/reduxHooks';
+import { useAppDispatch, useAppSelector } from './store/reduxHooks';
 
 const App: React.FC = () => {
 

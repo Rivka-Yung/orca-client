@@ -3,31 +3,38 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import './Step3_Summary.css';
 import { CruiseSelectionData, CustomerData, PaymentData } from '../types';
+import { useAppDispatch } from '../../../../store/reduxHooks';
+import { goToStep } from '../../../../store/slices/newOrder/stepperSlice';
 
 interface Step3SummaryProps {
   cruiseData: CruiseSelectionData;
   customerData: CustomerData;
   paymentData: PaymentData;
-  onEdit: (step: number) => void;
+
 }
 
 const Step3_Summary: React.FC<Step3SummaryProps> = ({
   cruiseData,
   customerData,
   paymentData,
-  onEdit,
+
 }) => {
   const { t } = useTranslation();
 
- 
+  const dispatch = useAppDispatch(); 
+
+  const handleEditClick = (step: number) => {
+    dispatch(goToStep(step));
+  };
+
   const getActivityTypeLabel = (value: string) => {
     const key = `enums.activityTypes.${value}`;
-    return t(key, value); 
+    return t(key, value);
   };
-  
+
   const getPaymentMethodLabel = (value: string) => {
     const key = `enums.paymentMethods.${value}`;
-    return t(key, value); 
+    return t(key, value);
   };
 
   return (
@@ -35,7 +42,7 @@ const Step3_Summary: React.FC<Step3SummaryProps> = ({
       <div className="summary-section">
         <div className="section-header">
           <h3 className="section-title">{t('step3_summary.activitySummaryTitle')}</h3>
-          <button className="edit-button" onClick={() => onEdit(1)}>{t('buttons.edit')}</button>
+          <button className="edit-button" onClick={() => handleEditClick(1)}>{t('buttons.edit')}</button>
         </div>
         <div className="details-grid">
           <div className="detail-item">
@@ -59,7 +66,7 @@ const Step3_Summary: React.FC<Step3SummaryProps> = ({
       <div className="summary-section">
         <div className="section-header">
           <h3 className="section-title">{t('step3_summary.customerDetailsTitle')}</h3>
-          <button className="edit-button" onClick={() => onEdit(2)}>{t('buttons.edit')}</button>
+          <button className="edit-button" onClick={() => handleEditClick(2)}>{t('buttons.edit')}</button>
         </div>
         <div className="details-grid">
           <div className="detail-item">
@@ -87,7 +94,7 @@ const Step3_Summary: React.FC<Step3SummaryProps> = ({
       <div className="summary-section">
         <div className="section-header">
           <h3 className="section-title">{t('step3_summary.paymentTitle')}</h3>
-          <button className="edit-button" onClick={() => onEdit(2)}>{t('buttons.edit')}</button>
+          <button className="edit-button" onClick={() => handleEditClick(3)}>{t('buttons.edit')}</button>
         </div>
         <div className="details-grid">
           <div className="detail-item">
