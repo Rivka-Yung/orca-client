@@ -25,7 +25,7 @@ const App: React.FC = () => {
         <Routes>
           <Route path="/" element={<DashboardGrid />} />
           <Route path="/create order" element={<CreateOrderPage />} />
-          <Route path="/dashboard" element={<SkipperDashboard language='he' />} />
+          <Route path="/dashboard" element={<SkipperDashboard/>} />
         </Routes>
       </Router>
     </>

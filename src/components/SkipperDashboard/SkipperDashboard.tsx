@@ -1,61 +1,118 @@
-import React from 'react';
-import './SkipperDashboard.css';
+import React, { useEffect, useState } from 'react';
 import BoatCard from './BoatCard';
 import NoSailCard from './NoSailCard';
-import {useTranslation} from 'react-i18next';
+import { useTranslation } from 'react-i18next';
+import { fetchCurrentSails, Sail } from '../../services/sailApi';
+import { fetchNextSailsForToday } from '../../services/nextSailApi';
 
-type SkipperDashboardProps = {
-  language?: 'he' | 'en'|'ar';
+type CurrentSail = {
+  boat_id: number;
+  boat_name: string;
+  sail: Sail | {}; // הטיפוס יכול להיות הפלגה או אובייקט ריק
 };
 
-const SkipperDashboard: React.FC<SkipperDashboardProps> = ({ language = 'he' }) => {
-  const {t} = useTranslation();
+type NextSailResponse = {
+  boat_id: number;
+  boat_name: string;
+  status: string;
+  upcoming_sails: Sail[];
+};
+
+const SkipperDashboard: React.FC = () => {
+  const { t } = useTranslation();
+
+  const [currentSails, setCurrentSails] = useState<CurrentSail[]>([]);
+  const [nextSails, setNextSails] = useState<NextSailResponse[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  
+  // פונקציית עזר לבדיקת אובייקט ריק
+  const isEmptyObject = (obj: any) =>
+    obj && typeof obj === 'object' && Object.keys(obj).length === 0;
+
+  useEffect(() => {
+    async function loadData() {
+      try {
+        setLoading(true);
+        const [current, next] = await Promise.all([
+          fetchCurrentSails(),
+          fetchNextSailsForToday(),
+        ]);
+        setCurrentSails(current);
+        setNextSails(next);
+      } catch (e) {
+        setError(t('SkipperDashboard.fetchError'));
+      } finally {
+        setLoading(false);
+      }
+    }
+    loadData();
+  }, [t]); // הוספת t למערך התלויות של useEffect
+
+  if (loading) return <div>{t('SkipperDashboard.loading')}</div>;
+  if (error) return <div>{error}</div>;
+
+  // בונים מפה מה-nextSails לפי boat_id, כדי לחלץ את ההפלגה הבאה בקלות
+  const nextSailMap = new Map<number, Sail>();
+  nextSails.forEach(boatNextSail => {
+    if (boatNextSail.upcoming_sails.length > 0) {
+      // כאן כדאי לוודא שלוקחים את ההפלגה הבאה האמיתית, ולא רק הראשונה
+      const upcoming = boatNextSail.upcoming_sails.find(s => s.status === 'pending' || s.status === 'delayed');
+      if (upcoming) {
+        nextSailMap.set(boatNextSail.boat_id, upcoming);
+      }
+    }
+  });
+
   return (
     <div className="skipper-dashboard">
-      <BoatCard
-        boatName={t('SkipperDashboard.tilCachol')}
-        gateNumber={1}
-        isAtSea={false}
-        requiresEscort={true}
-        departureTime="10:30"
-        activityType={t('SkipperDashboard.bananot')}
-        peopleInActivity={8}
-        peopleInSail={3}
-        customerType={t('SkipperDashboard.youth')}
-        reservations={[
-          { name: t('SkipperDashboard.nameClient'), sailers: 3, activities: 4 },
-          { name: t('SkipperDashboard.nameClient'), sailers: 0, activities: 2 },
-        ]}
-        nextSail={{
-          departureTime: "11:00",
-          activityType: t('SkipperDashboard.glishatRuach'),
-          requiresEscort: true,
-          peopleCount: 5,
-        }}
-        language={language}
+      {currentSails.map(({ boat_id, boat_name, sail }) => {
+        
+        // **הלוגיקה המרכזית**
+        // אם אובייקט ה-sail ריק, זה אומר שאין לסירה הפלגה פעילה/ממתינה היום
+        if (isEmptyObject(sail)) {
+          return (
+            <NoSailCard
+              key={`nosail-${boat_id}`}
+              boatName={boat_name}
+              gateNumber={boat_id} // 'gateNumber' הוא למעשה boat_id
+            />
+          );
+        }
 
-      />
-      <BoatCard
-        boatName={t('SkipperDashboard.tilCachol')}
-        gateNumber={1}
-        isAtSea={false}
-        requiresEscort={false}
-        departureTime="10:30"
-        activityType={t('SkipperDashboard.bananot')}
-        peopleInActivity={8}
-        peopleInSail={3}
-        customerType={t('SkipperDashboard.youth')}
-        reservations={[
-          { name:t('SkipperDashboard.nameClient'), sailers: 3, activities: 4 },
-          { name: t('SkipperDashboard.nameClient'), sailers: 0, activities: 2 },
-        ]}
-        language={language} />
+        // אם הגענו לכאן, יש אובייקט sail תקין
+        const typedSail = sail as Sail; // Type assertion for easier access
+        const nextSail = nextSailMap.get(boat_id);
 
-      <NoSailCard boatName={t('SkipperDashboard.SfinatGali')} gateNumber={5} language={language}/>
-
-
+        return (
+          <BoatCard
+            key={typedSail.sail_id}
+            boatName={boat_name}
+            gateNumber={boat_id}
+            isAtSea={typedSail.status === 'in_progress'} // הגדרה דינמית
+            requiresEscort={!!typedSail.requires_orca_escort}
+            departureTime={typedSail.planned_start_time}
+            activityType={typedSail.activity_name}
+            peopleInActivity={parseInt(typedSail.total_people_on_activity, 10) || 0}
+            peopleInSail={parseInt(typedSail.total_people_on_sail, 10) || 0}
+            customerType={typedSail.population_type_name}
+            reservations={Array.isArray(typedSail.bookings) ? typedSail.bookings.map(b => ({
+              name: b.booker_name,
+              sailers: b.num_people_sail,
+              activities: b.num_people_activity,
+            })) : []}
+            nextSail={nextSail ? {
+              departureTime: nextSail.planned_start_time,
+              activityType: nextSail.activity_name,
+              requiresEscort: !!nextSail.requires_orca_escort,
+              peopleCount: parseInt(nextSail.total_people_on_sail, 10) || 0,
+            } : undefined}
+            language="he"
+          />
+        );
+      })}
     </div>
   );
-};
+}
 
 export default SkipperDashboard;

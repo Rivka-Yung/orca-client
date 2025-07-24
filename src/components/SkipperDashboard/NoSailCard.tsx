@@ -1,4 +1,3 @@
-// src/components/NoSailsCard/NoSailsCard.tsx
 import React from 'react';
 import './NoSailCard.css';
 import { useTranslation } from 'react-i18next';

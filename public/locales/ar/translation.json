@@ -175,6 +175,9 @@
         "youth": "شباب",
         "SfinatGali": "سفينة جالي",
         "nameClient": "تومر ليفي",
-        "glishatRuach": "ركوب الأمواج"
+        "glishatRuach": "ركوب الأمواج",
+        "fetchError":"",
+        "loading":"جاري تحميل البيانات",
+        "noSail": "لا توجد رحلات"
     }
 }

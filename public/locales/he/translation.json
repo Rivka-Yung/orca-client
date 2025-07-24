@@ -178,6 +178,9 @@
     "youth": "נוער",
     "SfinatGali": "ספינת גלי",
     "nameClient": "תומר לוי",
-    "glishatRuach": "גלישת רוח"
+    "glishatRuach": "גלישת רוח",
+    "fetchError":"שגיאה בטעינת נתונים",
+    "loading":"טוען...",
+    "noSail": "אין שיוטים"
   }
 }
