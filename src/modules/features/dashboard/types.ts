@@ -9,11 +9,6 @@ export interface Booking {
   num_people_activity: number;
   is_phone_booking: boolean;
 }
-
-
-
-
-
 export interface Sail {
   sail_id: number;
   planned_start_time: string; // זה עכשיו תאריך מלא
@@ -27,7 +22,7 @@ export interface Sail {
   total_people_on_activity: number;
   bookings: Booking[];
    is_next_sail?: boolean; 
- 
+   status:string
 }
 
 export interface BoatSails {
