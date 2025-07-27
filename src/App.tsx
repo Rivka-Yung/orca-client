@@ -1,11 +1,16 @@
-import React from 'react';
-import Registration from './pages/Registration/RegistrationScreen';
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import Registration from "./components/Registration/RegistrationScreen";
+import Login from "./components/Auth/LoginScreen";
 
-const App = () => {
+const App: React.FC = () => {
   return (
-    <div>
-      <Registration />
-    </div>
+    <BrowserRouter>
+      <Routes>
+          <Route path="/" element={<Navigate to="/Register" replace />} />
+          <Route path="/Register" element={<Registration />} />
+          <Route path="/Login" element={<Login />} />
+      </Routes>
+    </BrowserRouter>
   );
 };
 

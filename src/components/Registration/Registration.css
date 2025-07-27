@@ -146,6 +146,25 @@
   vertical-align: middle;
   margin-right: 8px;
 }
+.login-link-container {
+  margin-top: 1rem;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.login-link {
+  color: #40A9FF;
+  text-decoration: none;
+  font-family: 'Heebo', sans-serif;
+  font-size: 1rem;
+  margin-right: 0.25rem;
+  background-color: white;
+  border: none;
+}
+
+.login-link:hover {
+  text-decoration: underline;
+}
 
 @keyframes spin {
   to {
@@ -154,14 +173,38 @@
 }
 /* Toastify custom styles */
 .Toastify__toast {
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  padding: 1rem;
+  position: relative;
+  overflow: hidden;
   font-family: 'Rubik', 'Heebo', sans-serif;
-  font-size: 14px;
 }
 
 .Toastify__toast--success {
-  background: #4caf50;
+  border-left: 6px solid #4caf50;
 }
 
 .Toastify__toast--error {
+  border-left: 6px solid #f44336;
+}
+
+/* פס התקדמות דק בתחתית */
+.Toastify__progress-bar {
+  height: 4px;
+  bottom: 0;
+  left: 0;
+  position: absolute;
+  background: currentColor;
+  opacity: 0.8;
+  border-radius: 0 0 4px 4px;
+}
+.Toastify__progress-bar--success {
+  background: #4caf50;
+}
+.Toastify__progress-bar--error {
   background: #f44336;
 }
+

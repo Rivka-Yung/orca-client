@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import "./Registration.css";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { useNavigate } from "react-router-dom";
 
 interface RegistrationFormData {
   name: string;
@@ -28,6 +29,7 @@ interface Role {
 }
 
 const Registration: React.FC = () => {
+  const navigate = useNavigate();
   const [formData, setFormData] = useState<RegistrationFormData>({
     name: "",
     phone: "",
@@ -59,13 +61,22 @@ const Registration: React.FC = () => {
           console.log("Skipper role found:", skipperRole);
 
           if (skipperRole) {
-            setSelectedRole(skipperRole.role_id); // שינוי מ-id ל-role_id
+            setSelectedRole(skipperRole.role_id);
             setFormData((prev) => ({ ...prev, roleId: skipperRole.role_id }));
           }
         }
       } catch (error) {
         console.error("שגיאה בשליפת תפקידים:", error);
-        toast.error("שגיאה בטעינת נתונים מהשרת", { rtl: true });
+        toast.error("שגיאה בטעינת נתונים מהשרת", {
+          position: "top-center",
+          hideProgressBar: false,
+          autoClose: 3000,
+          rtl: true,
+          closeOnClick: true,
+          pauseOnFocusLoss: true,
+          draggable: true,
+          pauseOnHover: true,
+        });
       }
     };
 
@@ -152,6 +163,10 @@ const Registration: React.FC = () => {
     return Object.keys(newErrors).length === 0;
   };
 
+  const handleLoginClick = () => {
+    navigate("/login");
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validateForm()) return;
@@ -167,7 +182,7 @@ const Registration: React.FC = () => {
     };
 
     try {
-      const response = await fetch("http://localhost:3000/api/auth/register", {
+      const response = await fetch("http://localhost:3000/auth/register", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -182,14 +197,25 @@ const Registration: React.FC = () => {
 
       toast.success("ההרשמה הצליחה!", {
         position: "top-center",
+        hideProgressBar: false,
         autoClose: 3000,
         rtl: true,
+        closeOnClick: true,
+        pauseOnFocusLoss: true,
+        draggable: true,
+        pauseOnHover: true,
       });
     } catch (error) {
       console.error(error);
       toast.error(error instanceof Error ? error.message : "אירעה שגיאה", {
         position: "top-center",
+        hideProgressBar: false,
+        autoClose: 3000,
         rtl: true,
+        closeOnClick: true,
+        pauseOnFocusLoss: true,
+        draggable: true,
+        pauseOnHover: true,
       });
     } finally {
       setIsLoading(false);
@@ -281,10 +307,31 @@ const Registration: React.FC = () => {
             {isLoading ? (
               <div className="loading-spinner">טוען...</div>
             ) : (
-              <button type="submit" className="submit-btn">
+              <button
+                type="submit"
+                className="submit-btn"
+                disabled={
+                  !formData.name ||
+                  !formData.confirmPassword ||
+                  !formData.email ||
+                  !formData.password ||
+                  !formData.phone ||
+                  !formData.roleId
+                }
+              >
                 הרשמה
               </button>
             )}
+          </div>
+          <div className="login-link-container">
+            <span>כבר יש לך חשבון? </span>
+            <button
+              onClick={handleLoginClick}
+              className="login-link"
+              type="button"
+            >
+              להתחברות
+            </button>
           </div>
         </form>
       </div>
