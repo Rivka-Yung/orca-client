@@ -1,11 +1,11 @@
 // src/modules/pages/CreateOrderPage.tsx 
 
-import React from 'react'; 
+import React from 'react';
 import './CreateOrderPage.css';
 import { useTranslation } from 'react-i18next';
 
 
-import { useAppSelector, useAppDispatch } from '../../store/reduxHooks'; 
+import { useAppSelector, useAppDispatch } from '../../store/reduxHooks';
 import {
     selectCurrentStep,
     selectIsStepComplete,
@@ -28,20 +28,10 @@ const CreateOrderPage: React.FC = () => {
     const { t } = useTranslation();
     const dispatch = useAppDispatch();
 
-   
+
     const currentStep = useAppSelector(selectCurrentStep);
     const isStepComplete = useAppSelector(selectIsStepComplete);
 
-   
-    const mockDataForSummary: {
-        cruiseData: CruiseSelectionData;
-        customerData: CustomerData;
-        paymentData: PaymentData;
-    } = {
-        cruiseData: { activityType: 'בננות', time: '13:30', date: '2024-08-15', participantsActivity: 5, cruiseId: 1042 },
-        customerData: { name: 'דני כהן', phone: '0501234567', isPhoneOrder: true, notes: 'הערה לדוגמה.' },
-        paymentData: { method: 'אשראי', finalAmount: 650 },
-    };
 
     const handleNext = () => {
         if (isStepComplete[currentStep] && currentStep < 3) {
@@ -60,7 +50,7 @@ const CreateOrderPage: React.FC = () => {
     //     dispatch(goToStep(step));
     // };
 
-    
+
 
     return (
         <div className="create-order-page-container">
@@ -72,20 +62,15 @@ const CreateOrderPage: React.FC = () => {
                 <NewOrderStepper currentStep={currentStep} />
 
                 {currentStep === 1 && (
-                    <Step1_ActivitySelection /> 
+                    <Step1_ActivitySelection />
                 )}
 
                 {currentStep === 2 && (
-                    <Step2_CustomerDetails /> 
+                    <Step2_CustomerDetails />
                 )}
 
                 {currentStep === 3 && (
-                    <Step3_Summary
-                        cruiseData={mockDataForSummary.cruiseData}
-                        customerData={mockDataForSummary.customerData}
-                        paymentData={mockDataForSummary.paymentData}
-
-                    />
+                    <Step3_Summary />
                 )}
             </main>
 

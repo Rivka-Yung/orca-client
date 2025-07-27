@@ -1,18 +1,20 @@
 // src/modules/features/NewOrder/components/Step2_CustomerDetails.tsx 
+
 import React, { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { IFormInputStep2 } from '../types';
+
 import Input from "@components/ui/Input";
 import Button from '@components/ui/Button';
 import TextArea from '@components/ui/TextArea';
 import Checkbox from '@components/ui/Checkbox';
 import Dropdown from '@components/ui/Dropdown';
 import './Step2_CustomerDetails.css';
+
 import { useAppDispatch } from '../../../../store/reduxHooks';
 import { setStepCompletion } from '../../../../store/slices/newOrder/stepperSlice';
-
-
+import { setCustomerAndPaymentDetails } from '../../../../store/slices/newOrder/orderSlice';
+import { IFormInputStep2 } from '../types';
 
 const Step2_CustomerDetails: React.FC = () => {
     const { t } = useTranslation();
@@ -20,25 +22,34 @@ const Step2_CustomerDetails: React.FC = () => {
 
     const {
         register,
-        formState: { errors, isValid }, 
+        formState: { errors, isValid },
         watch,
-        setValue
+        setValue,
+        getValues 
     } = useForm<IFormInputStep2>({
-        mode: "onChange"
+        mode: "onChange", 
     });
 
     const paymentMethods = [
         { value: 'credit_card', label: t('enums.paymentMethods.creditCard') },
         { value: 'cash', label: t('enums.paymentMethods.cash') },
     ];
-
+    
     const [isCustomerFound, setIsCustomerFound] = useState<boolean | null>(null);
     const [feedbackMessage, setFeedbackMessage] = useState<string>("");
+    
     const phoneValue = watch("customer.phone");
 
-    useEffect(() => {      
+    useEffect(() => {
         dispatch(setStepCompletion({ step: 2, isComplete: isValid }));
-    }, [isValid, dispatch]);
+
+        if (isValid) {
+            const formData = getValues();
+           
+            const formDataCopy = JSON.parse(JSON.stringify(formData)); 
+            dispatch(setCustomerAndPaymentDetails(formDataCopy));
+        }
+    }, [isValid, dispatch, getValues]);
 
     const handleExistingCustomerLogin = () => {
         if (phoneValue === "0000000000") {
@@ -64,7 +75,7 @@ const Step2_CustomerDetails: React.FC = () => {
                             type="tel"
                             isRequired={true} 
                             {...register("customer.phone", {
-                                required: true, 
+                                required: t('common.fieldIsRequired'), 
                                 pattern: {
                                     value: /^\d{10}$/,
                                     message: t('common.invalidPhoneNumber')
@@ -73,7 +84,7 @@ const Step2_CustomerDetails: React.FC = () => {
                             error={errors.customer?.phone?.message}
                         />
                     </div>
-                    {feedbackMessage && <div className="feedback-message">{feedbackMessage}</div>}
+                    {feedbackMessage && <div className={`feedback-message ${isCustomerFound ? 'found' : 'not-found'}`}>{feedbackMessage}</div>}
                 </div>
                 <div className="connect-button-row">
                     <Button
@@ -95,7 +106,7 @@ const Step2_CustomerDetails: React.FC = () => {
                                 type="text"
                                 disabled={isCustomerFound === true}
                                 isRequired={true} 
-                                {...register("customer.name", { required: true })} 
+                                {...register("customer.name", { required: t('common.fieldIsRequired') })} 
                                 error={errors.customer?.name?.message}
                             />
                         </div>
@@ -125,13 +136,12 @@ const Step2_CustomerDetails: React.FC = () => {
                 <div className="payment">
                     <div className="pay-size">
                         <Input label={t('step2_customerDetails.labels.totalAmount')} type="number" disabled {...register("payment.total")} />
-
                         <Input
                             label={t('step2_customerDetails.labels.finalAmount')}
                             type="number"
                             isRequired={true}
                             {...register("payment.finalAmount", {
-                                required: true,
+                                required: t('common.fieldIsRequired'),
                                 valueAsNumber: true,
                                 min: { value: 0, message: t('common.valueMustBeAtLeast', { value: 0 }) }
                             })}
@@ -143,7 +153,7 @@ const Step2_CustomerDetails: React.FC = () => {
                             label={t('step2_customerDetails.labels.paymentMethod')}
                             options={paymentMethods}
                             isRequired={true}
-                            {...register("payment.method", { required: true })}
+                            {...register("payment.method", { required: t('common.fieldIsRequired') })}
                             error={errors.payment?.method?.message}
                         />
                     </div>
