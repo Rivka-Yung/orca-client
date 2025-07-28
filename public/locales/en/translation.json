@@ -118,6 +118,16 @@
         "rowTime": "Row for Time"
     },
     "sail": {
+
+        "addBooking": "Add Booking",
+        "createNew": "Create New Sail",
+        "phoneBooking": "Phone Booking",
+        "departureTime": "Departure Time",
+        "bookingList": "Bookings List",
+        "customerName": "Customer Name",
+        "notes": "Sail Notes",
+        "total": "Total",
+        "populationType": "Population Type",
         "participantBreakdown": "Total: {{activityCount}} In Activity, {{sailCount}} Boat",
         "departureTime": "Departure Time: {{time}}",
         "notes": "Sail Notes: {{notes}}",
@@ -140,11 +150,18 @@
         "closeButton": "Close"
     },
     "boats": {
+        "blue_missile_gate_a": " Blue Missile (Gate A)",
+        "typhoon_gate_b": " Typhoon (Gate B)",
+        "kamikaze_gate_c": " Kamikaze (Gate C)",
+        "torpedo_gate_d": " Torpedo (Gate D)",
+        "levi_optional": " Levi (Optional)",
+        "inactiveBoat": "Boat Inactive",
         "1": "Blue Missile (Gate A)",
         "2": "Typhoon (Gate B)",
         "3": "Torpedo (Gate D)",
         "4": "Levi (Optional)",
         "5": "Kamikaze (Gate C)"
+
     },
     "SkipperDashboard": {
         "boatInSea": "Boat at Sea",
@@ -175,6 +192,9 @@
         "youth": "Youth",
         "SfinatGali": "Sfinat Gali",
         "nameClient": "Tomer Levi",
-        "glishatRuach": "glishat Ruach"
+        "glishatRuach": "glishat Ruach",
+        "fetchError": "loading error",
+        "loading": "Loading data",
+        "noSail": "No Sails",
     }
 }
