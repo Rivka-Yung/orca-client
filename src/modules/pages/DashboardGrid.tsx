@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 import './DashboardGrid.css';
 
 import { useReactTable, getCoreRowModel, flexRender } from '@tanstack/react-table';
-import { dashboardService } from '../../services/dashboard.services'; 
+import { dashboardService } from '../../services/dashboard.services';
 import SailItem from '@modules/features/dashboard/SailItem';
 import { type DashboardData, type Sail } from '@modules/features/dashboard/types';
 
@@ -22,13 +22,13 @@ const DashboardGrid: React.FC = () => {
 
 
   // מצב לאחסון הנתונים מהשרת. מתחיל כ-null
-  const [data, setData] = useState<DashboardData | null>(null); 
+  const [data, setData] = useState<DashboardData | null>(null);
   // מצב שיגיד לנו אם אנחנו כרגע בתהליך טעינה
   const [isLoading, setIsLoading] = useState<boolean>(true);
   // מצב לאחסון שגיאות אם הקריאה נכשלת
   const [error, setError] = useState<Error | null>(null);
 
-  
+
   useEffect(() => {
     // פונקציה אסינכרונית פנימית לטעינת הנתונים
     const loadData = async () => {
@@ -50,23 +50,23 @@ const DashboardGrid: React.FC = () => {
   }, []); // המערך הריק [] מבטיח שה-useEffect ירוץ פעם אחת בלבד
 
 
- 
+
   // יצירת מערך של מפתחות הסירות מהנתונים שהתקבלו
   // אם אין נתונים, נחזיר מערך ריק
-  const boatKeys  = React.useMemo(
-    () => Object.keys(data?.sails_data ?? {}), 
+  const boatKeys = React.useMemo(
+    () => Object.keys(data?.sails_data ?? {}),
     [data] // התלות היא ב-data מה-state
   );
 
   const columns = React.useMemo(() =>
-    boatKeys .map((boatKey: string) => ({
+    boatKeys.map((boatKey: string) => ({
       id: boatKey,
-      header: () => t(`boats.${boatKey}`, boatKey), 
+      header: () => t(`boats.${boatKey}`, boatKey),
       cell: () => null,
     })),
-    [boatKeys ,t]
+    [boatKeys, t]
   );
-  
+
   const times = React.useMemo(() => {
     // אם אין נתונים עדיין, נחזיר מערך ריק
     if (!data?.sails_data) {
@@ -83,23 +83,23 @@ const DashboardGrid: React.FC = () => {
 
 
 
-  
+
   const table = useReactTable({
     // הנתונים לטבלה הם מערך עם אובייקט ריק, זה בסדר
-    data: [{}], 
+    data: [{}],
     columns,
     getCoreRowModel: getCoreRowModel(),
   });
 
 
   if (isLoading) {
-    return <div>{t('grid.loading')}...</div>; 
+    return <div>{t('grid.loading')}...</div>;
   }
 
   if (error) {
     return <div className="error-message">{t('grid.error')}: {error.message}</div>;
   }
-  
+
   if (!data) {
     return <div>{t('grid.noData')}</div>;
   }
@@ -110,15 +110,14 @@ const DashboardGrid: React.FC = () => {
       <div
         className="dashboard-grid-table"
         role="table"
-        aria-label={t('grid.tableLabel')}
-      >
+        aria-label={t('grid.tableLabel')} >
         <div className="dashboard-grid-row grid-cols dashboard-grid-header" role="row">
           {table.getHeaderGroups()[0].headers.map((header) => (
             <div
               key={header.id}
               className="header-cell"
               role="columnheader"
-             
+
               aria-label={`${t('grid.columnBoat')}: ${flexRender(header.column.columnDef.header, header.getContext())}`}
             >
               <span role="img" aria-label={t('grid.columnBoat')} aria-hidden="true">⛵</span>{' '}

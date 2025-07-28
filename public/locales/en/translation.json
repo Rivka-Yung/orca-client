@@ -118,6 +118,7 @@
         "rowTime": "Row for Time"
     },
     "sail": {
+
         "addBooking": "Add Booking",
         "createNew": "Create New Sail",
         "phoneBooking": "Phone Booking",
@@ -127,6 +128,17 @@
         "notes": "Sail Notes",
         "total": "Total",
         "populationType": "Population Type",
+        "participantBreakdown": "Total: {{activityCount}} In Activity, {{sailCount}} Boat",
+        "departureTime": "Departure Time: {{time}}",
+        "notes": "Sail Notes: {{notes}}",
+        "populationType": "Population Type: {{type}}",
+        "totalSummary": "Total: {{summary}}",
+        "customerName": "Customer Name: {{name}}",
+        "addBooking": "Add Booking",
+        "createNew": "Create New Sail",
+        "phoneBooking": "Phone Booking",
+        "bookingList": "Bookings List",
+        "total": "Total",
         "numberTwo": "*Number 2",
         "phoneLabel": "Phone",
         "clickForDetails": "Click for details",
@@ -143,7 +155,13 @@
         "kamikaze_gate_c": " Kamikaze (Gate C)",
         "torpedo_gate_d": " Torpedo (Gate D)",
         "levi_optional": " Levi (Optional)",
-        "inactiveBoat": "Boat Inactive"
+        "inactiveBoat": "Boat Inactive",
+        "1": "Blue Missile (Gate A)",
+        "2": "Typhoon (Gate B)",
+        "3": "Torpedo (Gate D)",
+        "4": "Levi (Optional)",
+        "5": "Kamikaze (Gate C)"
+
     },
     "SkipperDashboard": {
         "boatInSea": "Boat at Sea",
@@ -177,6 +195,6 @@
         "glishatRuach": "glishat Ruach",
         "fetchError": "loading error",
         "loading": "Loading data",
-        "noSail": "No Sails"
+        "noSail": "No Sails",
     }
 }
