@@ -1,0 +1,17 @@
+.sail-details-contain {
+  /* הגדרות כלליות לקונטיינר */
+  max-width: 1550px;
+  margin: 0 auto;
+  padding: 2rem;
+  
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 1.5rem; 
+}
+
+h1 {
+  color: #333;
+  margin-bottom: 2rem;
+}

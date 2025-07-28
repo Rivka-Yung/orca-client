@@ -175,8 +175,72 @@
     "SfinatGali": "ספינת גלי",
     "nameClient": "תומר לוי",
     "glishatRuach": "גלישת רוח",
-    "fetchError":"שגיאה בטעינת נתונים",
-    "loading":"טוען...",
+    "fetchError": "שגיאה בטעינת נתונים",
+    "loading": "טוען...",
     "noSail": "אין שיוטים"
+  },
+  "sailDetails": {
+    "sailNumberHeader": "שיוט מספר #{{id}}",
+    "generalDetailsTitle": "פרטי שיוט כלליים",
+    "labels": {
+      "sailId": "מספר שיוט:",
+      "date": "תאריך:",
+      "plannedStartTime": "שעת יציאה מתוכננת:",
+      "numPeopleActivity": "מספר אנשים בפעילות:",
+      "numPeopleSail": "מספר אנשים בשיט:",
+      "boatName": "שם הסירה:",
+      "activityDescription": "תיאור פעילות:",
+      "populationType": "סוג אוכלוסייה:",
+      "isPrivateGroup": "קבוצה פרטית?",
+      "hasReturn": "האם נדרש מלווה מספר 2 ?",
+      "actualStartTime": "שעת יציאה בפועל:",
+      "endTime": "שעת סיום:",
+      "notes": "הערות:"
+    },
+    "values": {
+      "notAvailable": "לא זמין",
+      "yes": "כן",
+      "no": "לא",
+      "invalidTime": "-"
+    }
+  },
+  "capacitySummary": {
+    "cardTitle": "סיכום תפוסה וקיבולת",
+    "availableSpots": "מקומות פנויים",
+    "fromTotalActivities": "מתוך {{count}} פעילויות",
+    "currentOccupancy": "תפוסה נוכחית",
+    "maxCapacity": "קיבולת מירבית של השיוט"
+  },
+  "shipmentOrders": {
+    "pageTitle": "פרטי ההזמנות לשייט זה",
+    "orderNumber": "מספר הזמנה",
+    "customerName": "שם מזמין",
+    "phone": "טלפון",
+    "passengersSail": "נוסעים (שייט)",
+    "passengersActivity": "נוסעים (פעילות)",
+    "orderDate": "תאריך הזמנה",
+    "finalPrice": "מחיר סופי",
+    "paymentType": "סוג תשלום",
+    "comments": "הערות",
+    "actions": "פעולות",
+    "view": "צפה",
+    "currency": "ש\"ח",
+    "paymentTypes": {
+      "credit": "אשראי",
+      "cash": "מזומן",
+      "transfer": "העברה בנקאית",
+      "bit": "ביט"
+    },
+    "commentsText": {
+      "none": "אין",
+      "payment_due": "חייבים\nתשלום\nיתרה",
+      "large_group": "קבוצה\nגדולה,\nדורשת\nאישור",
+      "equipment_only": "הזמנת\nציוד\nבלבד"
+    }
+  },
+  "sailActionBar": {
+    "addOrder": "הוספת הזמנה חדשה לשיוט זה",
+    "editSail": "עריכת פרטי שיוט",
+    "backToList": "חזרה לרשימת שיוטים"
   }
 }

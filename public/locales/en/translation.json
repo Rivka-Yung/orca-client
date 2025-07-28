@@ -118,27 +118,17 @@
         "rowTime": "Row for Time"
     },
     "sail": {
-
         "addBooking": "Add Booking",
         "createNew": "Create New Sail",
         "phoneBooking": "Phone Booking",
-        "departureTime": "Departure Time",
-        "bookingList": "Bookings List",
-        "customerName": "Customer Name",
-        "notes": "Sail Notes",
-        "total": "Total",
-        "populationType": "Population Type",
-        "participantBreakdown": "Total: {{activityCount}} In Activity, {{sailCount}} Boat",
         "departureTime": "Departure Time: {{time}}",
-        "notes": "Sail Notes: {{notes}}",
-        "populationType": "Population Type: {{type}}",
-        "totalSummary": "Total: {{summary}}",
-        "customerName": "Customer Name: {{name}}",
-        "addBooking": "Add Booking",
-        "createNew": "Create New Sail",
-        "phoneBooking": "Phone Booking",
         "bookingList": "Bookings List",
+        "customerName": "Customer Name: {{name}}",
+        "notes": "Sail Notes: {{notes}}",
         "total": "Total",
+        "populationType": "Population Type: {{type}}",
+        "participantBreakdown": "Total: {{activityCount}} In Activity, {{sailCount}} Boat",
+        "totalSummary": "Total: {{summary}}",
         "numberTwo": "*Number 2",
         "phoneLabel": "Phone",
         "clickForDetails": "Click for details",
@@ -161,7 +151,6 @@
         "3": "Torpedo (Gate D)",
         "4": "Levi (Optional)",
         "5": "Kamikaze (Gate C)"
-
     },
     "SkipperDashboard": {
         "boatInSea": "Boat at Sea",
@@ -195,6 +184,70 @@
         "glishatRuach": "glishat Ruach",
         "fetchError": "loading error",
         "loading": "Loading data",
-        "noSail": "No Sails",
+        "noSail": "No Sails"
+    },
+    "sailDetails": {
+        "sailNumberHeader": "Sail Number #{{id}}",
+        "generalDetailsTitle": "General Sail Details",
+        "labels": {
+            "sailId": "Sail Number:",
+            "date": "Date:",
+            "plannedStartTime": "Planned Departure Time:",
+            "numPeopleActivity": "Number of People in Activity:",
+            "numPeopleSail": "Number of People Sailing:",
+            "boatName": "Boat Name:",
+            "activityDescription": "Activity Description:",
+            "populationType": "Population Type:",
+            "isPrivateGroup": "Private Group?",
+            "hasReturn": "Is Escort #2 Required?",
+            "actualStartTime": "Actual Departure Time:",
+            "endTime": "End Time:",
+            "notes": "Notes:"
+        },
+        "values": {
+            "notAvailable": "Not Available",
+            "yes": "Yes",
+            "no": "No",
+            "invalidTime": "-"
+        }
+    },
+    "capacitySummary": {
+        "cardTitle": "Occupancy & Capacity Summary",
+        "availableSpots": "Available Spots",
+        "fromTotalActivities": "out of {{count}} activities",
+        "currentOccupancy": "Current Occupancy",
+        "maxCapacity": "Maximum Sail Capacity"
+    },
+    "shipmentOrders": {
+        "pageTitle": "Order Details for this Cruise",
+        "orderNumber": "Order No.",
+        "customerName": "Customer Name",
+        "phone": "Phone",
+        "passengersSail": "Passengers (Sail)",
+        "passengersActivity": "Passengers (Activity)",
+        "orderDate": "Order Date",
+        "finalPrice": "Final Price",
+        "paymentType": "Payment Type",
+        "comments": "Comments",
+        "actions": "Actions",
+        "view": "View",
+        "currency": "NIS",
+        "paymentTypes": {
+            "credit": "Credit",
+            "cash": "Cash",
+            "transfer": "Bank Transfer",
+            "bit": "Bit"
+        },
+        "commentsText": {
+            "none": "None",
+            "payment_due": "Balance payment\nrequired",
+            "large_group": "Large group,\nrequires\napproval",
+            "equipment_only": "Equipment order\nonly"
+        }
+    },
+    "sailActionBar": {
+        "addOrder": "Add New Order to This Sail",
+        "editSail": "Edit Sail Details",
+        "backToList": "Back to Sails List"
     }
 }

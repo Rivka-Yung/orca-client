@@ -6,6 +6,8 @@ import CreateOrderPage from '@modules/pages/CreateOrderPage';
 import SkipperDashboard from '@components/SkipperDashboard/SkipperDashboard';
 import { fetchMetadata } from './store/slices/metadataSlice';
 import { useAppDispatch, useAppSelector } from './hooks/reduxHooks';
+import SailDetails from '@modules/pages/SailDetails';
+
 
 const App: React.FC = () => {
 
@@ -25,7 +27,8 @@ const App: React.FC = () => {
         <Routes>
           <Route path="/" element={<DashboardGrid />} />
           <Route path="/create order" element={<CreateOrderPage />} />
-          <Route path="/dashboard" element={<SkipperDashboard/>} />
+          <Route path="/dashboard" element={<SkipperDashboard />} />
+          <Route path="/sailDetails" element={<SailDetails />} />
         </Routes>
       </Router>
     </>
