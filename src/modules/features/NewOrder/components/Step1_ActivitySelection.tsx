@@ -12,16 +12,16 @@ import './Step1_ActivitySelection.css';
 
 import { useAppDispatch, useAppSelector } from '../../../../store/reduxHooks';
 import { RootState } from '../../../../store/store';
-import { setCruiseSelection } from '../../../../store/slices/newOrder/orderSlice';
+import { setCruiseSelection, setStep1Data } from '../../../../store/slices/newOrder/orderSlice';
 import { setStepCompletion } from '../../../../store/slices/newOrder/stepperSlice';
-
+import { selectStep1Data, selectCruiseSelection } from '../../../../store/slices/newOrder/orderSlice';
 import bookingService from '../../../../services/newOrder.service';
-import { 
-    CruiseData, 
-    IFormInputStep1, 
-    CheckAvailabilityParams, 
-    AvailableSailResponse, 
-    CruiseSelectionData 
+import {
+    CruiseData,
+    IFormInputStep1,
+    CheckAvailabilityParams,
+    AvailableSailResponse,
+    CruiseSelectionData
 } from '../types';
 
 const Step1_ActivitySelection: React.FC = () => {
@@ -29,8 +29,11 @@ const Step1_ActivitySelection: React.FC = () => {
     const dispatch = useAppDispatch();
     const metadata = useAppSelector((state: RootState) => state.metadata.data);
 
+    const step1Data = useAppSelector(selectStep1Data);
+    const cruiseSelection = useAppSelector(selectCruiseSelection);
+
     const { register, handleSubmit, formState: { errors }, getValues } = useForm<IFormInputStep1>({
-        defaultValues: { date: '' },
+        defaultValues: step1Data.searchQuery || { date: '' },
         mode: 'onTouched'
     });
 
@@ -39,9 +42,30 @@ const Step1_ActivitySelection: React.FC = () => {
     const [displayableCruises, setDisplayableCruises] = useState<CruiseData[]>([]);
     const [selectedCruise, setSelectedCruise] = useState<CruiseData | null>(null);
 
+    // useEffect(() => {
+    //     setMessage(t('step1_activitySelection.placeholderMessage'));
+    // }, [t]);
+
+
     useEffect(() => {
-        setMessage(t('step1_activitySelection.placeholderMessage'));
-    }, [t]);
+       
+        if (step1Data.searchResults) {
+            setDisplayableCruises(step1Data.searchResults);
+
+            if (cruiseSelection) {
+                const previouslySelected = step1Data.searchResults.find(
+                    c => c.cruiseId === cruiseSelection.cruiseId
+                );
+                if (previouslySelected) {
+                    setSelectedCruise(previouslySelected);
+                }
+            }
+        } else {
+        
+            setMessage(t('step1_activitySelection.placeholderMessage'));
+        }
+    }, []);
+
 
     const populationTypesOptions = useMemo(() => {
         if (!metadata.populationTypes) return [];
@@ -52,7 +76,7 @@ const Step1_ActivitySelection: React.FC = () => {
         if (!metadata.activities) return [];
         return metadata.activities.map(act => ({ value: act.id.toString(), label: act.name }));
     }, [metadata.activities]);
-    
+
     const handleSelectCruise = (cruise: CruiseData) => {
         setSelectedCruise(cruise);
         dispatch(setStepCompletion({ step: 1, isComplete: true }));
@@ -107,6 +131,8 @@ const Step1_ActivitySelection: React.FC = () => {
                     participants: cruise.num_people_activity + cruise.num_people_sail,
                 });
             });
+
+            dispatch(setStep1Data({ searchQuery: data, searchResults: transformedCruises }));
 
             setDisplayableCruises(transformedCruises);
             if (transformedCruises.length === 0) {

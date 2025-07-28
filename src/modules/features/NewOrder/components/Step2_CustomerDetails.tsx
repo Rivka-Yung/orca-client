@@ -1,6 +1,6 @@
-// src/modules/features/NewOrder/components/Step2_CustomerDetails.tsx 
+// src/modules/features/NewOrder/components/Step2_CustomerDetails.tsx
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useImperativeHandle, forwardRef } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
@@ -11,45 +11,66 @@ import Checkbox from '@components/ui/Checkbox';
 import Dropdown from '@components/ui/Dropdown';
 import './Step2_CustomerDetails.css';
 
-import { useAppDispatch } from '../../../../store/reduxHooks';
+import { useAppDispatch, useAppSelector } from '../../../../store/reduxHooks';
 import { setStepCompletion } from '../../../../store/slices/newOrder/stepperSlice';
 import { setCustomerAndPaymentDetails } from '../../../../store/slices/newOrder/orderSlice';
+import { selectCustomerDetails, selectPaymentDetails } from '../../../../store/slices/newOrder/orderSlice';
 import { IFormInputStep2 } from '../types';
 
-const Step2_CustomerDetails: React.FC = () => {
+
+export interface Step2Ref {
+    triggerSave: () => void;
+}
+
+const Step2_CustomerDetails = forwardRef<Step2Ref, {}>((props, ref) => {
     const { t } = useTranslation();
-    const dispatch = useAppDispatch(); 
+    const dispatch = useAppDispatch();
+
+   
+    const customerDetails = useAppSelector(selectCustomerDetails);
+    const paymentDetails = useAppSelector(selectPaymentDetails);
 
     const {
         register,
         formState: { errors, isValid },
         watch,
         setValue,
-        getValues 
+        getValues,
     } = useForm<IFormInputStep2>({
         mode: "onChange", 
+        defaultValues: {          
+            customer: customerDetails || {},
+
+            payment: paymentDetails || {
+                method: '',
+                finalAmount: 0,
+            }
+        }
     });
+
+   
+    useEffect(() => {
+        dispatch(setStepCompletion({ step: 2, isComplete: isValid }));
+    }, [isValid, dispatch]);
+
+   
+    useImperativeHandle(ref, () => ({
+        triggerSave: () => {
+            const currentData = getValues();
+            dispatch(setCustomerAndPaymentDetails(currentData));
+        }
+    }));
+
 
     const paymentMethods = [
         { value: 'credit_card', label: t('enums.paymentMethods.creditCard') },
         { value: 'cash', label: t('enums.paymentMethods.cash') },
     ];
-    
-    const [isCustomerFound, setIsCustomerFound] = useState<boolean | null>(null);
+
+    const [isCustomerFound, setIsCustomerFound] = useState<boolean | null>(!!customerDetails?.name);
     const [feedbackMessage, setFeedbackMessage] = useState<string>("");
-    
+
     const phoneValue = watch("customer.phone");
-
-    useEffect(() => {
-        dispatch(setStepCompletion({ step: 2, isComplete: isValid }));
-
-        if (isValid) {
-            const formData = getValues();
-           
-            const formDataCopy = JSON.parse(JSON.stringify(formData)); 
-            dispatch(setCustomerAndPaymentDetails(formDataCopy));
-        }
-    }, [isValid, dispatch, getValues]);
 
     const handleExistingCustomerLogin = () => {
         if (phoneValue === "0000000000") {
@@ -73,14 +94,8 @@ const Step2_CustomerDetails: React.FC = () => {
                         <Input
                             label={t('step2_customerDetails.labels.phone')}
                             type="tel"
-                            isRequired={true} 
-                            {...register("customer.phone", {
-                                required: t('common.fieldIsRequired'), 
-                                pattern: {
-                                    value: /^\d{10}$/,
-                                    message: t('common.invalidPhoneNumber')
-                                }
-                            })}
+                            isRequired={true}
+                            {...register("customer.phone", { required: t('common.fieldIsRequired'), pattern: { value: /^\d{10}$/, message: t('common.invalidPhoneNumber') } })}
                             error={errors.customer?.phone?.message}
                         />
                     </div>
@@ -105,8 +120,8 @@ const Step2_CustomerDetails: React.FC = () => {
                                 label={t('step2_customerDetails.labels.customerName')}
                                 type="text"
                                 disabled={isCustomerFound === true}
-                                isRequired={true} 
-                                {...register("customer.name", { required: t('common.fieldIsRequired') })} 
+                                isRequired={true}
+                                {...register("customer.name", { required: t('common.fieldIsRequired') })}
                                 error={errors.customer?.name?.message}
                             />
                         </div>
@@ -161,5 +176,6 @@ const Step2_CustomerDetails: React.FC = () => {
             </div>
         </form>
     );
-};
+});
+
 export default Step2_CustomerDetails;
