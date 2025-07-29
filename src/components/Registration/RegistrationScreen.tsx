@@ -4,6 +4,7 @@ import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { useNavigate } from "react-router-dom";
 
+// Define the types for the registration form data and errors
 interface RegistrationFormData {
   name: string;
   phone: string;
@@ -22,6 +23,7 @@ interface FormErrors {
   roleId?: string;
 }
 
+// Define the type for the role data
 interface Role {
   role_id: number;
   name: string;
@@ -49,7 +51,6 @@ const Registration: React.FC = () => {
       try {
         const response = await fetch("http://localhost:3000/metadata");
         const data = await response.json();
-        console.log("Data from server:", data);
 
         if (data.roles && Array.isArray(data.roles)) {
           setRoles(data.roles);
@@ -58,7 +59,6 @@ const Registration: React.FC = () => {
           const skipperRole = data.roles.find(
             (role: Role) => role.name === "סקיפר"
           );
-          console.log("Skipper role found:", skipperRole);
 
           if (skipperRole) {
             setSelectedRole(skipperRole.role_id);
@@ -66,7 +66,7 @@ const Registration: React.FC = () => {
           }
         }
       } catch (error) {
-        console.error("שגיאה בשליפת תפקידים:", error);
+        // console.error("שגיאה בשליפת תפקידים:", error);
         toast.error("שגיאה בטעינת נתונים מהשרת", {
           position: "top-center",
           hideProgressBar: false,
@@ -134,7 +134,6 @@ const Registration: React.FC = () => {
   };
 
   const handleRoleSelect = (roleId: number) => {
-    console.log("Selecting role:", roleId); // נוסיף לוג
     setSelectedRole(roleId);
     setFormData((prev) => ({ ...prev, roleId }));
     setErrors((prev) => ({ ...prev, roleId: undefined }));
@@ -206,7 +205,7 @@ const Registration: React.FC = () => {
         pauseOnHover: true,
       });
     } catch (error) {
-      console.error(error);
+      //console.error(error);
       toast.error(error instanceof Error ? error.message : "אירעה שגיאה", {
         position: "top-center",
         hideProgressBar: false,
@@ -220,8 +219,8 @@ const Registration: React.FC = () => {
     } finally {
       setIsLoading(false);
     }
-  };
 
+  };
   return (
     <div className="registration-container">
       <ToastContainer />
@@ -253,7 +252,7 @@ const Registration: React.FC = () => {
           <input
             name="email"
             type="email"
-            placeholder="כתובת מייל"
+            placeholder="כתובת מייל ייחודית"
             value={formData.email}
             onChange={handleInputChange}
             onBlur={handleBlur}

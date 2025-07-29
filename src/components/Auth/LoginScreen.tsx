@@ -4,6 +4,7 @@ import "./Login.css";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
+// Define the types for the login form data and errors
 interface LoginFormData {
   email: string;
   password: string;
@@ -16,6 +17,7 @@ interface FormErrors {
   userType?: string;
 }
 
+// Define the type for the roles type data
 interface UserType {
   role_id: number;
   name: string;
@@ -50,7 +52,7 @@ const Login: React.FC = () => {
         }
       }
     } catch (error) {
-      console.error("שגיאה בשליפת סוגי משתמשים:", error);
+      //console.error("שגיאה בשליפת סוגי משתמשים:", error);
       toast.error("שגיאה בטעינת נתונים מהשרת", {
         position: "top-center",
         hideProgressBar: false,
@@ -73,7 +75,7 @@ const Login: React.FC = () => {
     value: string | number | null
   ): string | undefined => {
     switch (name) {
-      case "email": // שינוי מ-username ל-email
+      case "email":
         if (!value) return "אימייל הוא שדה חובה";
         if (
           typeof value === "string" &&
@@ -134,8 +136,7 @@ const Login: React.FC = () => {
     setIsLoading(true);
 
     try {
-      console.log("נשלח לשרת: ", formData);
-      
+      //console.log("נשלח לשרת: ", formData);
       const response = await fetch("http://localhost:3000/auth/login", {
         method: "POST",
         headers: {
@@ -154,17 +155,6 @@ const Login: React.FC = () => {
         throw new Error(data.message || "שגיאה בהתחברות");
       }
 
-      localStorage.setItem(
-        "user",
-        JSON.stringify({
-          id: data.userId,
-          name: data.name,
-          email: data.email,
-          type: data.type,
-          permissions: data.permissions,
-        })
-      );
-
       toast.success("התחברות הצליחה!", {
         position: "top-center",
         hideProgressBar: false,
@@ -181,7 +171,7 @@ const Login: React.FC = () => {
         navigate("/dashboard");
       }, 3000);
     } catch (error) {
-      console.error(error);
+      //console.error(error);
       toast.error(
         error instanceof Error ? error.message : "אירעה שגיאה בהתחברות",
         {
