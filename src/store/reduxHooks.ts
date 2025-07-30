@@ -4,7 +4,7 @@ import { useDispatch, useSelector,TypedUseSelectorHook} from 'react-redux';
 
 
 
-import type { RootState, AppDispatch } from '../store/store';
+import type { RootState, AppDispatch } from './store';
 
 // This file defines custom hooks for using Redux in a TypeScript environment.
 export const useAppDispatch: () => AppDispatch = useDispatch;

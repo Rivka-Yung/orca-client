@@ -4,9 +4,10 @@ import LanguageSwitcher from '@components/ui/LanguageSwitcher';
 import DashboardGrid from '@modules/pages/DashboardGrid';
 import CreateOrderPage from '@modules/pages/CreateOrderPage';
 import SkipperDashboard from '@components/SkipperDashboard/SkipperDashboard';
-import { fetchMetadata } from './store/slices/metadataSlice';
-import { useAppDispatch, useAppSelector } from './hooks/reduxHooks';
 import SailDetails from '@modules/pages/SailDetails';
+import { fetchMetadata } from './store/slices/metadata/metadataSlice';
+import { useAppDispatch, useAppSelector } from './store/reduxHooks';
+
 
 
 const App: React.FC = () => {
@@ -26,7 +27,7 @@ const App: React.FC = () => {
       <Router>
         <Routes>
           <Route path="/" element={<DashboardGrid />} />
-          <Route path="/create order" element={<CreateOrderPage />} />
+          <Route path="/order" element={<CreateOrderPage />} />
           <Route path="/dashboard" element={<SkipperDashboard />} />
           <Route path="/sailDetails" element={<SailDetails />} />
         </Routes>

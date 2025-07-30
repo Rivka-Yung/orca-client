@@ -1,5 +1,5 @@
 import { configureStore } from '@reduxjs/toolkit';
-import metadataReducer from './slices/metadataSlice';
+import metadataReducer from './slices/metadata/metadataSlice';
 
 
 export const store = configureStore({
