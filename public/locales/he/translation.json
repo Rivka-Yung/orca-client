@@ -18,7 +18,8 @@
     "openNewCruise": "פתח שיוט חדש",
     "connectExistingCustomer": "התחברות ללקוח קיים",
     "saveNewCustomer": "שמירת לקוח חדש",
-    "edit": "שינוי"
+    "edit": "שינוי",
+    "loading": "טוען..."
   },
   "newOrderStepper": {
     "step1_activity": "בחירת פעילות",
