@@ -1,9 +1,11 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import BoatCard from './BoatCard';
 import NoSailCard from './NoSailCard';
 import { useTranslation } from 'react-i18next';
 import { fetchCurrentSails, Sail } from '../../services/sailApi';
 import { fetchNextSailsForToday } from '../../services/nextSailApi';
+import Toast from './Toast';
+import './SkipperDashboard.css';
 
 type CurrentSail = {
   boat_id: number;
@@ -25,50 +27,77 @@ const SkipperDashboard: React.FC = () => {
   const [nextSails, setNextSails] = useState<NextSailResponse[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  
-  // פונקציית עזר לבדיקת אובייקט ריק
   const isEmptyObject = (obj: any) =>
     obj && typeof obj === 'object' && Object.keys(obj).length === 0;
 
-  useEffect(() => {
-    async function loadData() {
-      try {
-        setLoading(true);
-        const [current, next] = await Promise.all([
-          fetchCurrentSails(),
-          fetchNextSailsForToday(),
-        ]);
-        setCurrentSails(current);
-        setNextSails(next);
-      } catch (e) {
-        setError(t('SkipperDashboard.fetchError'));
-      } finally {
-        setLoading(false);
-      }
+  const [toastInfo, setToastInfo] = useState<{ message: string; visible: boolean }>({
+    message: '',
+    visible: false,
+  });
+  const showToast = useCallback((message: string) => {
+    setToastInfo({ message, visible: true });
+  }, []);
+
+
+  const refreshData = useCallback(async () => {
+    try {
+      setLoading(true); // הצג למשתמש שמשהו קורה
+      const [current, next] = await Promise.all([
+        fetchCurrentSails(),
+        fetchNextSailsForToday(),
+      ]);
+      setCurrentSails(current);
+      setNextSails(next);
+      setError(null); // נקה שגיאות קודמות
+    } catch (e) {
+      setError(t('SkipperDashboard.fetchError'));
+    } finally {
+      setLoading(false);
     }
-    loadData();
-  }, [t]); // הוספת t למערך התלויות של useEffect
+  }, [t]);
+  useEffect(() => {
+    refreshData();
+  }, [refreshData]); // useEffect ירוץ שוב רק אם refreshData ישתנה
 
   if (loading) return <div>{t('SkipperDashboard.loading')}</div>;
   if (error) return <div>{error}</div>;
 
   // בונים מפה מה-nextSails לפי boat_id, כדי לחלץ את ההפלגה הבאה בקלות
   const nextSailMap = new Map<number, Sail>();
+
   nextSails.forEach(boatNextSail => {
     if (boatNextSail.upcoming_sails.length > 0) {
-      // כאן כדאי לוודא שלוקחים את ההפלגה הבאה האמיתית, ולא רק הראשונה
-      const upcoming = boatNextSail.upcoming_sails.find(s => s.status === 'pending' || s.status === 'delayed');
+      const currentSail = currentSails.find(cs => cs.boat_id === boatNextSail.boat_id)?.sail;
+      const currentSailId = currentSail && 'sail_id' in currentSail ? currentSail.sail_id : undefined;
+
+      // מסננים שיוטים שהסטטוס שלהם הוא לא 'completed' וגם לא השיוט הנוכחי
+      const upcomingSailsFiltered = boatNextSail.upcoming_sails.filter(s =>
+        s.status !== 'completed' && s.sail_id !== currentSailId
+      );
+
+      // בוחרים את השיוט הבא שסטטוסו pending או delayed
+      const upcoming = upcomingSailsFiltered.find(s =>
+        s.status === 'pending' || s.status === 'delayed'
+      );
+
       if (upcoming) {
         nextSailMap.set(boatNextSail.boat_id, upcoming);
       }
     }
   });
 
+
   return (
     <div className="skipper-dashboard">
+      {toastInfo.visible && (
+        <Toast
+          message={toastInfo.message}
+          // כאשר ה-Toast מסיים את חייו, הוא יקרא ל-onClose, שיאפס את הסטייט ב-Dashboard
+          onClose={() => setToastInfo({ message: '', visible: false })}
+        />
+      )}
+
       {currentSails.map(({ boat_id, boat_name, sail }) => {
-        
-        // **הלוגיקה המרכזית**
         // אם אובייקט ה-sail ריק, זה אומר שאין לסירה הפלגה פעילה/ממתינה היום
         if (isEmptyObject(sail)) {
           return (
@@ -83,13 +112,16 @@ const SkipperDashboard: React.FC = () => {
         // אם הגענו לכאן, יש אובייקט sail תקין
         const typedSail = sail as Sail; // Type assertion for easier access
         const nextSail = nextSailMap.get(boat_id);
-
+        console.log('Creating BoatCard for boat', boat_name, 'with sailId:', typedSail.sail_id);
         return (
           <BoatCard
+            onUpdate={refreshData}
+            onShowToast={showToast} 
             key={typedSail.sail_id}
             boatName={boat_name}
             gateNumber={boat_id}
             isAtSea={typedSail.status === 'in_progress'} // הגדרה דינמית
+            sailId={typedSail.sail_id}
             requiresEscort={!!typedSail.requires_orca_escort}
             departureTime={typedSail.planned_start_time}
             activityType={typedSail.activity_name}
