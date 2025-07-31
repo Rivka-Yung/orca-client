@@ -68,6 +68,7 @@ const CreateOrderPage: React.FC = () => {
                 {currentStep === 1 && <Step1_ActivitySelection />}
                 {currentStep === 2 && <Step2_CustomerDetails ref={step2Ref} />}
                 {currentStep === 3 && <Step3_Summary />}
+                
             </main>
 
             <footer className="page-footer">

@@ -28,14 +28,13 @@ export interface IFormInputStep1 {
   num_people_sail?: number;
 }
 
-// הטיפוס של נתוני שיוט לאחר שהועשרו ומוכנים לתצוגה.
-// הוא "מרחיב" את הטיפוס מה-API ומוסיף לו שדות לתצוגה.
+
 export interface CruiseData extends AvailableSail {
   status: 'exact' | 'before' | 'after';
   participants: number;
 }
 
-// --- טיפוסים לשימוש ב-Redux state ---
+
 
 export interface CruiseSelectionData {
   cruiseId: number;
@@ -48,7 +47,9 @@ export interface CruiseSelectionData {
 export interface CustomerData {
   name: string;
   phone: string;
+  email?: string;
   isPhoneOrder: boolean;
+  whatsApp: boolean;
   notes?: string;
 }
 
@@ -63,7 +64,7 @@ export interface IFormInputStep2 {
   payment: PaymentData;
 }
 
-// --- טיפוסים נוספים ---
+
 
 export interface CheckAvailabilityParams {
   date: string;
@@ -72,4 +73,12 @@ export interface CheckAvailabilityParams {
   activity_id: number;
   num_people_activity: number;
   num_people_sail: number;
+}
+
+export interface ExistingCustomer {
+  customer_id: string;
+  name: string;
+  phone_number: string;
+  email: string | null; 
+  notes: string | null; 
 }

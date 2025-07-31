@@ -26,7 +26,7 @@ const Step2_CustomerDetails = forwardRef<Step2Ref, {}>((props, ref) => {
     const { t } = useTranslation();
     const dispatch = useAppDispatch();
 
-   
+
     const customerDetails = useAppSelector(selectCustomerDetails);
     const paymentDetails = useAppSelector(selectPaymentDetails);
 
@@ -37,8 +37,8 @@ const Step2_CustomerDetails = forwardRef<Step2Ref, {}>((props, ref) => {
         setValue,
         getValues,
     } = useForm<IFormInputStep2>({
-        mode: "onChange", 
-        defaultValues: {          
+        mode: "onChange",
+        defaultValues: {
             customer: customerDetails || {},
 
             payment: paymentDetails || {
@@ -48,12 +48,12 @@ const Step2_CustomerDetails = forwardRef<Step2Ref, {}>((props, ref) => {
         }
     });
 
-   
+
     useEffect(() => {
         dispatch(setStepCompletion({ step: 2, isComplete: isValid }));
     }, [isValid, dispatch]);
 
-   
+
     useImperativeHandle(ref, () => ({
         triggerSave: () => {
             const currentData = getValues();
@@ -88,9 +88,34 @@ const Step2_CustomerDetails = forwardRef<Step2Ref, {}>((props, ref) => {
     return (
         <form className="customer-details-form">
             <div className="form-section">
-                <h3 className="section-title">{t('step2_customerDetails.customerDetailsTitle')}</h3>
-                <div className="form-row">
-                    <div className="input-size">
+                <div className="grid-content-wrapper">
+                    <h3 className="section-title">{t('step2_customerDetails.customerDetailsTitle')}</h3>
+                    <div className="connect-button-wrapper">
+                        <Button
+                            type="button"
+                            variant="nav-secondary"
+                            size="small"
+                            shape="default"
+                            onClick={handleExistingCustomerLogin}
+                        >
+                            לקוח קיים? התחבר
+                        </Button>
+                    </div>
+
+                 
+                    <div className="customer-name-field">
+                        <Input
+                            label={t('step2_customerDetails.labels.customerName')}
+                            type="text"
+                            disabled={isCustomerFound === true}
+                            isRequired={true}
+                            {...register("customer.name", { required: t('common.fieldIsRequired') })}
+                            error={errors.customer?.name?.message}
+                        />
+                    </div>
+
+                 
+                    <div className="phone-field-wrapper">
                         <Input
                             label={t('step2_customerDetails.labels.phone')}
                             type="tel"
@@ -98,40 +123,27 @@ const Step2_CustomerDetails = forwardRef<Step2Ref, {}>((props, ref) => {
                             {...register("customer.phone", { required: t('common.fieldIsRequired'), pattern: { value: /^\d{10}$/, message: t('common.invalidPhoneNumber') } })}
                             error={errors.customer?.phone?.message}
                         />
+                        {feedbackMessage && <div className={`feedback-message ${isCustomerFound ? 'found' : 'not-found'}`}>{feedbackMessage}</div>}
                     </div>
-                    {feedbackMessage && <div className={`feedback-message ${isCustomerFound ? 'found' : 'not-found'}`}>{feedbackMessage}</div>}
-                </div>
-                <div className="connect-button-row">
-                    <Button
-                        type="button"
-                        variant="nav-secondary"
-                        size="small"
-                        shape="default"
-                        disabled={!phoneValue || !!errors.customer?.phone}
-                        onClick={handleExistingCustomerLogin}
-                    >
-                        {t('buttons.connectExistingCustomer')}
-                    </Button>
-                </div>
-                <div className="form-row inline-items">
-                    <div className="customer-name-field">
-                        <div className="input-size">
-                            <Input
-                                label={t('step2_customerDetails.labels.customerName')}
-                                type="text"
-                                disabled={isCustomerFound === true}
-                                isRequired={true}
-                                {...register("customer.name", { required: t('common.fieldIsRequired') })}
-                                error={errors.customer?.name?.message}
-                            />
-                        </div>
+
+                    <div className="email-field">
+                        <Input
+                            label="מייל"
+                            type="email"
+                            {...register("customer.email")}
+                            error={errors.customer?.email?.message}
+                        />
                     </div>
-                    <div className="phone-order-checkbox">
+
+                    <div className="whatsApp-checkbox">
+                        <Checkbox label="קבלת וואטאפ לעדכון ההזמנה" {...register("customer.whatsApp")} />
+                    </div>
+
+                    <div className="phone-checkbox">
                         <Checkbox label={t('step2_customerDetails.labels.isPhoneOrder')} {...register("customer.isPhoneOrder")} />
                     </div>
-                </div>
-                <div className="form-row">
-                    <div className="textArea-size">
+
+                    <div className="notes-field">
                         <TextArea
                             label={t('step2_customerDetails.labels.notes')}
                             placeholder={t('step2_customerDetails.placeholders.orderNotes')}
@@ -140,17 +152,17 @@ const Step2_CustomerDetails = forwardRef<Step2Ref, {}>((props, ref) => {
                         />
                     </div>
                 </div>
-                <div className="save-customer-button">
-                    <Button type="button" variant="nav-secondary" size="small" shape="default">
-                        {t('buttons.saveNewCustomer')}
-                    </Button>
-                </div>
             </div>
-            <div className='form-section'>
-                <h3 className="section-title">{t('step2_customerDetails.paymentTitle')}</h3>
-                <div className="payment">
-                    <div className="pay-size">
-                        <Input label={t('step2_customerDetails.labels.totalAmount')} type="number" disabled {...register("payment.total")} />
+            <div className='form-section-2'>
+                <h3 className="section-title">תשלום</h3>
+
+                <p className="total-amount-text">סהכ לתשלום: {99} ₪</p>
+
+                
+                <div className="payment-fields-container">
+
+                
+                    <div className="input-with-currency-wrapper">
                         <Input
                             label={t('step2_customerDetails.labels.finalAmount')}
                             type="number"
@@ -162,16 +174,16 @@ const Step2_CustomerDetails = forwardRef<Step2Ref, {}>((props, ref) => {
                             })}
                             error={errors.payment?.finalAmount?.message}
                         />
+                        <span className="currency-symbol">₪</span>
                     </div>
-                    <div className="kind-size">
-                        <Dropdown
-                            label={t('step2_customerDetails.labels.paymentMethod')}
-                            options={paymentMethods}
-                            isRequired={true}
-                            {...register("payment.method", { required: t('common.fieldIsRequired') })}
-                            error={errors.payment?.method?.message}
-                        />
-                    </div>
+
+                    <Dropdown
+                        label="סוג תשלום"
+                        options={paymentMethods}
+                        isRequired={true}
+                        {...register("payment.method", { required: t('common.fieldIsRequired') })}
+                        error={errors.payment?.method?.message}
+                    />
                 </div>
             </div>
         </form>
