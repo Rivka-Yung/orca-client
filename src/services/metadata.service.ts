@@ -1,19 +1,19 @@
-// // src/services/metadata.service.ts
+// src/services/metadata.service.ts
 
 
-// import { httpService } from './httpService';
+import { httpService } from './httpService';
 
 
-// const METADATA_ENDPOINT = '/metadata';
+const METADATA_ENDPOINT = '/metadata';
 
-// async function getMetadata() {
+async function getMetadata() {
 
-//     const metadata = await httpService.get(METADATA_ENDPOINT);
-//     return metadata;
-// }
+    const metadata = await httpService.get(METADATA_ENDPOINT);
+    return metadata;
+}
 
-// const metadataService = {
-//     getMetadata,
-// };
+const metadataService = {
+    getMetadata,
+};
 
-// export default metadataService;
+export default metadataService;

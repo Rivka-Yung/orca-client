@@ -1,94 +1,78 @@
-// src/modules/pages/CreateOrderPage.tsx 
+// src/modules/pages/CreateOrderPage.tsx
 
-import React, { useState } from 'react';
+import React, { useRef } from 'react';
 import './CreateOrderPage.css';
 import { useTranslation } from 'react-i18next';
 
-// -- Imports for UI Components --
+import { useAppSelector, useAppDispatch } from '../../store/reduxHooks';
+import {
+    selectCurrentStep,
+    selectIsStepComplete,
+    goToNextStep,
+    goToPreviousStep,
+} from '../../store/slices/newOrder/stepperSlice';
+import { submitOrder, selectOrderStatus } from '../../store/slices/newOrder/orderSlice';
+
 import NewOrderStepper from '../features/NewOrder/components/NewOrderStepper';
 import Button from '@components/ui/Button';
 import Step1_ActivitySelection from '@modules/features/NewOrder/components/Step1_ActivitySelection';
-import Step2_CustomerDetails from '@modules/features/NewOrder/components/Step2_CustomerDetails';
+import Step2_CustomerDetails, { Step2Ref } from '@modules/features/NewOrder/components/Step2_CustomerDetails';
 import Step3_Summary from '@modules/features/NewOrder/components/Step3_Summary';
-
-// -- Import Types for Mock Data --
-import { CruiseSelectionData, CustomerData, PaymentData } from '../features/NewOrder/types';
 
 const CreateOrderPage: React.FC = () => {
     const { t } = useTranslation();
+    const dispatch = useAppDispatch();
 
-    const [currentStep, setCurrentStep] = useState<number>(1);
-    const [isStepComplete, setIsStepComplete] = useState<boolean>(false);
-    // נתוני דמה לצורך תצוגת שלב 3
-    const mockDataForSummary: {
-        cruiseData: CruiseSelectionData;
-        customerData: CustomerData;
-        paymentData: PaymentData;
-    } = {
-        cruiseData: { activityType: 'בננות', time: '13:30', date: '2024-08-15', participantsActivity: 5, cruiseId: 1042 },
-        customerData: { name: 'דני כהן', phone: '0501234567', isPhoneOrder: true, notes: 'הערה לדוגמה.' },
-        paymentData: { method: 'אשראי', finalAmount: 650 },
-    };
+    const currentStep = useAppSelector(selectCurrentStep);
+    const isStepComplete = useAppSelector(selectIsStepComplete);
+    const orderStatus = useAppSelector(selectOrderStatus);
 
-
-    const handleNext = () => {
-        if (isStepComplete && currentStep < 3) {
-            setCurrentStep(currentStep + 1);
-            setIsStepComplete(false);
-        } else if (currentStep === 3) {
-            console.log("Submitting final order...");
-            // לוגיקת שליחה ל-API
-        }
-    };
+    const step2Ref = useRef<Step2Ref>(null);
 
     const handleBack = () => {
-        if (currentStep > 1) {
-            setCurrentStep(currentStep - 1);
-            setIsStepComplete(true);
+        dispatch(goToPreviousStep());
+    };
+
+    const handleNext = () => {
+       
+        if (currentStep === 2 && isStepComplete[2]) {
+           
+            step2Ref.current?.triggerSave();
+           
+            dispatch(goToNextStep());
+            return;
+        }
+
+       
+        if (currentStep === 3) {
+            dispatch(submitOrder());
+            return;
+        }
+
+    
+        if (isStepComplete[currentStep]) {
+            dispatch(goToNextStep());
         }
     };
 
-    const handleEdit = (step: number) => {
-        setCurrentStep(step);
-        setIsStepComplete(true);
-    };
+
 
     return (
         <div className="create-order-page-container">
             <header className="page-header">
-
                 <h1>{t('page.createOrder.title')}</h1>
             </header>
 
             <main className="page-content">
-
                 <NewOrderStepper currentStep={currentStep} />
-
-                {currentStep === 1 && (
-                    <Step1_ActivitySelection
-                        onSelectionChange={setIsStepComplete}
-                    />
-                )}
-
-                {currentStep === 2 && (
-                    <Step2_CustomerDetails
-                        onSelectionChange={setIsStepComplete}
-                    />
-                )}
-
-                {currentStep === 3 && (
-                    <Step3_Summary
-                        cruiseData={mockDataForSummary.cruiseData}
-                        customerData={mockDataForSummary.customerData}
-                        paymentData={mockDataForSummary.paymentData}
-                        onEdit={handleEdit}
-                    />
-                )}
+                {currentStep === 1 && <Step1_ActivitySelection />}
+                {currentStep === 2 && <Step2_CustomerDetails ref={step2Ref} />}
+                {currentStep === 3 && <Step3_Summary />}
             </main>
 
             <footer className="page-footer">
                 {currentStep !== 1 && (
-                    <Button variant="nav-secondary" shape="pill" onClick={handleBack}>
+                    <Button variant="nav-secondary" shape="pill" onClick={handleBack} disabled={orderStatus === 'loading'}>
                         {t('buttons.back')}
                     </Button>
                 )}
@@ -96,7 +80,7 @@ const CreateOrderPage: React.FC = () => {
                 <Button
                     variant="nav-primary"
                     shape="pill"
-                    disabled={currentStep != 3 && !isStepComplete}
+                    disabled={currentStep !== 3&&!isStepComplete[currentStep] || orderStatus === 'loading'}
                     className='continue-button'
                     onClick={handleNext}
                 >

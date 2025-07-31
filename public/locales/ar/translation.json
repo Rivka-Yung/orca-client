@@ -18,7 +18,8 @@
         "openNewCruise": "فتح رحلة جديدة",
         "connectExistingCustomer": "ربط بعميل حالي",
         "saveNewCustomer": "حفظ عميل جديد",
-        "edit": "تعديل"
+        "edit": "تعديل",
+        "loading": "جار التحميل..."
     },
     "newOrderStepper": {
         "step1_activity": "اختيار النشاط",

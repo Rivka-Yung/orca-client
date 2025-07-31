@@ -3,7 +3,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import './CruiseResultCard.css';
 import Button from '@components/ui/Button';
-
+import { AvailableSail } from '../types';
 
 type CruiseStatus = 'exact' | 'before' | 'after';
 
