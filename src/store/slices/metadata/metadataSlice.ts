@@ -1,79 +1,69 @@
-import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit';
-import metadataService from '../../../services/metadata.service';
-
-
+import { createSlice, createAsyncThunk, PayloadAction } from "@reduxjs/toolkit";
+import metadataService from "../../../services/metadata.service";
+import { MetadataPayload, MetadataState } from "./types";
 
 export const fetchMetadata = createAsyncThunk<
-    MetadataPayload,
-    void,
-    { rejectValue: string }
->(
-    'metadata/fetch',
-    async (_, thunkAPI) => {
-        try {
-
-            return await metadataService.getMetadata();
-        } catch (error: any) {
-            const message = error.message || error.toString();
-            return thunkAPI.rejectWithValue(message);
-        }
-    }
-);
-
-
+  MetadataPayload,
+  void,
+  { rejectValue: string }
+>("metadata/fetch", async (_, thunkAPI) => {
+  try {
+    return await metadataService.getMetadata();
+  } catch (error: any) {
+    const message = error.message || error.toString();
+    return thunkAPI.rejectWithValue(message);
+  }
+});
 
 const initialState: MetadataState = {
-    data: {
-
-        activities: [],
-        populationTypes: [],
-        permissions: [],
-        boats: [],
-        roles: [],
-    }
-    
-    ,
-
-    metadata: {
-        activity_prices: {},
-        boat_capacity: {},
-        activity_max_capacity: {},
-        population_types: {},
-        requires_escort_2: {},
-        boat_to_activities: {},
-    },
-    computed: {
-        activity_to_boats: {},
-        boat_activity_capacity: {},
-    },
-
-    status: 'idle',
-    error: null,
+  data: {
+    activities: [],
+    populationTypes: [],
+    permissions: [],
+    boats: [],
+    roles: [],
+  },
+  metadata: {
+    activity_prices: {},
+    boat_capacity: {},
+    activity_max_capacity: {},
+    population_types: {},
+    requires_escort_2: {},
+    boat_to_activities: {},
+  },
+  computed: {
+    activity_to_boats: {},
+    boat_activity_capacity: {},
+  },
+  status: "idle",
+  error: null,
 };
 
-
 const metadataSlice = createSlice({
-    name: 'metadata',
-    initialState,
-    reducers: {},
-    extraReducers: (builder) => {
-        builder
-            .addCase(fetchMetadata.pending, (state) => {
-                state.status = 'loading';
-            })
-            .addCase(fetchMetadata.fulfilled, (state, action: PayloadAction<MetadataPayload>) => {
-                state.status = 'succeeded';
-                state.data = action.payload.data;
-                state.metadata = action.payload.metadata;
-                state.computed = action.payload.computed;
-            })
-            .addCase(fetchMetadata.rejected, (state, action) => {
-                state.status = 'failed';
-                if (action.payload) {
-                    state.error = action.payload;
-                }
-            });
-    },
+  name: "metadata",
+  initialState,
+  reducers: {},
+  extraReducers: (builder) => {
+    builder
+      .addCase(fetchMetadata.pending, (state) => {
+        state.status = "loading";
+      })
+      .addCase(
+        fetchMetadata.fulfilled,
+        (state, action: PayloadAction<MetadataPayload>) => {
+          state.status = "succeeded";
+          state.data = action.payload.data;
+          state.metadata = action.payload.metadata;
+          state.computed = action.payload.computed;
+        }
+      )
+      .addCase(fetchMetadata.rejected, (state, action) => {
+        state.status = "failed";
+        if (action.payload) {
+          state.error = action.payload;
+        }
+      });
+  },
 });
 
 export default metadataSlice.reducer;

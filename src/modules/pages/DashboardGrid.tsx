@@ -104,6 +104,32 @@ const DashboardGrid: React.FC = () => {
     return <div>{t('grid.noData')}</div>;
   }
 
+  // Check if there are no boats to display
+  if (boatKeys.length === 0) {
+    return (
+      <div className="dashboard-grid-wrapper">
+        <div style={{
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          minHeight: '400px',
+          padding: '40px',
+          backgroundColor: '#f5f5f5',
+          borderRadius: '8px',
+          textAlign: 'center'
+        }}>
+          <span style={{ fontSize: '64px', marginBottom: '20px' }}>⛵</span>
+          <h2 style={{ fontSize: '24px', marginBottom: '16px', color: '#333' }}>
+            אין נתוני שיוטים להצגה
+          </h2>
+          <p style={{ fontSize: '16px', color: '#666', maxWidth: '500px' }}>
+            לא נמצאו סירות פעילות במערכת. יש להוסיף סירות ושיוטים כדי לראות נתונים בדשבורד.
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="dashboard-grid-wrapper">

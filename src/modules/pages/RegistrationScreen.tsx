@@ -3,8 +3,10 @@ import "./Registration.css";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { useNavigate } from "react-router-dom";
+import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
+import { useTranslation } from "react-i18next";
+import { useAppDispatch, useAppSelector } from "../../store/reduxHooks";
 
-// Define the types for the registration form data and errors
 interface RegistrationFormData {
   name: string;
   phone: string;
@@ -23,7 +25,6 @@ interface FormErrors {
   roleId?: string;
 }
 
-// Define the type for the role data
 interface Role {
   role_id: number;
   name: string;
@@ -32,6 +33,9 @@ interface Role {
 
 const Registration: React.FC = () => {
   const navigate = useNavigate();
+  const { t } = useTranslation();
+  const dispatch = useAppDispatch();
+
   const [formData, setFormData] = useState<RegistrationFormData>({
     name: "",
     phone: "",
@@ -41,47 +45,21 @@ const Registration: React.FC = () => {
     roleId: null,
   });
 
-  const [roles, setRoles] = useState<Role[]>([]);
   const [errors, setErrors] = useState<FormErrors>({});
   const [isLoading, setIsLoading] = useState(false);
   const [selectedRole, setSelectedRole] = useState<number | null>(null);
+  const [showPassword, setShowPassword] = useState(false);
 
+  const roles = useAppSelector((state) => state.metadata.data.roles);
+  const metadataStatus = useAppSelector((state) => state.metadata.status);
   useEffect(() => {
-    const fetchRoles = async () => {
-      try {
-        const response = await fetch("http://localhost:3000/metadata");
-        const data = await response.json();
-
-        if (data.roles && Array.isArray(data.roles)) {
-          setRoles(data.roles);
-
-          // קביעת ברירת מחדל לתפקיד סקיפר
-          const skipperRole = data.roles.find(
-            (role: Role) => role.name === "סקיפר"
-          );
-
-          if (skipperRole) {
-            setSelectedRole(skipperRole.role_id);
-            setFormData((prev) => ({ ...prev, roleId: skipperRole.role_id }));
-          }
-        }
-      } catch (error) {
-        // console.error("שגיאה בשליפת תפקידים:", error);
-        toast.error("שגיאה בטעינת נתונים מהשרת", {
-          position: "top-center",
-          hideProgressBar: false,
-          autoClose: 3000,
-          rtl: true,
-          closeOnClick: true,
-          pauseOnFocusLoss: true,
-          draggable: true,
-          pauseOnHover: true,
-        });
-      }
-    };
-
-    fetchRoles();
-  }, []);
+    console.log("תפקידים ברידקס:", roles);
+    if (metadataStatus === "succeeded" && roles.length > 0) {
+      const defaultRole = roles[0];
+      setSelectedRole(defaultRole.role_id);
+      setFormData((prev) => ({ ...prev, userType: defaultRole.role_id }));
+    }
+  }, [metadataStatus, roles]);
 
   const validateField = (
     name: string,
@@ -89,33 +67,35 @@ const Registration: React.FC = () => {
   ): string | undefined => {
     switch (name) {
       case "name":
-        if (!value) return "שם מלא הוא שדה חובה";
-        if (typeof value === "string" && value.length < 2) return "שם קצר מדי";
+        if (!value) return t("auth.register.errors.name.required");
+        if (typeof value === "string" && value.length < 2)
+          return t("auth.register.errors.name.short");
         return undefined;
       case "phone":
         if (typeof value === "string" && !/^05\d{8}$/.test(value.trim()))
-          return "טלפון לא תקין";
+          return t("auth.register.errors.phone.invalid");
         return undefined;
       case "email":
         if (
           typeof value === "string" &&
           !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
         )
-          return "אימייל לא תקין";
+          return t("auth.register.errors.email.invalid");
         return undefined;
       case "password":
-        if (!value) return "סיסמה היא חובה";
+        if (!value) return t("auth.register.errors.password.required");
         if (typeof value === "string") {
-          if (value.length < 6) return "סיסמה קצרה מדי";
+          if (value.length < 6) return t("auth.register.errors.password.short");
           if (!/(?=.*[a-zA-Zא-ת])(?=.*\d)/.test(value))
-            return "הסיסמה צריכה לכלול אות ומספר";
+            return t("auth.register.errors.password.complex");
         }
         return undefined;
       case "confirmPassword":
-        if (value !== formData.password) return "הסיסמה אינה תואמת";
+        if (value !== formData.password)
+          return t("auth.register.errors.confirmPassword.mismatch");
         return undefined;
       case "roleId":
-        if (value === null) return "יש לבחור תפקיד";
+        if (value === null) return t("auth.register.errors.roleId.required");
         return undefined;
       default:
         return undefined;
@@ -137,6 +117,10 @@ const Registration: React.FC = () => {
     setSelectedRole(roleId);
     setFormData((prev) => ({ ...prev, roleId }));
     setErrors((prev) => ({ ...prev, roleId: undefined }));
+  };
+
+  const togglePasswordVisibility = () => {
+    setShowPassword(!showPassword);
   };
 
   const validateForm = (): boolean => {
@@ -191,47 +175,45 @@ const Registration: React.FC = () => {
 
       if (!response.ok) {
         const errorData = await response.json();
-        throw new Error(errorData.message || "שגיאה כללית");
+        throw new Error(errorData.message || t("auth.register.errors.generic"));
       }
 
-      toast.success("ההרשמה הצליחה!", {
+      toast.success(t("auth.register.success"), {
         position: "top-center",
-        hideProgressBar: false,
         autoClose: 3000,
         rtl: true,
-        closeOnClick: true,
-        pauseOnFocusLoss: true,
-        draggable: true,
-        pauseOnHover: true,
       });
+
+      setTimeout(() => {
+        navigate("/login");
+      }, 3000);
     } catch (error) {
-      //console.error(error);
-      toast.error(error instanceof Error ? error.message : "אירעה שגיאה", {
-        position: "top-center",
-        hideProgressBar: false,
-        autoClose: 3000,
-        rtl: true,
-        closeOnClick: true,
-        pauseOnFocusLoss: true,
-        draggable: true,
-        pauseOnHover: true,
-      });
+      toast.error(
+        error instanceof Error
+          ? error.message
+          : t("auth.register.errors.generic"),
+        {
+          position: "top-center",
+          autoClose: 3000,
+          rtl: true,
+        }
+      );
     } finally {
       setIsLoading(false);
     }
-
   };
+
   return (
     <div className="registration-container">
       <ToastContainer />
       <div className="registration-card">
         <div className="logo-circle">⛵</div>
-        <h1 className="registration-title">הרשמה למערכת השיט</h1>
+        <h1 className="registration-title">{t("auth.register.title")}</h1>
 
         <form onSubmit={handleSubmit}>
           <input
             name="name"
-            placeholder="שם מלא"
+            placeholder={t("auth.register.form.name")}
             value={formData.name}
             onChange={handleInputChange}
             onBlur={handleBlur}
@@ -241,7 +223,7 @@ const Registration: React.FC = () => {
 
           <input
             name="phone"
-            placeholder="טלפון נייד"
+            placeholder={t("auth.register.form.phone")}
             value={formData.phone}
             onChange={handleInputChange}
             onBlur={handleBlur}
@@ -252,7 +234,7 @@ const Registration: React.FC = () => {
           <input
             name="email"
             type="email"
-            placeholder="כתובת מייל ייחודית"
+            placeholder={t("auth.register.form.email")}
             value={formData.email}
             onChange={handleInputChange}
             onBlur={handleBlur}
@@ -260,15 +242,24 @@ const Registration: React.FC = () => {
           />
           {errors.email && <div className="error-msg">{errors.email}</div>}
 
-          <input
-            name="password"
-            type="password"
-            placeholder="סיסמה"
-            value={formData.password}
-            onChange={handleInputChange}
-            onBlur={handleBlur}
-            className="form-input"
-          />
+          <div className="password-input-container">
+            <input
+              name="password"
+              type={showPassword ? "text" : "password"}
+              placeholder={t("auth.register.form.password")}
+              value={formData.password}
+              onChange={handleInputChange}
+              onBlur={handleBlur}
+              className="form-input"
+            />
+            <button
+              type="button"
+              className="password-toggle"
+              onClick={togglePasswordVisibility}
+            >
+              {showPassword ? <AiOutlineEyeInvisible /> : <AiOutlineEye />}
+            </button>
+          </div>
           {errors.password && (
             <div className="error-msg">{errors.password}</div>
           )}
@@ -276,7 +267,7 @@ const Registration: React.FC = () => {
           <input
             name="confirmPassword"
             type="password"
-            placeholder="אימות סיסמה"
+            placeholder={t("auth.register.form.confirmPassword")}
             value={formData.confirmPassword}
             onChange={handleInputChange}
             onBlur={handleBlur}
@@ -287,24 +278,27 @@ const Registration: React.FC = () => {
           )}
 
           <div className="role-buttons-container">
-            {roles.map((role) => (
-              <button
-                type="button"
-                key={role.role_id}
-                className={`role-button ${
-                  selectedRole === role.role_id ? "active" : ""
-                }`}
-                onClick={() => handleRoleSelect(role.role_id)}
-              >
-                {role.name}
-              </button>
-            ))}
+            {metadataStatus === "succeeded" &&
+              roles.map((role) => (
+                <button
+                  type="button"
+                  key={role.role_id}
+                  className={`role-button ${
+                    selectedRole === role.role_id ? "active" : ""
+                  }`}
+                  onClick={() => handleRoleSelect(role.role_id)}
+                >
+                  {role.name}
+                </button>
+              ))}
           </div>
           {errors.roleId && <div className="error-msg">{errors.roleId}</div>}
 
           <div className="submit-section">
             {isLoading ? (
-              <div className="loading-spinner">טוען...</div>
+              <div className="loading-spinner">
+                {t("auth.register.loading")}
+              </div>
             ) : (
               <button
                 type="submit"
@@ -318,18 +312,18 @@ const Registration: React.FC = () => {
                   !formData.roleId
                 }
               >
-                הרשמה
+                {t("auth.register.form.submit")}
               </button>
             )}
           </div>
           <div className="login-link-container">
-            <span>כבר יש לך חשבון? </span>
+            <span>{t("auth.register.form.haveAccount")}</span>
             <button
               onClick={handleLoginClick}
               className="login-link"
               type="button"
             >
-              להתחברות
+              {t("auth.register.form.toLogin")}
             </button>
           </div>
         </form>

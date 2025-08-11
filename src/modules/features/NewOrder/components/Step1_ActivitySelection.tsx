@@ -12,6 +12,7 @@ import './Step1_ActivitySelection.css';
 
 import { useAppDispatch, useAppSelector } from '../../../../store/reduxHooks';
 import { RootState } from '../../../../store/store';
+import type { Activity, PopulationType } from '../../../../store/slices/metadata/types';
 import { setCruiseSelection, setStep1Data } from '../../../../store/slices/newOrder/orderSlice';
 import { setStepCompletion } from '../../../../store/slices/newOrder/stepperSlice';
 import { selectStep1Data, selectCruiseSelection } from '../../../../store/slices/newOrder/orderSlice';
@@ -54,7 +55,7 @@ const Step1_ActivitySelection: React.FC = () => {
 
             if (cruiseSelection) {
                 const previouslySelected = step1Data.searchResults.find(
-                    c => c.cruiseId === cruiseSelection.cruiseId
+                    (c: CruiseData) => c.cruiseId === cruiseSelection.cruiseId
                 );
                 if (previouslySelected) {
                     setSelectedCruise(previouslySelected);
@@ -64,17 +65,17 @@ const Step1_ActivitySelection: React.FC = () => {
         
             setMessage(t('step1_activitySelection.placeholderMessage'));
         }
-    }, []);
+    }, [step1Data.searchResults, cruiseSelection, t]);
 
 
     const populationTypesOptions = useMemo(() => {
         if (!metadata.populationTypes) return [];
-        return metadata.populationTypes.map(pt => ({ value: pt.id.toString(), label: pt.name }));
+        return metadata.populationTypes.map((pt: PopulationType) => ({ value: pt.id.toString(), label: pt.name }));
     }, [metadata.populationTypes]);
 
     const activityTypesOptions = useMemo(() => {
         if (!metadata.activities) return [];
-        return metadata.activities.map(act => ({ value: act.id.toString(), label: act.name }));
+        return metadata.activities.map((act: Activity) => ({ value: act.id.toString(), label: act.name }));
     }, [metadata.activities]);
 
     const handleSelectCruise = (cruise: CruiseData) => {

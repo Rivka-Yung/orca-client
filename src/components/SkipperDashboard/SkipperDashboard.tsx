@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import './SkipperDashboard.css';
 import BoatCard from './BoatCard';
 import NoSailCard from './NoSailCard';
 import { useTranslation } from 'react-i18next';
@@ -49,8 +50,17 @@ const SkipperDashboard: React.FC = () => {
     loadData();
   }, [t]); // הוספת t למערך התלויות של useEffect
 
-  if (loading) return <div>{t('SkipperDashboard.loading')}</div>;
-  if (error) return <div>{error}</div>;
+  if (loading) return (
+    <div className="skipper-dashboard" style={{ textAlign: 'center', padding: '50px' }}>
+      <h2>{t('SkipperDashboard.loading')}</h2>
+    </div>
+  );
+  
+  if (error) return (
+    <div className="skipper-dashboard" style={{ textAlign: 'center', padding: '50px', color: 'red' }}>
+      <h2>{error}</h2>
+    </div>
+  );
 
   // בונים מפה מה-nextSails לפי boat_id, כדי לחלץ את ההפלגה הבאה בקלות
   const nextSailMap = new Map<number, Sail>();
@@ -64,8 +74,19 @@ const SkipperDashboard: React.FC = () => {
     }
   });
 
+  // Check if we have any data to display
+  if (currentSails.length === 0) {
+    return (
+      <div className="skipper-dashboard" style={{ textAlign: 'center', padding: '50px' }}>
+        <h2>{t('SkipperDashboard.noSail')}</h2>
+        <p>אין נתוני שיוטים להצגה כרגע</p>
+      </div>
+    );
+  }
+
   return (
     <div className="skipper-dashboard">
+      <h1 className="dashboard-title">דשבורד סקיפר</h1>
       {currentSails.map(({ boat_id, boat_name, sail }) => {
         
         // **הלוגיקה המרכזית**

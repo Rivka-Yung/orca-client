@@ -178,4 +178,6 @@ const Step2_CustomerDetails = forwardRef<Step2Ref, {}>((props, ref) => {
     );
 });
 
+Step2_CustomerDetails.displayName = 'Step2_CustomerDetails';
+
 export default Step2_CustomerDetails;
