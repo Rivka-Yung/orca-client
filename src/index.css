@@ -27,11 +27,15 @@
   --text-white: #FFFFFF;
 }
 
-body {
+
+html, body, #root {
+  height: 100%;
   margin: 0;
+  padding: 0;
   font-family: 'Heebo', sans-serif; /* הפונט מהפיגמה */
   direction: rtl;
   background-color: var(--gray-background); /* הרקע הכללי מהפיגמה */
   color: var(--gray-text-primary);
   font-size: 16px;
+  box-sizing: border-box;
 }

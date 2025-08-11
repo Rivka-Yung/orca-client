@@ -1,247 +1,340 @@
 {
-    "common": {
-        "fieldIsRequired": "الحقل مطلوب",
-        "invalidPhoneNumber": "رقم الهاتف غير صالح",
-        "valueMustBeAtLeast": "يجب ألا تقل القيمة عن {{value}}",
-        "yes": "نعم"
+  "common": {
+    "fieldIsRequired": "الحقل مطلوب",
+    "invalidPhoneNumber": "رقم الهاتف غير صالح",
+    "valueMustBeAtLeast": "يجب ألا تقل القيمة عن {{value}}",
+    "yes": "نعم"
+  },
+  "page": {
+    "createOrder": {
+      "title": "حجز نشاط"
+    }
+  },
+  "buttons": {
+    "back": "رجوع",
+    "continue": "متابعة",
+    "confirmAndFinish": "تأكيد وإنهاء",
+    "checkAvailability": "التحقق من الرحلات المتاحة",
+    "openNewCruise": "فتح رحلة جديدة",
+    "connectExistingCustomer": "ربط بعميل حالي",
+    "saveNewCustomer": "حفظ عميل جديد",
+    "edit": "تعديل"
+  },
+  "newOrderStepper": {
+    "step1_activity": "اختيار النشاط",
+    "step2_details": "تفاصيل إضافية",
+    "step3_summary": "ملخص"
+  },
+  "step1_activitySelection": {
+    "title": "اختيار النشاط",
+    "labels": {
+      "date": "التاريخ",
+      "time": "الوقت",
+      "populationType": "نوع الفئة",
+      "activityType": "نوع النشاط",
+      "participantsActivity": "المشاركون في النشاط",
+      "participantsBoat": "المشاركون على القارب (اختياري)"
     },
-    "page": {
-        "createOrder": {
-            "title": "حجز نشاط"
-        }
+    "resultsTitle": "الرحلات المتاحة",
+    "placeholderMessage": "لا توجد رحلات متاحة لعرضها"
+  },
+  "step2_customerDetails": {
+    "customerDetailsTitle": "تفاصيل العميل",
+    "paymentTitle": "الدفع",
+    "labels": {
+      "phone": "رقم الهاتف",
+      "customerName": "اسم العميل",
+      "isPhoneOrder": "طلب هاتفي",
+      "notes": "ملاحظات",
+      "totalAmount": "المبلغ الإجمالي",
+      "finalAmount": "المبلغ النهائي للدفع",
+      "paymentMethod": "طريقة الدفع"
+    },
+    "placeholders": {
+      "orderNotes": "ملاحظات للطلب"
+    },
+    "feedback": {
+      "customerFound": "تم العثور على العميل وتحديث حقل الاسم.",
+      "customerNotFound": "لم يتم العثور على العميل."
+    }
+  },
+  "step3_summary": {
+    "activitySummaryTitle": "ملخص النشاط",
+    "customerDetailsTitle": "تفاصيل العميل",
+    "paymentTitle": "الدفع",
+    "labels": {
+      "activityType": "نوع النشاط:",
+      "date": "التاريخ:",
+      "time": "الوقت:",
+      "participants": "المشاركون:",
+      "customerName": "اسم العميل:",
+      "phone": "الهاتف:",
+      "isPhoneOrder": "طلب هاتفي:",
+      "notes": "ملاحظات:",
+      "paymentMethod": "طريقة الدفع:",
+      "amountToPay": "المبلغ للدفع:"
+    }
+  },
+  "enums": {
+    "populationTypes": {
+      "families": "عائلات",
+      "women_only": "نساء فقط",
+      "groups": "مجموعات"
+    },
+    "activityTypes": {
+      "bananas": "قارب الموز",
+      "tubes": "الأنابيب",
+      "kayaks": "قوارب الكاياك"
+    },
+    "paymentMethods": {
+      "creditCard": "بطاقة ائتمان",
+      "cash": "نقداً"
+    }
+  },
+  "cruiseResultCard": {
+    "statusTags": {
+      "exact": "تطابق تام",
+      "before": "30 دقيقة قبل",
+      "after": "30 دقيقة بعد"
+    },
+    "labels": {
+      "cruiseNumber": "رقم الرحلة:",
+      "participantsInfo_one": "مشارك واحد",
+      "participantsInfo_other": "{{count}} مشاركين"
     },
     "buttons": {
-        "back": "رجوع",
-        "continue": "متابعة",
-        "confirmAndFinish": "تأكيد وإنهاء",
-        "checkAvailability": "التحقق من الرحلات المتاحة",
-        "openNewCruise": "فتح رحلة جديدة",
-        "connectExistingCustomer": "ربط بعميل حالي",
-        "saveNewCustomer": "حفظ عميل جديد",
-        "edit": "تعديل"
-    },
-    "newOrderStepper": {
-        "step1_activity": "اختيار النشاط",
-        "step2_details": "تفاصيل إضافية",
-        "step3_summary": "ملخص"
-    },
-    "step1_activitySelection": {
-        "title": "اختيار النشاط",
-        "labels": {
-            "date": "التاريخ",
-            "time": "الوقت",
-            "populationType": "نوع الفئة",
-            "activityType": "نوع النشاط",
-            "participantsActivity": "المشاركون في النشاط",
-            "participantsBoat": "المشاركون على القارب (اختياري)"
-        },
-        "resultsTitle": "الرحلات المتاحة",
-        "placeholderMessage": "لا توجد رحلات متاحة لعرضها"
-    },
-    "step2_customerDetails": {
-        "customerDetailsTitle": "تفاصيل العميل",
-        "paymentTitle": "الدفع",
-        "labels": {
-            "phone": "رقم الهاتف",
-            "customerName": "اسم العميل",
-            "isPhoneOrder": "طلب هاتفي",
-            "notes": "ملاحظات",
-            "totalAmount": "المبلغ الإجمالي",
-            "finalAmount": "المبلغ النهائي للدفع",
-            "paymentMethod": "طريقة الدفع"
-        },
-        "placeholders": {
-            "orderNotes": "ملاحظات للطلب"
-        },
-        "feedback": {
-            "customerFound": "تم العثور على العميل وتحديث حقل الاسم.",
-            "customerNotFound": "لم يتم العثور على العميل."
-        }
-    },
-    "step3_summary": {
-        "activitySummaryTitle": "ملخص النشاط",
-        "customerDetailsTitle": "تفاصيل العميل",
-        "paymentTitle": "الدفع",
-        "labels": {
-            "activityType": "نوع النشاط:",
-            "date": "التاريخ:",
-            "time": "الوقت:",
-            "participants": "المشاركون:",
-            "customerName": "اسم العميل:",
-            "phone": "الهاتف:",
-            "isPhoneOrder": "طلب هاتفي:",
-            "notes": "ملاحظات:",
-            "paymentMethod": "طريقة الدفع:",
-            "amountToPay": "المبلغ للدفع:"
-        }
-    },
-    "enums": {
-        "populationTypes": {
-            "families": "عائلات",
-            "women_only": "نساء فقط",
-            "groups": "مجموعات"
-        },
-        "activityTypes": {
-            "bananas": "قارب الموز",
-            "tubes": "الأنابيب",
-            "kayaks": "قوارب الكاياك"
-        },
-        "paymentMethods": {
-            "creditCard": "بطاقة ائتمان",
-            "cash": "نقداً"
-        }
-    },
-    "cruiseResultCard": {
-        "statusTags": {
-            "exact": "تطابق تام",
-            "before": "30 دقيقة قبل",
-            "after": "30 دقيقة بعد"
-        },
-        "labels": {
-            "cruiseNumber": "رقم الرحلة:",
-            "participantsInfo_one": "مشارك واحد",
-            "participantsInfo_other": "{{count}} مشاركين"
-        },
-        "buttons": {
-            "selectThisCruise": "اختر هذه الرحلة"
-        }
-    },
-    "dropdown": {
-        "selectPlaceholder": "اختر..."
-    },
-    "grid": {
-        "loading": "جاري تحميل البيانات",
-        "error": "حدث خطأ أثناء تحميل البيانات",
-        "noData": "لا توجد بيانات للعرض",
-        "tableLabel": "جدول الإبحار",
-        "columnBoat": "قارب",
-        "rowTime": "صف للوقت"
-    },
-    "sail": {
-        "participantBreakdown": "الإجمالي: {{activityCount}} في النشاط، {{sailCount}} في القارب",
-        "departureTime": "وقت المغادرة: {{time}}",
-        "notes": "ملاحظات الرحلة: {{notes}}",
-        "populationType": "نوع العميل: {{type}}",
-        "totalSummary": "الإجمالي: {{summary}}",
-        "customerName": "اسم العميل: {{name}}",
-        "addBooking": "إضافة حجز",
-        "createNew": "إنشاء رحلة جديدة",
-        "phoneBooking": "حجز هاتفي",
-        "bookingList": "قائمة الحجوزات",
-        "total": "الإجمالي",
-        "numberTwo": "*رقم 2",
-        "phoneLabel": "الهاتف",
-        "clickForDetails": "اضغط للتفاصيل",
-        "inActivity": "قيد النشاط",
-        "noPhoneNumber": "لا يوجد رقم هاتف لهذا الزبون.",
-        "dialPrompt": "هل تريد الاتصال بهذا الرقم؟",
-        "dialButton": "اتصل",
-        "cancelButton": "إلغاء",
-        "closeButton": "إغلاق"
-    },
-    "boats": {
-        "1": "الصاروخ الأزرق (بوابة أ)",
-        "2": "تايفون (بوابة ب)",
-        "3": "بيدو (بوابة د)",
-        "4": "ليفي (اختياري)",
-        "5": "كاميكازي (بوابة ج)"
-    },
-    "SkipperDashboard": {
-        "boatInSea": "القارب في البحر",
-        "boatWaiting": "القارب بانتظار الانطلاق",
-        "escortRequired": "مطلوب مرافقة",
-        "escortNotRequired": "لا حاجة لمرافقة",
-        "gate": "بوابة",
-        "updateExit": "تحديث الخروج",
-        "updateBackBout": "تحديث عودة القارب",
-        "statusUpdatedDeparted": "تم تحديث الحالة: القارب انطلق",
-        "statusUpdatedReturned": "تم تحديث الحالة: القارب عاد",
-        "noUpcomingSail": "لا توجد رحلة قريبة للقارب",
-        "noUpcomingSails": "لا توجد رحلات قريبة للقارب",
-        "yes": "نعم",
-        "no": "لا",
-        "hourExit": "وقت الانطلاق",
-        "activityType": "نوع النشاط",
-        "peopleCount": "عدد الأشخاص",
-        "closeNextSail": "إغلاق الرحلة القادمة",
-        "viewNextSail": "عرض الرحلة القادمة",
-        "typeClient": "نوع العميل",
-        "sailType": "نوع الرحلة",
-        "peopleInSail": "أشخاص في الرحلة",
-        "peopleInActivity": "أشخاص في النشاط",
-        "sail": "رحلة بحرية",
-        "tilCachol": "تيل كاحول",
-        "bananot": "موزات",
-        "youth": "شباب",
-        "SfinatGali": "سفينة جالي",
-        "nameClient": "تومر ليفي",
-        "glishatRuach": "ركوب الأمواج",
-        "fetchError": "",
-        "loading": "جاري تحميل البيانات",
-        "noSail": "لا توجد رحلات"
-    },
-    "sailDetails": {
-        "sailNumberHeader": "رقم الشِّياح #{{id}}",
-        "generalDetailsTitle": "تفاصيل الشِّياح العامة",
-        "labels": {
-            "sailId": "رقم الشِّياح:",
-            "date": "التاريخ:",
-            "plannedStartTime": "وقت الانطلاق المخطط:",
-            "numPeopleActivity": "عدد الأشخاص في النشاط:",
-            "numPeopleSail": "عدد الأشخاص في الشِّياح:",
-            "boatName": "اسم القارب:",
-            "activityDescription": "وصف النشاط:",
-            "populationType": "نوع السكان:",
-            "isPrivateGroup": "مجموعة خاصة؟",
-            "hasReturn": "هل يتطلب مرافِق رقم 2؟",
-            "actualStartTime": "وقت الانطلاق الفعلي:",
-            "endTime": "وقت الانتهاء:",
-            "notes": "ملاحظات:"
-        },
-        "values": {
-            "notAvailable": "غير متاح",
-            "yes": "نعم",
-            "no": "لا",
-            "invalidTime": "-"
-        }
-    },
-    "capacitySummary": {
-        "cardTitle": "ملخص الإشغال والسعة",
-        "availableSpots": "الأماكن المتاحة",
-        "fromTotalActivities": "من إجمالي {{count}} أنشطة",
-        "currentOccupancy": "الإشغال الحالي",
-        "maxCapacity": "السعة القصوى للإبحار"
-    },
-    "shipmentOrders": {
-        "pageTitle": "تفاصيل حجوزات هذه الرحلة",
-        "orderNumber": "رقم الطلب",
-        "customerName": "اسم العميل",
-        "phone": "هاتف",
-        "passengersSail": "ركاب (إبحار)",
-        "passengersActivity": "ركاب (نشاط)",
-        "orderDate": "تاريخ الطلب",
-        "finalPrice": "السعر النهائي",
-        "paymentType": "نوع الدفع",
-        "comments": "ملاحظات",
-        "actions": "إجراءات",
-        "view": "عرض",
-        "currency": "شيكل",
-        "paymentTypes": {
-            "credit": "ائتمان",
-            "cash": "نقداً",
-            "transfer": "تحويل بنكي",
-            "bit": "بت"
-        },
-        "commentsText": {
-            "none": "لا يوجد",
-            "payment_due": "يتطلب دفع\nالرصيد",
-            "large_group": "مجموعة كبيرة،\nتتطلب\nموافقة",
-            "equipment_only": "طلب معدات\nفقط"
-        }
-    },
-    "sailActionBar": {
-        "addOrder": "إضافة طلب جديد لهذا الإبحار",
-        "editSail": "تحرير تفاصيل الإبحار",
-        "backToList": "العودة إلى قائمة الإبحار"
+      "selectThisCruise": "اختر هذه الرحلة"
     }
+  },
+  "dropdown": {
+    "selectPlaceholder": "اختر..."
+  },
+  "grid": {
+    "loading": "جاري تحميل البيانات",
+    "error": "حدث خطأ أثناء تحميل البيانات",
+    "noData": "لا توجد بيانات للعرض",
+    "tableLabel": "جدول الإبحار",
+    "columnBoat": "قارب",
+    "rowTime": "صف للوقت"
+  },
+  "sail": {
+    "participantBreakdown": "الإجمالي: {{activityCount}} في النشاط، {{sailCount}} في القارب",
+    "departureTime": "وقت المغادرة: {{time}}",
+    "notes": "ملاحظات الرحلة: {{notes}}",
+    "populationType": "نوع العميل: {{type}}",
+    "totalSummary": "الإجمالي: {{summary}}",
+    "customerName": "اسم العميل: {{name}}",
+    "addBooking": "إضافة حجز",
+    "createNew": "إنشاء رحلة جديدة",
+    "phoneBooking": "حجز هاتفي",
+    "bookingList": "قائمة الحجوزات",
+    "total": "الإجمالي",
+    "numberTwo": "*رقم 2",
+    "phoneLabel": "الهاتف",
+    "clickForDetails": "اضغط للتفاصيل",
+    "inActivity": "قيد النشاط",
+    "noPhoneNumber": "لا يوجد رقم هاتف لهذا الزبون.",
+    "dialPrompt": "هل تريد الاتصال بهذا الرقم؟",
+    "dialButton": "اتصل",
+    "cancelButton": "إلغاء",
+    "closeButton": "إغلاق"
+  },
+  "boats": {
+    "1": "الصاروخ الأزرق (بوابة أ)",
+    "2": "تايفون (بوابة ب)",
+    "3": "بيدو (بوابة د)",
+    "4": "ليفي (اختياري)",
+    "5": "كاميكازي (بوابة ج)"
+  },
+  "SkipperDashboard": {
+    "boatInSea": "القارب في البحر",
+    "boatWaiting": "القارب بانتظار الانطلاق",
+    "escortRequired": "مطلوب مرافقة",
+    "escortNotRequired": "لا حاجة لمرافقة",
+    "gate": "بوابة",
+    "updateExit": "تحديث الخروج",
+    "updateBackBout": "تحديث عودة القارب",
+    "statusUpdatedDeparted": "تم تحديث الحالة: القارب انطلق",
+    "statusUpdatedReturned": "تم تحديث الحالة: القارب عاد",
+    "noUpcomingSail": "لا توجد رحلة قريبة للقارب",
+    "noUpcomingSails": "لا توجد رحلات قريبة للقارب",
+    "yes": "نعم",
+    "no": "لا",
+    "hourExit": "وقت الانطلاق",
+    "activityType": "نوع النشاط",
+    "peopleCount": "عدد الأشخاص",
+    "closeNextSail": "إغلاق الرحلة القادمة",
+    "viewNextSail": "عرض الرحلة القادمة",
+    "typeClient": "نوع العميل",
+    "sailType": "نوع الرحلة",
+    "peopleInSail": "أشخاص في الرحلة",
+    "peopleInActivity": "أشخاص في النشاط",
+    "sail": "رحلة بحرية",
+    "tilCachol": "تيل كاحول",
+    "bananot": "موزات",
+    "youth": "شباب",
+    "SfinatGali": "سفينة جالي",
+    "nameClient": "تومر ليفي",
+    "glishatRuach": "ركوب الأمواج",
+    "fetchError": "",
+    "loading": "جاري تحميل البيانات",
+    "noSail": "لا توجد رحلات"
+  },
+  "sailDetails": {
+    "sailNumberHeader": "رقم الشِّياح #{{id}}",
+    "generalDetailsTitle": "تفاصيل الشِّياح العامة",
+    "labels": {
+      "sailId": "رقم الشِّياح:",
+      "date": "التاريخ:",
+      "plannedStartTime": "وقت الانطلاق المخطط:",
+      "numPeopleActivity": "عدد الأشخاص في النشاط:",
+      "numPeopleSail": "عدد الأشخاص في الشِّياح:",
+      "boatName": "اسم القارب:",
+      "activityDescription": "وصف النشاط:",
+      "populationType": "نوع السكان:",
+      "isPrivateGroup": "مجموعة خاصة؟",
+      "hasReturn": "هل يتطلب مرافِق رقم 2؟",
+      "actualStartTime": "وقت الانطلاق الفعلي:",
+      "endTime": "وقت الانتهاء:",
+      "notes": "ملاحظات:"
+    },
+    "values": {
+      "notAvailable": "غير متاح",
+      "yes": "نعم",
+      "no": "لا",
+      "invalidTime": "-"
+    }
+  },
+  "capacitySummary": {
+    "cardTitle": "ملخص الإشغال والسعة",
+    "availableSpots": "الأماكن المتاحة",
+    "fromTotalActivities": "من إجمالي {{count}} أنشطة",
+    "currentOccupancy": "الإشغال الحالي",
+    "maxCapacity": "السعة القصوى للإبحار"
+  },
+  "shipmentOrders": {
+    "pageTitle": "تفاصيل حجوزات هذه الرحلة",
+    "orderNumber": "رقم الطلب",
+    "customerName": "اسم العميل",
+    "phone": "هاتف",
+    "passengersSail": "ركاب (إبحار)",
+    "passengersActivity": "ركاب (نشاط)",
+    "orderDate": "تاريخ الطلب",
+    "finalPrice": "السعر النهائي",
+    "paymentType": "نوع الدفع",
+    "comments": "ملاحظات",
+    "actions": "إجراءات",
+    "view": "عرض",
+    "currency": "شيكل",
+    "paymentTypes": {
+      "credit": "ائتمان",
+      "cash": "نقداً",
+      "transfer": "تحويل بنكي",
+      "bit": "بت"
+    },
+    "commentsText": {
+      "none": "لا يوجد",
+      "payment_due": "يتطلب دفع\nالرصيد",
+      "large_group": "مجموعة كبيرة،\nتتطلب\nموافقة",
+      "equipment_only": "طلب معدات\nفقط"
+    }
+  },
+  "sailActionBar": {
+    "addOrder": "إضافة طلب جديد لهذا الإبحار",
+    "editSail": "تحرير تفاصيل الإبحار",
+    "backToList": "العودة إلى قائمة الإبحار"
+  },
+  "auth": {
+    "login": {
+      "title": "تسجيل الدخول إلى نظام الإبحار",
+      "form": {
+        "email": "البريد الإلكتروني",
+        "password": "كلمة المرور",
+        "user_type": "نوع المستخدم",
+        "login": "تسجيل الدخول",
+        "loading": "جاري تسجيل الدخول...",
+        "forgot_password": "هل نسيت كلمة المرور؟",
+        "no_account": "لست مسجلاً بعد؟",
+        "register": "سجّل الآن"
+      },
+      "validation": {
+        "email_required": "البريد الإلكتروني مطلوب",
+        "email_invalid": "عنوان بريد إلكتروني غير صالح",
+        "password_required": "كلمة المرور مطلوبة",
+        "password_short": "كلمة المرور قصيرة جداً",
+        "user_type_required": "يجب اختيار نوع المستخدم"
+      },
+      "errors": {
+        "metadata": "حدث خطأ أثناء تحميل البيانات من الخادم",
+        "login": "فشل في تسجيل الدخول"
+      },
+      "success": {
+        "login": "تم تسجيل الدخول بنجاح!"
+      },
+      "info": {
+        "forgot_soon": "ميزة استعادة كلمة المرور قادمة قريباً"
+      }
+    },
+    "register": {
+      "title": "التسجيل في نظام الإبحار",
+      "form": {
+        "name": "الاسم الكامل",
+        "phone": "رقم الهاتف المحمول",
+        "email": "عنوان بريد إلكتروني فريد",
+        "password": "كلمة المرور",
+        "confirmPassword": "تأكيد كلمة المرور",
+        "submit": "تسجيل",
+        "haveAccount": "هل لديك حساب؟",
+        "toLogin": "تسجيل الدخول"
+      },
+      "loading": "جارٍ التحميل...",
+      "success": "تم التسجيل بنجاح!",
+      "errors": {
+        "fetchRoles": "حدث خطأ أثناء تحميل البيانات من الخادم",
+        "generic": "حدث خطأ",
+        "name": {
+          "required": "الاسم الكامل مطلوب",
+          "short": "الاسم قصير جدًا"
+        },
+        "phone": {
+          "invalid": "رقم الهاتف غير صالح"
+        },
+        "email": {
+          "invalid": "عنوان البريد الإلكتروني غير صالح"
+        },
+        "password": {
+          "required": "كلمة المرور مطلوبة",
+          "short": "كلمة المرور قصيرة جدًا",
+          "complex": "يجب أن تحتوي كلمة المرور على حرف ورقم"
+        },
+        "confirmPassword": {
+          "mismatch": "كلمتا المرور غير متطابقتين"
+        },
+        "roleId": {
+          "required": "يجب اختيار دور"
+        }
+      }
+    }
+  },
+  "sidebar": {
+    "dashboard": "لوحة القيادة الرئيسية",
+    "sailings": "الرحلات البحرية",
+    "skippers": "القباطنة",
+    "newOrder": "طلب جديد",
+    "settings": "الإعدادات العامة",
+    "closeMenu": "إغلاق القائمة",
+    "login": "تسجيل الدخول",
+    "register": "تسجيل"
+  },
+  "userMenu": {
+    "hello": "مرحبًا",
+    "logout": "تسجيل الخروج",
+    "login": "تسجيل الدخول للنظام",
+    "register": "التسجيل في النظام"
+  },
+  "langMenu": {
+    "hebrew": "עברית",
+    "english": "English",
+    "arabic": "العربية"
+  }
 }

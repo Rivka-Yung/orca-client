@@ -1,6 +1,6 @@
+
 import React, { useEffect } from "react";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import LanguageSwitcher from "@components/ui/LanguageSwitcher";
+import { BrowserRouter as Router, Routes, Route, Navigate, useNavigate } from "react-router-dom";
 import DashboardGrid from "@modules/pages/DashboardGrid";
 import CreateOrderPage from "@modules/pages/CreateOrderPage";
 import SkipperDashboard from "@components/SkipperDashboard/SkipperDashboard";
@@ -9,29 +9,84 @@ import { useAppDispatch, useAppSelector } from "./hooks/reduxHooks";
 import SailDetails from "@modules/pages/SailDetails";
 import Registration from "@modules/pages/RegistrationScreen";
 import Login from "@modules/pages/LoginScreen";
+import { setUser } from "./store/slices/userSlice";
+import ProtectedRoute from "@components/ProtectedRoute";
+import Unauthorized from "@modules/pages/Unauthorized";
+import Header from "@components/Header/Header";
+import Sailings from "@modules/pages/Sailings";
+import Skippers from "@modules/pages/Skippers";
+import Settings from "@modules/pages/Settings";
+
 
 const App: React.FC = () => {
   const dispatch = useAppDispatch();
+  const user = useAppSelector((state) => state.user);
+  // ניתוב אוטומטי לאחר התחברות
+  // (אם תרצה, אפשר להוסיף כאן useEffect עם useNavigate)
 
   useEffect(() => {
-    dispatch(fetchMetadata());
+    try {
+      dispatch(fetchMetadata());
+      const storedUser = localStorage.getItem("user");
+      if (storedUser) {
+        const userData = JSON.parse(storedUser);
+        dispatch(setUser(userData));
+      }
+    } catch (error) {
+      localStorage.removeItem("user");
+    }
   }, [dispatch]);
 
   return (
-    <>
-      <LanguageSwitcher />
+    <Router>
+      <Header />
+      <Routes>
+        {/* דפי התחברות והרשמה */}
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Registration />} />
+        <Route path="/unauthorized" element={<Unauthorized />} />
 
-      <Router>
-        <Routes>
-          <Route path="/" element={<DashboardGrid />} />
-          <Route path="/create order" element={<CreateOrderPage />} />
-          <Route path="/dashboard" element={<SkipperDashboard />} />
+        {/* דשבורד מנהל - רק למנהלים */}
+        <Route element={<ProtectedRoute requiredRole="manager" />}> 
+          <Route path="/dashboard-manager" element={<DashboardGrid />} />
+          <Route path="/sailings" element={<Sailings />} />
+          <Route path="/new-order" element={<CreateOrderPage />} />
+          <Route path="/skippers" element={<Skippers />} />
+        </Route>
+
+        {/* דשבורד סקיפר - רק לסקיפרים */}
+        <Route element={<ProtectedRoute requiredRole="skipper" />}> 
+          <Route path="/dashboard-skipper" element={<SkipperDashboard />} />
+        </Route>
+
+        {/* דף הגדרות - לשני התפקידים */}
+        <Route element={<ProtectedRoute />}> 
+          <Route path="/settings" element={<Settings />} />
           <Route path="/sailDetails" element={<SailDetails />} />
-          <Route path="/Register" element={<Registration />} />
-          <Route path="/Login" element={<Login />} />
-        </Routes>
-      </Router>
-    </>
+        </Route>
+
+        {/* ניתוב דשבורד כללי - מפנה לפי תפקיד */}
+        <Route path="/dashboard" element={
+          user
+            ? (user.userType === 1
+                ? <Navigate to="/dashboard-manager" replace />
+                : <Navigate to="/dashboard-skipper" replace />)
+            : <Navigate to="/login" replace />
+        } />
+
+        {/* ברירת מחדל: ניתוב לפי תפקיד */}
+        <Route path="/" element={
+          user
+            ? (user.userType === 1
+                ? <Navigate to="/dashboard-manager" replace />
+                : <Navigate to="/dashboard-skipper" replace />)
+            : <Navigate to="/login" replace />
+        } />
+
+        {/* דף 404 */}
+        <Route path="*" element={<div style={{textAlign:'center',marginTop:'80px'}}>דף לא נמצא</div>} />
+      </Routes>
+    </Router>
   );
 };
 

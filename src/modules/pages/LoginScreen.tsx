@@ -3,8 +3,13 @@ import { useNavigate } from "react-router-dom";
 import "./Login.css";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
+import { useTranslation } from "react-i18next";
+import { setUser } from "../../store/slices/userSlice";
+import { useAppDispatch, useAppSelector } from "../../hooks/reduxHooks";
+import { log } from "console";
 
-// Define the types for the login form data and errors
+// Define the types
 interface LoginFormData {
   email: string;
   password: string;
@@ -17,7 +22,6 @@ interface FormErrors {
   userType?: string;
 }
 
-// Define the type for the roles type data
 interface UserType {
   role_id: number;
   name: string;
@@ -25,50 +29,36 @@ interface UserType {
 }
 
 const Login: React.FC = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
+  const dispatch = useAppDispatch();
+
   const [formData, setFormData] = useState<LoginFormData>({
     email: "",
     password: "",
     userType: null,
   });
 
-  const [userTypes, setUserTypes] = useState<UserType[]>([]);
   const [errors, setErrors] = useState<FormErrors>({});
   const [isLoading, setIsLoading] = useState(false);
   const [selectedUserType, setSelectedUserType] = useState<number | null>(null);
+  const [showPassword, setShowPassword] = useState(false);
 
-  const fetchUserTypes = async () => {
-    try {
-      const response = await fetch("http://localhost:3000/metadata");
-      const data = await response.json();
-
-      if (data.roles && Array.isArray(data.roles)) {
-        setUserTypes(data.roles);
-
-        const defaultType = data.roles[0];
-        if (defaultType) {
-          setSelectedUserType(defaultType.role_id);
-          setFormData((prev) => ({ ...prev, userType: defaultType.role_id }));
-        }
-      }
-    } catch (error) {
-      //console.error("שגיאה בשליפת סוגי משתמשים:", error);
-      toast.error("שגיאה בטעינת נתונים מהשרת", {
-        position: "top-center",
-        hideProgressBar: false,
-        autoClose: 3000,
-        rtl: true,
-        closeOnClick: true,
-        pauseOnFocusLoss: true,
-        draggable: true,
-        pauseOnHover: true,
-      });
-    }
-  };
-
+  const user = useAppSelector((state) => state.user);
   useEffect(() => {
-    fetchUserTypes();
-  }, []);
+    console.log("משתמש ברידקס:", user);
+  }, [user]);
+
+  const roles = useAppSelector((state) => state.metadata.data.data.roles);
+  const metadataStatus = useAppSelector((state) => state.metadata.status);
+  useEffect(() => {
+    console.log("תפקידים ברידקס:", roles);
+    if (metadataStatus === "succeeded" && roles.length > 0) {
+      const defaultRole = roles[0];
+      setSelectedUserType(defaultRole.role_id);
+      setFormData((prev) => ({ ...prev, userType: defaultRole.role_id }));
+    }
+  }, [metadataStatus, roles]);
 
   const validateField = (
     name: string,
@@ -76,20 +66,21 @@ const Login: React.FC = () => {
   ): string | undefined => {
     switch (name) {
       case "email":
-        if (!value) return "אימייל הוא שדה חובה";
+        if (!value) return t("auth.login.validation.email_required");
         if (
           typeof value === "string" &&
           !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
         )
-          return "כתובת אימייל לא תקינה";
+          return t("auth.login.validation.email_invalid");
         return undefined;
       case "password":
-        if (!value) return "סיסמה היא שדה חובה";
+        if (!value) return t("auth.login.validation.password_required");
         if (typeof value === "string" && value.length < 6)
-          return "סיסמה קצרה מדי";
+          return t("auth.login.validation.password_short");
         return undefined;
       case "userType":
-        if (value === null) return "יש לבחור סוג משתמש";
+        if (value === null)
+          return t("auth.login.validation.user_type_required");
         return undefined;
       default:
         return undefined;
@@ -110,6 +101,10 @@ const Login: React.FC = () => {
   const handleUserTypeSelect = (typeId: number) => {
     setSelectedUserType(typeId);
     setFormData((prev) => ({ ...prev, userType: typeId }));
+  };
+
+  const togglePasswordVisibility = () => {
+    setShowPassword(!showPassword);
   };
 
   const validateForm = (): boolean => {
@@ -136,54 +131,51 @@ const Login: React.FC = () => {
     setIsLoading(true);
 
     try {
-      //console.log("נשלח לשרת: ", formData);
       const response = await fetch("http://localhost:3000/auth/login", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          email: formData.email,
-          password: formData.password,
-          userType: formData.userType,
-        }),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
       });
 
       const data = await response.json();
 
-      if (!response.ok) {
-        throw new Error(data.message || "שגיאה בהתחברות");
-      }
+      if (!response.ok)
+        throw new Error(data.message || t("auth.login.errors.login"));
 
-      toast.success("התחברות הצליחה!", {
+      toast.success(t("auth.login.success.login"), {
         position: "top-center",
-        hideProgressBar: false,
-        autoClose: 3000,
+        autoClose: 1200,
         rtl: true,
-        closeOnClick: true,
-        pauseOnFocusLoss: true,
-        draggable: true,
-        pauseOnHover: true,
       });
 
-      // ניווט לדף הבית אחרי התחברות מוצלחת
+      // שמירה ב-Redux ו-localStorage
+      dispatch(
+        setUser({
+          id: data.user.userId,
+          name: data.user.name,
+          userType: data.user.type,
+          email: data.user.email,
+          token: data.token,
+        })
+      );
+      localStorage.setItem(
+        "user",
+        JSON.stringify({
+          id: data.id,
+          name: data.name,
+          userType: data.userType,
+          email: data.user.email,
+          token: data.token,
+        })
+      );
+
       setTimeout(() => {
         navigate("/dashboard");
       }, 3000);
     } catch (error) {
-      //console.error(error);
       toast.error(
-        error instanceof Error ? error.message : "אירעה שגיאה בהתחברות",
-        {
-          position: "top-center",
-          hideProgressBar: false,
-          autoClose: 3000,
-          rtl: true,
-          closeOnClick: true,
-          pauseOnFocusLoss: true,
-          draggable: true,
-          pauseOnHover: true,
-        }
+        error instanceof Error ? t("auth.login.errors.login") : t("auth.login.errors.login"),
+        { position: "top-center", autoClose: 3000, rtl: true }
       );
     } finally {
       setIsLoading(false);
@@ -191,15 +183,10 @@ const Login: React.FC = () => {
   };
 
   const handleForgotPassword = () => {
-    toast.info("פונקציית שכחת סיסמה תמומש בקרוב", {
+    toast.info(t("auth.login.info.forgot_soon"), {
       position: "top-center",
-      hideProgressBar: false,
       autoClose: 3000,
       rtl: true,
-      closeOnClick: true,
-      pauseOnFocusLoss: true,
-      draggable: true,
-      pauseOnHover: true,
     });
   };
 
@@ -208,20 +195,20 @@ const Login: React.FC = () => {
   };
 
   return (
-    <div className="login-container">
+  <div className="login-container" dir="rtl">
       <ToastContainer />
       <div className="login-card">
         <div className="logo-circle">
           <span>⛵</span>
         </div>
-        <h1 className="login-title">התחברות למערכת השיט</h1>
+        <h1 className="login-title">{t("auth.login.title")}</h1>
 
         <form onSubmit={handleSubmit}>
           <div className="form-group">
             <input
               name="email"
               type="email"
-              placeholder="כתובת מייל"
+              placeholder={t("auth.login.form.email")}
               value={formData.email}
               onChange={handleInputChange}
               onBlur={handleBlur}
@@ -231,35 +218,47 @@ const Login: React.FC = () => {
           </div>
 
           <div className="form-group">
-            <input
-              name="password"
-              type="password"
-              placeholder="סיסמה"
-              value={formData.password}
-              onChange={handleInputChange}
-              onBlur={handleBlur}
-              className="form-input"
-            />
+            <div className="password-input-container">
+              <input
+                name="password"
+                type={showPassword ? "text" : "password"}
+                placeholder={t("auth.login.form.password")}
+                value={formData.password}
+                onChange={handleInputChange}
+                onBlur={handleBlur}
+                className="form-input"
+              />
+              <button
+                type="button"
+                className="password-toggle"
+                onClick={togglePasswordVisibility}
+              >
+                {showPassword ? <AiOutlineEyeInvisible /> : <AiOutlineEye />}
+              </button>
+            </div>
             {errors.password && (
               <div className="error-msg">{errors.password}</div>
             )}
           </div>
 
           <div className="user-type-container">
-            <label className="user-type-label">סוג משתמש:</label>
+            <label className="user-type-label">
+              {t("auth.login.form.user_type")}:
+            </label>
             <div className="user-type-buttons">
-              {userTypes.map((user) => (
-                <button
-                  type="button"
-                  key={user.role_id}
-                  className={`user-type-button ${
-                    selectedUserType === user.role_id ? "active" : ""
-                  }`}
-                  onClick={() => handleUserTypeSelect(user.role_id)}
-                >
-                  {user.name}
-                </button>
-              ))}
+              {metadataStatus === "succeeded" &&
+                roles.map((role) => (
+                  <button
+                    type="button"
+                    key={role.role_id}
+                    className={`user-type-button ${
+                      selectedUserType === role.role_id ? "active" : ""
+                    }`}
+                    onClick={() => handleUserTypeSelect(role.role_id)}
+                  >
+                    {role.name}
+                  </button>
+                ))}
             </div>
             {errors.userType && (
               <div className="error-msg">{errors.userType}</div>
@@ -268,7 +267,9 @@ const Login: React.FC = () => {
 
           <div className="submit-section">
             {isLoading ? (
-              <div className="loading-spinner">מתחבר...</div>
+              <div className="loading-spinner">
+                {t("auth.login.form.loading")}
+              </div>
             ) : (
               <button
                 type="submit"
@@ -277,7 +278,7 @@ const Login: React.FC = () => {
                   !formData.email || !formData.password || !formData.userType
                 }
               >
-                התחברות
+                {t("auth.login.form.login")}
               </button>
             )}
           </div>
@@ -288,17 +289,17 @@ const Login: React.FC = () => {
               className="forgot-password-link"
               onClick={handleForgotPassword}
             >
-              שכחת סיסמה?
+              {t("auth.login.form.forgot_password")}
             </button>
 
             <div className="register-link-container">
-              <span>עדיין לא רשום? </span>
+              <span>{t("auth.login.form.no_account")} </span>
               <button
                 type="button"
                 className="register-link"
                 onClick={handleRegisterClick}
               >
-                להרשמה
+                {t("auth.login.form.register")}
               </button>
             </div>
           </div>

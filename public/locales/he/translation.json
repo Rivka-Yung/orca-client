@@ -242,5 +242,98 @@
     "addOrder": "הוספת הזמנה חדשה לשיוט זה",
     "editSail": "עריכת פרטי שיוט",
     "backToList": "חזרה לרשימת שיוטים"
+  },
+  "auth": {
+    "login": {
+      "title": "התחברות למערכת השיט",
+      "form": {
+        "email": "כתובת מייל",
+        "password": "סיסמה",
+        "user_type": "סוג משתמש",
+        "login": "התחברות",
+        "loading": "מתחבר...",
+        "forgot_password": "שכחת סיסמה?",
+        "no_account": "עדיין לא רשום?",
+        "register": "להרשמה"
+      },
+      "validation": {
+        "email_required": "אימייל הוא שדה חובה",
+        "email_invalid": "כתובת אימייל לא תקינה",
+        "password_required": "סיסמה היא שדה חובה",
+        "password_short": "סיסמה קצרה מדי",
+        "user_type_required": "יש לבחור סוג משתמש"
+      },
+      "errors": {
+        "metadata": "שגיאה בטעינת נתונים מהשרת",
+        "login": "שגיאה בהתחברות"
+      },
+      "success": {
+        "login": "התחברות הצליחה!"
+      },
+      "info": {
+        "forgot_soon": "פונקציית שכחת סיסמה תמומש בקרוב"
+      }
+    },
+    "register": {
+      "title": "הרשמה למערכת השיט",
+      "form": {
+        "name": "שם מלא",
+        "phone": "טלפון נייד",
+        "email": "כתובת מייל ייחודית",
+        "password": "סיסמה",
+        "confirmPassword": "אימות סיסמה",
+        "submit": "הרשמה",
+        "haveAccount": "כבר יש לך חשבון?",
+        "toLogin": "להתחברות"
+      },
+      "loading": "טוען...",
+      "success": "ההרשמה הצליחה!",
+      "errors": {
+        "fetchRoles": "שגיאה בטעינת נתונים מהשרת",
+        "generic": "אירעה שגיאה",
+        "name": {
+          "required": "שם מלא הוא שדה חובה",
+          "short": "שם קצר מדי"
+        },
+        "phone": {
+          "invalid": "טלפון לא תקין"
+        },
+        "email": {
+          "invalid": "אימייל לא תקין"
+        },
+        "password": {
+          "required": "סיסמה היא חובה",
+          "short": "סיסמה קצרה מדי",
+          "complex": "הסיסמה צריכה לכלול אות ומספר"
+        },
+        "confirmPassword": {
+          "mismatch": "הסיסמה אינה תואמת"
+        },
+        "roleId": {
+          "required": "יש לבחור תפקיד"
+        }
+      }
+    }
+  },
+  "sidebar": {
+    "dashboard": "דשבורד ראשי",
+    "sailings": "שיוטים",
+    "skippers": "סקיפרים",
+    "newOrder": "הזמנה חדשה",
+    "settings": "הגדרות כלליות",
+    "closeMenu": "סגור תפריט",
+    "login": "התחברות",
+    "register": "הרשמה"
+  },
+  "userMenu": {
+    "hello": "שלום",
+    "logout": "התנתקות",
+    "login": "התחברות למערכת",
+    "register": "הרשמה למערכת"
+  },
+  "langMenu": {
+    "hebrew": "עברית",
+    "english": "English",
+    "arabic": "العربية"
   }
 }

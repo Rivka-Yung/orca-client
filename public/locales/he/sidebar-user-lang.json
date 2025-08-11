@@ -1,0 +1,23 @@
+{
+  "sidebar": {
+    "dashboard": "דשבורד ראשי",
+    "sailings": "שיוטים",
+    "skippers": "סקיפרים",
+    "newOrder": "הזמנה חדשה",
+    "settings": "הגדרות כלליות",
+    "closeMenu": "סגור תפריט",
+    "login": "התחברות",
+    "register": "הרשמה"
+  },
+  "userMenu": {
+    "hello": "שלום",
+    "logout": "התנתקות",
+    "login": "התחברות למערכת",
+    "register": "הרשמה למערכת"
+  },
+  "langMenu": {
+    "hebrew": "עברית",
+    "english": "English",
+    "arabic": "العربية"
+  }
+}

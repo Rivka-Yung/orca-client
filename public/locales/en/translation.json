@@ -1,253 +1,346 @@
 {
-    "common": {
-        "fieldIsRequired": "Field is required",
-        "invalidPhoneNumber": "Invalid phone number",
-        "valueMustBeAtLeast": "less than {{value}}",
-        "yes": "Yes"
+  "common": {
+    "fieldIsRequired": "Field is required",
+    "invalidPhoneNumber": "Invalid phone number",
+    "valueMustBeAtLeast": "less than {{value}}",
+    "yes": "Yes"
+  },
+  "page": {
+    "createOrder": {
+      "title": "Book an Activity"
+    }
+  },
+  "buttons": {
+    "back": "Back",
+    "continue": "Continue",
+    "confirmAndFinish": "Confirm & Finish",
+    "checkAvailability": "Check Available Cruises",
+    "openNewCruise": "Open New Cruise",
+    "connectExistingCustomer": "Connect Existing Customer",
+    "saveNewCustomer": "Save New Customer",
+    "edit": "Edit"
+  },
+  "newOrderStepper": {
+    "step1_activity": "Select Activity",
+    "step2_details": "Additional Details",
+    "step3_summary": "Summary"
+  },
+  "step1_activitySelection": {
+    "title": "Select Activity",
+    "labels": {
+      "date": "Date",
+      "time": "Time",
+      "populationType": "Population Type",
+      "activityType": "Activity Type",
+      "participantsActivity": "Participants in Activity",
+      "participantsBoat": "Participants on Boat (Optional)"
     },
-    "page": {
-        "createOrder": {
-            "title": "Book an Activity"
-        }
+    "resultsTitle": "Available Cruises",
+    "placeholderMessage": "No available cruises to display"
+  },
+  "step2_customerDetails": {
+    "customerDetailsTitle": "Customer Details",
+    "paymentTitle": "Payment",
+    "labels": {
+      "phone": "Phone Number",
+      "customerName": "Customer Name",
+      "isPhoneOrder": "Phone Order",
+      "notes": "Notes",
+      "totalAmount": "Total Amount",
+      "finalAmount": "Final Payment",
+      "paymentMethod": "Payment Method"
+    },
+    "placeholders": {
+      "orderNotes": "Notes for the order"
+    },
+    "feedback": {
+      "customerFound": "Customer found and name field has been updated.",
+      "customerNotFound": "Customer not found."
+    }
+  },
+  "step3_summary": {
+    "activitySummaryTitle": "Activity Summary",
+    "customerDetailsTitle": "Customer Details",
+    "paymentTitle": "Payment",
+    "labels": {
+      "activityType": "Activity Type:",
+      "date": "Date:",
+      "time": "Time:",
+      "participants": "Participants:",
+      "customerName": "Customer Name:",
+      "phone": "Phone:",
+      "isPhoneOrder": "Phone Order:",
+      "notes": "Notes:",
+      "paymentMethod": "Payment Method:",
+      "amountToPay": "Amount to Pay:"
+    }
+  },
+  "enums": {
+    "populationTypes": {
+      "families": "Families",
+      "women_only": "Women Only",
+      "groups": "Groups"
+    },
+    "activityTypes": {
+      "bananas": "Banana Boat",
+      "tubes": "Tubes",
+      "kayaks": "Kayaks"
+    },
+    "paymentMethods": {
+      "creditCard": "Credit Card",
+      "cash": "Cash"
+    }
+  },
+  "cruiseResultCard": {
+    "statusTags": {
+      "exact": "Exact Match",
+      "before": "30 Minutes Before",
+      "after": "30 Minutes After"
+    },
+    "labels": {
+      "cruiseNumber": "Cruise Number:",
+      "participantsInfo_one": "{{count}} participant",
+      "participantsInfo_other": "{{count}} participants"
     },
     "buttons": {
-        "back": "Back",
-        "continue": "Continue",
-        "confirmAndFinish": "Confirm & Finish",
-        "checkAvailability": "Check Available Cruises",
-        "openNewCruise": "Open New Cruise",
-        "connectExistingCustomer": "Connect Existing Customer",
-        "saveNewCustomer": "Save New Customer",
-        "edit": "Edit"
-    },
-    "newOrderStepper": {
-        "step1_activity": "Select Activity",
-        "step2_details": "Additional Details",
-        "step3_summary": "Summary"
-    },
-    "step1_activitySelection": {
-        "title": "Select Activity",
-        "labels": {
-            "date": "Date",
-            "time": "Time",
-            "populationType": "Population Type",
-            "activityType": "Activity Type",
-            "participantsActivity": "Participants in Activity",
-            "participantsBoat": "Participants on Boat (Optional)"
-        },
-        "resultsTitle": "Available Cruises",
-        "placeholderMessage": "No available cruises to display"
-    },
-    "step2_customerDetails": {
-        "customerDetailsTitle": "Customer Details",
-        "paymentTitle": "Payment",
-        "labels": {
-            "phone": "Phone Number",
-            "customerName": "Customer Name",
-            "isPhoneOrder": "Phone Order",
-            "notes": "Notes",
-            "totalAmount": "Total Amount",
-            "finalAmount": "Final Payment",
-            "paymentMethod": "Payment Method"
-        },
-        "placeholders": {
-            "orderNotes": "Notes for the order"
-        },
-        "feedback": {
-            "customerFound": "Customer found and name field has been updated.",
-            "customerNotFound": "Customer not found."
-        }
-    },
-    "step3_summary": {
-        "activitySummaryTitle": "Activity Summary",
-        "customerDetailsTitle": "Customer Details",
-        "paymentTitle": "Payment",
-        "labels": {
-            "activityType": "Activity Type:",
-            "date": "Date:",
-            "time": "Time:",
-            "participants": "Participants:",
-            "customerName": "Customer Name:",
-            "phone": "Phone:",
-            "isPhoneOrder": "Phone Order:",
-            "notes": "Notes:",
-            "paymentMethod": "Payment Method:",
-            "amountToPay": "Amount to Pay:"
-        }
-    },
-    "enums": {
-        "populationTypes": {
-            "families": "Families",
-            "women_only": "Women Only",
-            "groups": "Groups"
-        },
-        "activityTypes": {
-            "bananas": "Banana Boat",
-            "tubes": "Tubes",
-            "kayaks": "Kayaks"
-        },
-        "paymentMethods": {
-            "creditCard": "Credit Card",
-            "cash": "Cash"
-        }
-    },
-    "cruiseResultCard": {
-        "statusTags": {
-            "exact": "Exact Match",
-            "before": "30 Minutes Before",
-            "after": "30 Minutes After"
-        },
-        "labels": {
-            "cruiseNumber": "Cruise Number:",
-            "participantsInfo_one": "{{count}} participant",
-            "participantsInfo_other": "{{count}} participants"
-        },
-        "buttons": {
-            "selectThisCruise": "Select This Cruise"
-        }
-    },
-    "dropdown": {
-        "selectPlaceholder": "Select..."
-    },
-    "grid": {
-        "loading": "Loading data",
-        "error": "An error occurred while loading data",
-        "noData": "No data to display",
-        "tableLabel": "Sailing Table",
-        "columnBoat": "Boat",
-        "rowTime": "Row for Time"
-    },
-    "sail": {
-        "addBooking": "Add Booking",
-        "createNew": "Create New Sail",
-        "phoneBooking": "Phone Booking",
-        "departureTime": "Departure Time: {{time}}",
-        "bookingList": "Bookings List",
-        "customerName": "Customer Name: {{name}}",
-        "notes": "Sail Notes: {{notes}}",
-        "total": "Total",
-        "populationType": "Population Type: {{type}}",
-        "participantBreakdown": "Total: {{activityCount}} In Activity, {{sailCount}} Boat",
-        "totalSummary": "Total: {{summary}}",
-        "numberTwo": "*Number 2",
-        "phoneLabel": "Phone",
-        "clickForDetails": "Click for details",
-        "inActivity": "In Activity",
-        "noPhoneNumber": "No phone number available for this customer.",
-        "dialPrompt": "Do you want to dial this number?",
-        "dialButton": "Dial",
-        "cancelButton": "Cancel",
-        "closeButton": "Close"
-    },
-    "boats": {
-        "blue_missile_gate_a": " Blue Missile (Gate A)",
-        "typhoon_gate_b": " Typhoon (Gate B)",
-        "kamikaze_gate_c": " Kamikaze (Gate C)",
-        "torpedo_gate_d": " Torpedo (Gate D)",
-        "levi_optional": " Levi (Optional)",
-        "inactiveBoat": "Boat Inactive",
-        "1": "Blue Missile (Gate A)",
-        "2": "Typhoon (Gate B)",
-        "3": "Torpedo (Gate D)",
-        "4": "Levi (Optional)",
-        "5": "Kamikaze (Gate C)"
-    },
-    "SkipperDashboard": {
-        "boatInSea": "Boat at Sea",
-        "boatWaiting": "Boat Waiting to Depart",
-        "escortRequired": "Escort Required",
-        "escortNotRequired": "No Escort Required",
-        "gate": "Gate",
-        "updateExit": "Update Exit",
-        "updateBackBout": "Update Boat Return",
-        "statusUpdatedDeparted": "Status Updated: Boat Departed",
-        "statusUpdatedReturned": "Status Updated: Boat Returned",
-        "noUpcomingSail": "No Upcoming Sail for the Boat",
-        "noUpcomingSails": "No Upcoming Sails for the Boat",
-        "yes": "Yes",
-        "no": "No",
-        "hourExit": "Exit Hour",
-        "activityType": "Activity Type",
-        "peopleCount": "People Count",
-        "closeNextSail": "Close Next Sail",
-        "viewNextSail": "View Next Sail",
-        "typeClient": "Client Type",
-        "sailType": "Sail Type",
-        "peopleInSail": "People in Sail",
-        "peopleInActivity": "People in Activity",
-        "sail": "Sail",
-        "tilCachol": "Til Cachol",
-        "bananot": "Bananot",
-        "youth": "Youth",
-        "SfinatGali": "Sfinat Gali",
-        "nameClient": "Tomer Levi",
-        "glishatRuach": "glishat Ruach",
-        "fetchError": "loading error",
-        "loading": "Loading data",
-        "noSail": "No Sails"
-    },
-    "sailDetails": {
-        "sailNumberHeader": "Sail Number #{{id}}",
-        "generalDetailsTitle": "General Sail Details",
-        "labels": {
-            "sailId": "Sail Number:",
-            "date": "Date:",
-            "plannedStartTime": "Planned Departure Time:",
-            "numPeopleActivity": "Number of People in Activity:",
-            "numPeopleSail": "Number of People Sailing:",
-            "boatName": "Boat Name:",
-            "activityDescription": "Activity Description:",
-            "populationType": "Population Type:",
-            "isPrivateGroup": "Private Group?",
-            "hasReturn": "Is Escort #2 Required?",
-            "actualStartTime": "Actual Departure Time:",
-            "endTime": "End Time:",
-            "notes": "Notes:"
-        },
-        "values": {
-            "notAvailable": "Not Available",
-            "yes": "Yes",
-            "no": "No",
-            "invalidTime": "-"
-        }
-    },
-    "capacitySummary": {
-        "cardTitle": "Occupancy & Capacity Summary",
-        "availableSpots": "Available Spots",
-        "fromTotalActivities": "out of {{count}} activities",
-        "currentOccupancy": "Current Occupancy",
-        "maxCapacity": "Maximum Sail Capacity"
-    },
-    "shipmentOrders": {
-        "pageTitle": "Order Details for this Cruise",
-        "orderNumber": "Order No.",
-        "customerName": "Customer Name",
-        "phone": "Phone",
-        "passengersSail": "Passengers (Sail)",
-        "passengersActivity": "Passengers (Activity)",
-        "orderDate": "Order Date",
-        "finalPrice": "Final Price",
-        "paymentType": "Payment Type",
-        "comments": "Comments",
-        "actions": "Actions",
-        "view": "View",
-        "currency": "NIS",
-        "paymentTypes": {
-            "credit": "Credit",
-            "cash": "Cash",
-            "transfer": "Bank Transfer",
-            "bit": "Bit"
-        },
-        "commentsText": {
-            "none": "None",
-            "payment_due": "Balance payment\nrequired",
-            "large_group": "Large group,\nrequires\napproval",
-            "equipment_only": "Equipment order\nonly"
-        }
-    },
-    "sailActionBar": {
-        "addOrder": "Add New Order to This Sail",
-        "editSail": "Edit Sail Details",
-        "backToList": "Back to Sails List"
+      "selectThisCruise": "Select This Cruise"
     }
+  },
+  "dropdown": {
+    "selectPlaceholder": "Select..."
+  },
+  "grid": {
+    "loading": "Loading data",
+    "error": "An error occurred while loading data",
+    "noData": "No data to display",
+    "tableLabel": "Sailing Table",
+    "columnBoat": "Boat",
+    "rowTime": "Row for Time"
+  },
+  "sail": {
+    "addBooking": "Add Booking",
+    "createNew": "Create New Sail",
+    "phoneBooking": "Phone Booking",
+    "departureTime": "Departure Time: {{time}}",
+    "bookingList": "Bookings List",
+    "customerName": "Customer Name: {{name}}",
+    "notes": "Sail Notes: {{notes}}",
+    "total": "Total",
+    "populationType": "Population Type: {{type}}",
+    "participantBreakdown": "Total: {{activityCount}} In Activity, {{sailCount}} Boat",
+    "totalSummary": "Total: {{summary}}",
+    "numberTwo": "*Number 2",
+    "phoneLabel": "Phone",
+    "clickForDetails": "Click for details",
+    "inActivity": "In Activity",
+    "noPhoneNumber": "No phone number available for this customer.",
+    "dialPrompt": "Do you want to dial this number?",
+    "dialButton": "Dial",
+    "cancelButton": "Cancel",
+    "closeButton": "Close"
+  },
+  "boats": {
+    "blue_missile_gate_a": " Blue Missile (Gate A)",
+    "typhoon_gate_b": " Typhoon (Gate B)",
+    "kamikaze_gate_c": " Kamikaze (Gate C)",
+    "torpedo_gate_d": " Torpedo (Gate D)",
+    "levi_optional": " Levi (Optional)",
+    "inactiveBoat": "Boat Inactive",
+    "1": "Blue Missile (Gate A)",
+    "2": "Typhoon (Gate B)",
+    "3": "Torpedo (Gate D)",
+    "4": "Levi (Optional)",
+    "5": "Kamikaze (Gate C)"
+  },
+  "SkipperDashboard": {
+    "boatInSea": "Boat at Sea",
+    "boatWaiting": "Boat Waiting to Depart",
+    "escortRequired": "Escort Required",
+    "escortNotRequired": "No Escort Required",
+    "gate": "Gate",
+    "updateExit": "Update Exit",
+    "updateBackBout": "Update Boat Return",
+    "statusUpdatedDeparted": "Status Updated: Boat Departed",
+    "statusUpdatedReturned": "Status Updated: Boat Returned",
+    "noUpcomingSail": "No Upcoming Sail for the Boat",
+    "noUpcomingSails": "No Upcoming Sails for the Boat",
+    "yes": "Yes",
+    "no": "No",
+    "hourExit": "Exit Hour",
+    "activityType": "Activity Type",
+    "peopleCount": "People Count",
+    "closeNextSail": "Close Next Sail",
+    "viewNextSail": "View Next Sail",
+    "typeClient": "Client Type",
+    "sailType": "Sail Type",
+    "peopleInSail": "People in Sail",
+    "peopleInActivity": "People in Activity",
+    "sail": "Sail",
+    "tilCachol": "Til Cachol",
+    "bananot": "Bananot",
+    "youth": "Youth",
+    "SfinatGali": "Sfinat Gali",
+    "nameClient": "Tomer Levi",
+    "glishatRuach": "glishat Ruach",
+    "fetchError": "loading error",
+    "loading": "Loading data",
+    "noSail": "No Sails"
+  },
+  "sailDetails": {
+    "sailNumberHeader": "Sail Number #{{id}}",
+    "generalDetailsTitle": "General Sail Details",
+    "labels": {
+      "sailId": "Sail Number:",
+      "date": "Date:",
+      "plannedStartTime": "Planned Departure Time:",
+      "numPeopleActivity": "Number of People in Activity:",
+      "numPeopleSail": "Number of People Sailing:",
+      "boatName": "Boat Name:",
+      "activityDescription": "Activity Description:",
+      "populationType": "Population Type:",
+      "isPrivateGroup": "Private Group?",
+      "hasReturn": "Is Escort #2 Required?",
+      "actualStartTime": "Actual Departure Time:",
+      "endTime": "End Time:",
+      "notes": "Notes:"
+    },
+    "values": {
+      "notAvailable": "Not Available",
+      "yes": "Yes",
+      "no": "No",
+      "invalidTime": "-"
+    }
+  },
+  "capacitySummary": {
+    "cardTitle": "Occupancy & Capacity Summary",
+    "availableSpots": "Available Spots",
+    "fromTotalActivities": "out of {{count}} activities",
+    "currentOccupancy": "Current Occupancy",
+    "maxCapacity": "Maximum Sail Capacity"
+  },
+  "shipmentOrders": {
+    "pageTitle": "Order Details for this Cruise",
+    "orderNumber": "Order No.",
+    "customerName": "Customer Name",
+    "phone": "Phone",
+    "passengersSail": "Passengers (Sail)",
+    "passengersActivity": "Passengers (Activity)",
+    "orderDate": "Order Date",
+    "finalPrice": "Final Price",
+    "paymentType": "Payment Type",
+    "comments": "Comments",
+    "actions": "Actions",
+    "view": "View",
+    "currency": "NIS",
+    "paymentTypes": {
+      "credit": "Credit",
+      "cash": "Cash",
+      "transfer": "Bank Transfer",
+      "bit": "Bit"
+    },
+    "commentsText": {
+      "none": "None",
+      "payment_due": "Balance payment\nrequired",
+      "large_group": "Large group,\nrequires\napproval",
+      "equipment_only": "Equipment order\nonly"
+    }
+  },
+  "sailActionBar": {
+    "addOrder": "Add New Order to This Sail",
+    "editSail": "Edit Sail Details",
+    "backToList": "Back to Sails List"
+  },
+  "auth": {
+    "login": {
+      "title": "Login to Sailing System",
+      "form": {
+        "email": "Email Address",
+        "password": "Password",
+        "user_type": "User Type",
+        "login": "Login",
+        "loading": "Logging in...",
+        "forgot_password": "Forgot password?",
+        "no_account": "Not registered yet?",
+        "register": "Register"
+      },
+      "validation": {
+        "email_required": "Email is required",
+        "email_invalid": "Invalid email address",
+        "password_required": "Password is required",
+        "password_short": "Password is too short",
+        "user_type_required": "User type must be selected"
+      },
+      "errors": {
+        "metadata": "Error loading data from server",
+        "login": "Login failed"
+      },
+      "success": {
+        "login": "Login successful!"
+      },
+      "info": {
+        "forgot_soon": "Forgot password feature coming soon"
+      }
+    },
+    "register": {
+      "title": "Register for the Sailing System",
+      "form": {
+        "name": "Full Name",
+        "phone": "Mobile Phone",
+        "email": "Unique Email Address",
+        "password": "Password",
+        "confirmPassword": "Confirm Password",
+        "submit": "Register",
+        "haveAccount": "Already have an account?",
+        "toLogin": "Login"
+      },
+      "loading": "Loading...",
+      "success": "Registration successful!",
+      "errors": {
+        "fetchRoles": "Error loading data from server",
+        "generic": "An error occurred",
+        "name": {
+          "required": "Full name is required",
+          "short": "Name is too short"
+        },
+        "phone": {
+          "invalid": "Invalid phone number"
+        },
+        "email": {
+          "invalid": "Invalid email address"
+        },
+        "password": {
+          "required": "Password is required",
+          "short": "Password is too short",
+          "complex": "Password must contain a letter and a number"
+        },
+        "confirmPassword": {
+          "mismatch": "Passwords do not match"
+        },
+        "roleId": {
+          "required": "Role is required"
+        }
+      }
+    }
+  },
+  "sidebar": {
+    "dashboard": "Main Dashboard",
+    "sailings": "Sailings",
+    "skippers": "Skippers",
+    "newOrder": "New Order",
+    "settings": "General Settings",
+    "closeMenu": "Close Menu",
+    "login": "Login",
+    "register": "Register"
+  },
+  "userMenu": {
+    "hello": "Hello",
+    "logout": "Logout",
+    "login": "Login to System",
+    "register": "Register to System"
+  },
+  "langMenu": {
+    "hebrew": "Hebrew",
+    "english": "English",
+    "arabic": "Arabic"
+  }
 }

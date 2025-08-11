@@ -129,6 +129,34 @@
   margin-bottom: 10px;
   padding-right: 4px;
 }
+.password-input-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin: 0.5rem 0;
+}
+
+.password-toggle {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  z-index: 1;
+  color: #666;
+}
+
+.password-toggle:hover {
+  color: #40a9ff;
+}
 .loading-spinner {
   text-align: center;
   color: #40a9ff;
