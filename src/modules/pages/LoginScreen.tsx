@@ -6,8 +6,7 @@ import "react-toastify/dist/ReactToastify.css";
 import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
 import { useTranslation } from "react-i18next";
 import { setUser } from "../../store/slices/userSlice";
-import { useAppDispatch, useAppSelector } from "../../hooks/reduxHooks";
-import { log } from "console";
+import { useAppDispatch, useAppSelector } from "../../store/reduxHooks";
 
 // Define the types
 interface LoginFormData {
@@ -49,7 +48,7 @@ const Login: React.FC = () => {
     console.log("משתמש ברידקס:", user);
   }, [user]);
 
-  const roles = useAppSelector((state) => state.metadata.data.data.roles);
+  const roles = useAppSelector((state) => state.metadata.data.roles);
   const metadataStatus = useAppSelector((state) => state.metadata.status);
   useEffect(() => {
     console.log("תפקידים ברידקס:", roles);

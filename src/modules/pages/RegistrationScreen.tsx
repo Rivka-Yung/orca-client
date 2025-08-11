@@ -5,7 +5,7 @@ import "react-toastify/dist/ReactToastify.css";
 import { useNavigate } from "react-router-dom";
 import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
 import { useTranslation } from "react-i18next";
-import { useAppDispatch, useAppSelector } from "../../hooks/reduxHooks";
+import { useAppDispatch, useAppSelector } from "../../store/reduxHooks";
 
 interface RegistrationFormData {
   name: string;
@@ -50,7 +50,7 @@ const Registration: React.FC = () => {
   const [selectedRole, setSelectedRole] = useState<number | null>(null);
   const [showPassword, setShowPassword] = useState(false);
 
-  const roles = useAppSelector((state) => state.metadata.data.data.roles);
+  const roles = useAppSelector((state) => state.metadata.data.roles);
   const metadataStatus = useAppSelector((state) => state.metadata.status);
   useEffect(() => {
     console.log("תפקידים ברידקס:", roles);

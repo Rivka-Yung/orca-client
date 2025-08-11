@@ -35,13 +35,13 @@ const sidebarLinks = (t: any, isLoggedIn: boolean, role: 'skipper' | 'manager' |
   return [];
 };
 
-import { useAppSelector } from '../../hooks/reduxHooks';
+import { useAppSelector } from '../../store/reduxHooks';
 
 const Sidebar: React.FC<SidebarProps> = ({ open, onClose, role, currentPath }) => {
   const { t } = useTranslation();
   const user = useAppSelector((state) => state.user);
   const isLoggedIn = !!user;
-  let links: any[] = sidebarLinks(t, isLoggedIn, role);
+  const links: any[] = sidebarLinks(t, isLoggedIn, role);
   if (!open) return null;
   return (
     <>

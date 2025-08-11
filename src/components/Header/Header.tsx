@@ -3,7 +3,7 @@ import './Header.css';
 import Sidebar from './Sidebar';
 import UserMenu from './UserMenu';
 import LangMenu from './LangMenu';
-import { useAppSelector, useAppDispatch } from '../../hooks/reduxHooks';
+import { useAppSelector, useAppDispatch } from '../../store/reduxHooks';
 import { clearUser } from '../../store/slices/userSlice';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';

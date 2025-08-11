@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAppSelector } from '../../hooks/reduxHooks';
+import { useAppSelector } from '../../store/reduxHooks';
 
 const Settings: React.FC = () => {
   const { t } = useTranslation();
@@ -41,7 +41,7 @@ const Settings: React.FC = () => {
               <strong>שם:</strong> {user?.name || 'לא זמין'}
             </li>
             <li style={{ marginBottom: '8px' }}>
-              <strong>דוא"ל:</strong> {user?.email || 'לא זמין'}
+              <strong>דוא&quot;ל:</strong> {user?.email || 'לא זמין'}
             </li>
             <li style={{ marginBottom: '8px' }}>
               <strong>תפקיד:</strong> {userRole === 'manager' ? 'מנהל' : userRole === 'skipper' ? 'סקיפר' : 'לא מוגדר'}

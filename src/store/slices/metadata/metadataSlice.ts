@@ -1,26 +1,9 @@
 import { createSlice, createAsyncThunk, PayloadAction } from "@reduxjs/toolkit";
-import metadataService from "../../services/metadata.service";
-
-interface Metadata {
-  data: {
-    roles: any[];
-    boats: any[];
-    activities: any[];
-    populationTypes: any[];
-    permissions: any[];
-  };
-  metadata: any;
-  computed: any;
-}
-
-interface MetadataState {
-  data: Metadata;
-  status: "idle" | "loading" | "succeeded" | "failed";
-  error: string | null;
-}
+import metadataService from "../../../services/metadata.service";
+import { MetadataPayload, MetadataState } from "./types";
 
 export const fetchMetadata = createAsyncThunk<
-  Metadata,
+  MetadataPayload,
   void,
   { rejectValue: string }
 >("metadata/fetch", async (_, thunkAPI) => {
@@ -34,15 +17,23 @@ export const fetchMetadata = createAsyncThunk<
 
 const initialState: MetadataState = {
   data: {
-    data: {
-      roles: [],
-      boats: [],
-      activities: [],
-      populationTypes: [],
-      permissions: [],
-    },
-    metadata: {},
-    computed: {},
+    activities: [],
+    populationTypes: [],
+    permissions: [],
+    boats: [],
+    roles: [],
+  },
+  metadata: {
+    activity_prices: {},
+    boat_capacity: {},
+    activity_max_capacity: {},
+    population_types: {},
+    requires_escort_2: {},
+    boat_to_activities: {},
+  },
+  computed: {
+    activity_to_boats: {},
+    boat_activity_capacity: {},
   },
   status: "idle",
   error: null,
@@ -59,9 +50,11 @@ const metadataSlice = createSlice({
       })
       .addCase(
         fetchMetadata.fulfilled,
-        (state, action: PayloadAction<Metadata>) => {
+        (state, action: PayloadAction<MetadataPayload>) => {
           state.status = "succeeded";
-          state.data = action.payload;
+          state.data = action.payload.data;
+          state.metadata = action.payload.metadata;
+          state.computed = action.payload.computed;
         }
       )
       .addCase(fetchMetadata.rejected, (state, action) => {

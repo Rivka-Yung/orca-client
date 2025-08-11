@@ -4,8 +4,8 @@ import { BrowserRouter as Router, Routes, Route, Navigate, useNavigate } from "r
 import DashboardGrid from "@modules/pages/DashboardGrid";
 import CreateOrderPage from "@modules/pages/CreateOrderPage";
 import SkipperDashboard from "@components/SkipperDashboard/SkipperDashboard";
-import { fetchMetadata } from "./store/slices/metadataSlice";
-import { useAppDispatch, useAppSelector } from "./hooks/reduxHooks";
+import { fetchMetadata } from "./store/slices/metadata/metadataSlice";
+import { useAppDispatch, useAppSelector } from "./store/reduxHooks";
 import SailDetails from "@modules/pages/SailDetails";
 import Registration from "@modules/pages/RegistrationScreen";
 import Login from "@modules/pages/LoginScreen";
