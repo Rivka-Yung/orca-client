@@ -57,6 +57,12 @@
         "feedback": {
             "customerFound": "Customer found and name field has been updated.",
             "customerNotFound": "Customer not found."
+        },
+        "existingCustomer": {
+            "connectButton": "Existing customer? Connect",
+            "title": "Find Existing Customer",
+            "prompt": "Enter a phone number to find customer details.",
+            "checkButton": "Find Customer"
         }
     },
     "step3_summary": {

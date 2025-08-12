@@ -57,6 +57,12 @@
     "feedback": {
       "customerFound": "הלקוח נמצא ושדה השם עודכן.",
       "customerNotFound": "לקוח לא נמצא."
+    },
+    "existingCustomer": {
+      "connectButton": "לקוח קיים? התחבר",
+      "title": "איתור לקוח קיים",
+      "prompt": "הזן מספר טלפון כדי לאתר את פרטי הלקוח.",
+      "checkButton": "איתור לקוח"
     }
   },
   "step3_summary": {

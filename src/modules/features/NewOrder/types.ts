@@ -79,6 +79,7 @@ export interface ExistingCustomer {
   customer_id: string;
   name: string;
   phone_number: string;
-  email: string | null; 
-  notes: string | null; 
+  email: string | null;
+  whatsApp: boolean | null;
+  notes: string | null;
 }

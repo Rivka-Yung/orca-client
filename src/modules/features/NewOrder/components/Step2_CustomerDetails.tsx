@@ -11,6 +11,11 @@ import Checkbox from '@components/ui/Checkbox';
 import Dropdown from '@components/ui/Dropdown';
 import './Step2_CustomerDetails.css';
 
+import ExistingCustomerPopup from './ExistingCustomerPopup'; 
+
+import bookingService from '../../../../services/newOrder.service';
+import { ExistingCustomer } from '../types';
+
 import { useAppDispatch, useAppSelector } from '../../../../store/reduxHooks';
 import { setStepCompletion } from '../../../../store/slices/newOrder/stepperSlice';
 import { setCustomerAndPaymentDetails } from '../../../../store/slices/newOrder/orderSlice';
@@ -69,124 +74,138 @@ const Step2_CustomerDetails = forwardRef<Step2Ref, {}>((props, ref) => {
 
     const [isCustomerFound, setIsCustomerFound] = useState<boolean | null>(!!customerDetails?.name);
     const [feedbackMessage, setFeedbackMessage] = useState<string>("");
+    const [isPopupOpen, setIsPopupOpen] = useState(false);
 
-    const phoneValue = watch("customer.phone");
+    const handleCustomerFound = (customer: ExistingCustomer) => {
+        setValue("customer.name", customer.name, { shouldValidate: true });
+        setValue("customer.phone", customer.phone_number, { shouldValidate: true });
+        setValue("customer.email", customer.email || "", { shouldValidate: true });
+        setValue("customer.whatsApp", !!customer.whatsApp, { shouldValidate: true });
+        setValue("customer.notes", customer.notes || "", { shouldValidate: true });
 
-    const handleExistingCustomerLogin = () => {
-        if (phoneValue === "0000000000") {
-            setValue("customer.name", "דני כהן", { shouldValidate: true });
-            setIsCustomerFound(true);
-            setFeedbackMessage(t('step2_customerDetails.feedback.customerFound'));
-        } else {
-            setValue("customer.name", "", { shouldValidate: true });
-            setIsCustomerFound(false);
-            setFeedbackMessage(t('step2_customerDetails.feedback.customerNotFound'));
-        }
+
+
+        setIsCustomerFound(true);
+        setFeedbackMessage(t('step2_customerDetails.feedback.customerFound'));
         setTimeout(() => setFeedbackMessage(""), 4000);
     };
 
+
     return (
-        <form className="customer-details-form">
-            <div className="form-section">
-                <div className="grid-content-wrapper">
-                    <h3 className="section-title">{t('step2_customerDetails.customerDetailsTitle')}</h3>
-                    <div className="connect-button-wrapper">
-                        <Button
-                            type="button"
-                            variant="nav-secondary"
-                            size="small"
-                            shape="default"
-                            onClick={handleExistingCustomerLogin}
-                        >
-                            לקוח קיים? התחבר
-                        </Button>
-                    </div>
+        <>
+            <form className="customer-details-form">
+                <div className="form-section">
+                    <div className="grid-content-wrapper">
+                        <h3 className="section-title">{t('step2_customerDetails.customerDetailsTitle')}</h3>
+                        <div className="connect-button-wrapper">
+                            <Button
+                                type="button"
+                                variant="nav-secondary"
+                                size="small"
+                                shape="default"
+                                onClick={() => setIsPopupOpen(true)}
+                            >
+                                לקוח קיים? התחבר
+                            </Button>
+                        </div>
 
-                 
-                    <div className="customer-name-field">
-                        <Input
-                            label={t('step2_customerDetails.labels.customerName')}
-                            type="text"
-                            disabled={isCustomerFound === true}
+
+                        <div className="customer-name-field">
+                            <Input
+                                label={t('step2_customerDetails.labels.customerName')}
+                                type="text"
+                                disabled={isCustomerFound === true}
+                                isRequired={true}
+                                {...register("customer.name", { required: t('common.fieldIsRequired') })}
+                                error={errors.customer?.name?.message}
+                            />
+                        </div>
+
+
+                        <div className="phone-field-wrapper">
+                            <Input
+                                label={t('step2_customerDetails.labels.phone')}
+                                type="tel"
+                                isRequired={true}
+                                {...register("customer.phone", { required: t('common.fieldIsRequired'), pattern: { value: /^\d{10}$/, message: t('common.invalidPhoneNumber') } })}
+                                error={errors.customer?.phone?.message}
+                            />
+                            {feedbackMessage && <div className={`feedback-message ${isCustomerFound ? 'found' : 'not-found'}`}>{feedbackMessage}</div>}
+                        </div>
+
+
+
+
+                        <div className="email-field">
+                            <Input
+                                label="מייל"
+                                type="email"
+                                {...register("customer.email")}
+                                error={errors.customer?.email?.message}
+                            />
+                        </div>
+
+                        <div className="whatsApp-checkbox">
+                            <Checkbox label="קבלת וואטאפ לעדכון ההזמנה" {...register("customer.whatsApp")} />
+                        </div>
+
+                        <div className="phone-checkbox">
+                            <Checkbox label={t('step2_customerDetails.labels.isPhoneOrder')} {...register("customer.isPhoneOrder")} />
+                        </div>
+
+                        <div className="notes-field">
+                            <TextArea
+                                label={t('step2_customerDetails.labels.notes')}
+                                placeholder={t('step2_customerDetails.placeholders.orderNotes')}
+                                rows={5}
+                                {...register("customer.notes")}
+                            />
+                        </div>
+                    </div>
+                </div>
+                <div className='form-section-2'>
+                    <h3 className="section-title">תשלום</h3>
+
+                    <p className="total-amount-text">סהכ לתשלום: {99} ₪</p>
+
+
+                    <div className="payment-fields-container">
+
+
+                        <div className="input-with-currency-wrapper">
+                            <Input
+                                label={t('step2_customerDetails.labels.finalAmount')}
+                                type="number"
+                                isRequired={true}
+                                {...register("payment.finalAmount", {
+                                    required: t('common.fieldIsRequired'),
+                                    valueAsNumber: true,
+                                    min: { value: 0, message: t('common.valueMustBeAtLeast', { value: 0 }) }
+                                })}
+                                error={errors.payment?.finalAmount?.message}
+                            />
+                            <span className="currency-symbol">₪</span>
+                        </div>
+
+                        <Dropdown
+                            label="סוג תשלום"
+                            options={paymentMethods}
                             isRequired={true}
-                            {...register("customer.name", { required: t('common.fieldIsRequired') })}
-                            error={errors.customer?.name?.message}
-                        />
-                    </div>
-
-                 
-                    <div className="phone-field-wrapper">
-                        <Input
-                            label={t('step2_customerDetails.labels.phone')}
-                            type="tel"
-                            isRequired={true}
-                            {...register("customer.phone", { required: t('common.fieldIsRequired'), pattern: { value: /^\d{10}$/, message: t('common.invalidPhoneNumber') } })}
-                            error={errors.customer?.phone?.message}
-                        />
-                        {feedbackMessage && <div className={`feedback-message ${isCustomerFound ? 'found' : 'not-found'}`}>{feedbackMessage}</div>}
-                    </div>
-
-                    <div className="email-field">
-                        <Input
-                            label="מייל"
-                            type="email"
-                            {...register("customer.email")}
-                            error={errors.customer?.email?.message}
-                        />
-                    </div>
-
-                    <div className="whatsApp-checkbox">
-                        <Checkbox label="קבלת וואטאפ לעדכון ההזמנה" {...register("customer.whatsApp")} />
-                    </div>
-
-                    <div className="phone-checkbox">
-                        <Checkbox label={t('step2_customerDetails.labels.isPhoneOrder')} {...register("customer.isPhoneOrder")} />
-                    </div>
-
-                    <div className="notes-field">
-                        <TextArea
-                            label={t('step2_customerDetails.labels.notes')}
-                            placeholder={t('step2_customerDetails.placeholders.orderNotes')}
-                            rows={5}
-                            {...register("customer.notes")}
+                            {...register("payment.method", { required: t('common.fieldIsRequired') })}
+                            error={errors.payment?.method?.message}
                         />
                     </div>
                 </div>
-            </div>
-            <div className='form-section-2'>
-                <h3 className="section-title">תשלום</h3>
+            </form>
 
-                <p className="total-amount-text">סהכ לתשלום: {99} ₪</p>
-
-                
-                <div className="payment-fields-container">
-
-                
-                    <div className="input-with-currency-wrapper">
-                        <Input
-                            label={t('step2_customerDetails.labels.finalAmount')}
-                            type="number"
-                            isRequired={true}
-                            {...register("payment.finalAmount", {
-                                required: t('common.fieldIsRequired'),
-                                valueAsNumber: true,
-                                min: { value: 0, message: t('common.valueMustBeAtLeast', { value: 0 }) }
-                            })}
-                            error={errors.payment?.finalAmount?.message}
-                        />
-                        <span className="currency-symbol">₪</span>
-                    </div>
-
-                    <Dropdown
-                        label="סוג תשלום"
-                        options={paymentMethods}
-                        isRequired={true}
-                        {...register("payment.method", { required: t('common.fieldIsRequired') })}
-                        error={errors.payment?.method?.message}
-                    />
-                </div>
-            </div>
-        </form>
+            {isPopupOpen && (
+                <ExistingCustomerPopup
+                    onClose={() => setIsPopupOpen(false)}
+                    onCustomerFound={handleCustomerFound}
+                    checkExistingCustomer={bookingService.checkExistingCustomer} 
+                />
+            )}
+        </>
     );
 });
 

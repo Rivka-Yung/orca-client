@@ -57,6 +57,12 @@
         "feedback": {
             "customerFound": "تم العثور على العميل وتحديث حقل الاسم.",
             "customerNotFound": "لم يتم العثور على العميل."
+        },
+        "existingCustomer": {
+            "connectButton": "عميل حالي؟ تسجيل الدخول",
+            "title": "البحث عن عميل حالي",
+            "prompt": "أدخل رقم الهاتف للعثور على تفاصيل العميل.",
+            "checkButton": "بحث عن عميل"
         }
     },
     "step3_summary": {

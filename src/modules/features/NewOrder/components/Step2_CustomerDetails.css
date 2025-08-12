@@ -152,3 +152,18 @@
     color: #495057;
     padding-bottom: 10px;
 }
+
+
+.popup-overlay {
+    position: fixed; /* מיקום קבוע ביחס לחלון הדפדפן */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6); /* רקע שחור חצי-שקוף */
+    display: flex;
+    justify-content: center; /* מרכוז אופקי */
+    align-items: center;    /* מרכוז אנכי */
+    z-index: 1000; /* ודא שהפופאפ מעל כל השאר */
+}
+
