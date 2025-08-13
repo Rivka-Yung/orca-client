@@ -346,6 +346,7 @@
     "loading": "جاري تحميل البيانات",
     "error": "حدث خطأ أثناء تحميل البيانات",
     "noData": "لا توجد بيانات للعرض",
+    "noBoatsMessage": "لم يتم العثور على قوارب نشطة في النظام. يرجى إضافة قوارب ورحلات لرؤية البيانات في لوحة القيادة.",
     "tableLabel": "جدول الإبحار",
     "columnBoat": "قارب",
     "rowTime": "صف للوقت"
@@ -409,9 +410,10 @@
     "SfinatGali": "سفينة جالي",
     "nameClient": "تومر ليفي",
     "glishatRuach": "ركوب الأمواج",
-    "fetchError": "",
+    "fetchError": "خطأ في تحميل البيانات",
     "loading": "جاري تحميل البيانات",
-    "noSail": "لا توجد رحلات"
+    "noSail": "لا توجد رحلات",
+    "title": "لوحة قيادة القبطان"
   },
   "sailDetails": {
     "sailNumberHeader": "رقم الشِّياح #{{id}}",
@@ -569,5 +571,20 @@
     "hebrew": "עברית",
     "english": "English",
     "arabic": "العربية"
+  },
+  "header": {
+    "logo": "أوركا أشدود",
+    "navigationMenu": "فتح قائمة التنقل",
+    "greeting": "مرحباً"
+  },
+  "autoRefresh": {
+    "lastUpdated": "آخر تحديث",
+    "refreshing": "جاري تحديث البيانات...",
+    "automaticRefresh": "التحديث التلقائي نشط",
+    "autoRefreshPaused": "تم إيقاف التحديث التلقائي",
+    "manualRefresh": "تحديث يدوي",
+    "refreshError": "خطأ في تحديث البيانات",
+    "retrying": "جاري المحاولة مرة أخرى...",
+    "statusBarLabel": "حالة التحديث التلقائي"
   }
 }

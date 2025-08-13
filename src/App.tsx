@@ -30,9 +30,30 @@ const App: React.FC = () => {
       const storedUser = localStorage.getItem("user");
       if (storedUser) {
         const userData = JSON.parse(storedUser);
+        
+        // בדיקת תקינות הטוכן (JWT decode)
+        if (userData.token) {
+          try {
+            const payload = JSON.parse(atob(userData.token.split('.')[1]));
+            const currentTime = Date.now() / 1000;
+            
+            if (payload.exp && payload.exp < currentTime) {
+              // הטוכן פג תוקף
+              console.log('Token expired, clearing user data');
+              localStorage.removeItem("user");
+              return;
+            }
+          } catch (tokenError) {
+            console.warn('Invalid token format:', tokenError);
+            localStorage.removeItem("user");
+            return;
+          }
+        }
+        
         dispatch(setUser(userData));
       }
     } catch (error) {
+      console.error('Error loading user from localStorage:', error);
       localStorage.removeItem("user");
     }
   }, [dispatch]);

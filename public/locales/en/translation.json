@@ -352,6 +352,7 @@
     "loading": "Loading data",
     "error": "An error occurred while loading data",
     "noData": "No data to display",
+    "noBoatsMessage": "No active boats found in the system. Please add boats and sails to see data in the dashboard.",
     "tableLabel": "Sailing Table",
     "columnBoat": "Boat",
     "rowTime": "Row for Time"
@@ -423,7 +424,8 @@
     "glishatRuach": "glishat Ruach",
     "fetchError": "loading error",
     "loading": "Loading data",
-    "noSail": "No Sails"
+    "noSail": "No Sails",
+    "title": "Skipper Dashboard"
   },
   "sailDetails": {
     "sailNumberHeader": "Sail Number #{{id}}",
@@ -581,5 +583,20 @@
     "hebrew": "Hebrew",
     "english": "English",
     "arabic": "Arabic"
+  },
+  "header": {
+    "logo": "Orca Ashdod",
+    "navigationMenu": "Open navigation menu",
+    "greeting": "Hello"
+  },
+  "autoRefresh": {
+    "lastUpdated": "Last updated",
+    "refreshing": "Refreshing data...",
+    "automaticRefresh": "Auto-refresh active",
+    "autoRefreshPaused": "Auto-refresh paused",
+    "manualRefresh": "Manual refresh",
+    "refreshError": "Error refreshing data",
+    "retrying": "Retrying...",
+    "statusBarLabel": "Auto-refresh status"
   }
 }

@@ -7,12 +7,12 @@ import { type DashboardData } from '@modules/features/dashboard/types';
  * @returns {Promise<DashboardData>} הבטחה שמחזירה את נתוני הדשבורד.
  */
 async function fetchDashboardData(): Promise<DashboardData> {
- 
- 
-  const data = await httpService.get<DashboardData>('/api/sails/dashboard');
-  
-
-  return data;
+  try {
+    const data = await httpService.get<DashboardData>('/api/sails/dashboard');
+    return data;
+  } catch (error) {
+    throw error;
+  }
 }
 
 // נייצא אובייקט עם כל פונקציות השירות של הדשבורד

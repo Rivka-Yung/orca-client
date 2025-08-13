@@ -148,25 +148,16 @@ const Login: React.FC = () => {
       });
 
       // שמירה ב-Redux ו-localStorage
-      dispatch(
-        setUser({
-          id: data.user.userId,
-          name: data.user.name,
-          userType: data.user.type,
-          email: data.user.email,
-          token: data.token,
-        })
-      );
-      localStorage.setItem(
-        "user",
-        JSON.stringify({
-          id: data.id,
-          name: data.name,
-          userType: data.userType,
-          email: data.user.email,
-          token: data.token,
-        })
-      );
+      const userData = {
+        id: data.user.userId,
+        name: data.user.name,
+        userType: data.user.type,
+        email: data.user.email,
+        token: data.token,
+      };
+      
+      dispatch(setUser(userData));
+      localStorage.setItem("user", JSON.stringify(userData));
 
       setTimeout(() => {
         navigate("/dashboard");

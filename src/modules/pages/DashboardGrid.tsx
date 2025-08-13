@@ -1,11 +1,14 @@
 import { useTranslation } from 'react-i18next';
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import './DashboardGrid.css';
 
 import { useReactTable, getCoreRowModel, flexRender } from '@tanstack/react-table';
 import { dashboardService } from '../../services/dashboard.services';
 import SailItem from '@modules/features/dashboard/SailItem';
 import { type DashboardData, type Sail } from '@modules/features/dashboard/types';
+import { usePolling } from '../../hooks/usePolling';
+import { getPollingConfig, getEnvironmentInterval } from '../../config/pollingConfig';
+import RefreshStatusBar from '../../components/RefreshStatusBar';
 
 
 const timeToMinutes = (time: string) => {
@@ -20,34 +23,22 @@ const timeToMinutes = (time: string) => {
 const DashboardGrid: React.FC = () => {
   const { t } = useTranslation();
 
-
-  // מצב לאחסון הנתונים מהשרת. מתחיל כ-null
-  const [data, setData] = useState<DashboardData | null>(null);
-  // מצב שיגיד לנו אם אנחנו כרגע בתהליך טעינה
-  const [isLoading, setIsLoading] = useState<boolean>(true);
-  // מצב לאחסון שגיאות אם הקריאה נכשלת
-  const [error, setError] = useState<Error | null>(null);
-
-
-  useEffect(() => {
-    // פונקציה אסינכרונית פנימית לטעינת הנתונים
-    const loadData = async () => {
-      try {
-        // קריאה לשירות שיצרנו
-        const fetchedData = await dashboardService.fetchDashboardData();
-        setData(fetchedData); // שמירת הנתונים ב-state
-      } catch (err) {
-        // אם יש שגיאה (מה-interceptor), נשמור אותה
-        setError(err as Error);
-        console.error("Failed to fetch dashboard data:", err);
-      } finally {
-        // בכל מקרה (הצלחה או כישלון), נסיים את מצב הטעינה
-        setIsLoading(false);
-      }
-    };
-
-    loadData(); // קריאה לפונקציה כשהקומפוננטה נטענת
-  }, []); // המערך הריק [] מבטיח שה-useEffect ירוץ פעם אחת בלבד
+  // Use polling hook for real-time updates
+  const pollingConfig = getPollingConfig('DASHBOARD_GRID');
+  const { 
+    data, 
+    isLoading, 
+    error, 
+    refresh, 
+    lastUpdated, 
+    isPaused 
+  } = usePolling<DashboardData>(
+    dashboardService.fetchDashboardData,
+    {
+      ...pollingConfig,
+      interval: getEnvironmentInterval(pollingConfig.interval)
+    }
+  );
 
 
 
@@ -92,14 +83,18 @@ const DashboardGrid: React.FC = () => {
   });
 
 
-  if (isLoading) {
-    return <div>{t('grid.loading')}...</div>;
-  }
-
-  if (error) {
+  // Handle error state first
+  if (error && !data) {
     return <div className="error-message">{t('grid.error')}: {error.message}</div>;
   }
 
+
+  // Show loading only for initial fetch when no data and no last update (truly first time)
+  if (!data && !lastUpdated) {
+    return <div>{t('grid.loading')}...</div>;
+  }
+
+  // If no data but we've had updates before, show no data message
   if (!data) {
     return <div>{t('grid.noData')}</div>;
   }
@@ -121,10 +116,10 @@ const DashboardGrid: React.FC = () => {
         }}>
           <span style={{ fontSize: '64px', marginBottom: '20px' }}>⛵</span>
           <h2 style={{ fontSize: '24px', marginBottom: '16px', color: '#333' }}>
-            אין נתוני שיוטים להצגה
+            {t('grid.noData')}
           </h2>
           <p style={{ fontSize: '16px', color: '#666', maxWidth: '500px' }}>
-            לא נמצאו סירות פעילות במערכת. יש להוסיף סירות ושיוטים כדי לראות נתונים בדשבורד.
+            {t('grid.noBoatsMessage', 'No active boats found in the system. Please add boats and sails to see data in the dashboard.')}
           </p>
         </div>
       </div>
@@ -133,6 +128,15 @@ const DashboardGrid: React.FC = () => {
 
   return (
     <div className="dashboard-grid-wrapper">
+      {/* Real-time status bar */}
+      <RefreshStatusBar
+        isLoading={isLoading}
+        isPaused={isPaused}
+        lastUpdated={lastUpdated}
+        onRefresh={refresh}
+        style={{ marginBottom: '10px' }}
+      />
+      
       <div
         className="dashboard-grid-table"
         role="table"

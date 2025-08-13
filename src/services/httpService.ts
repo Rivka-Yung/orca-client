@@ -14,6 +14,30 @@ const axiosInstance: AxiosInstance = axios.create({
     },
 });
 
+// Interceptor לבקשות - הוספת JWT token אוטומטית
+axiosInstance.interceptors.request.use(
+    (config) => {
+        // קריאת המשתמש מ-localStorage
+        const storedUser = localStorage.getItem('user');
+        if (storedUser) {
+            try {
+                const userData = JSON.parse(storedUser);
+                if (userData.token) {
+                    config.headers.Authorization = `Bearer ${userData.token}`;
+                } else {
+                }
+            } catch (error) {
+                localStorage.removeItem('user');
+            }
+        } else {
+        }
+        return config;
+    },
+    (error) => {
+        return Promise.reject(error);
+    }
+);
+
 // Interceptor לתגובות - מעביר הכל ללוגר לטיפול
 axiosInstance.interceptors.response.use(
     (response: AxiosResponse) => {
@@ -21,15 +45,24 @@ axiosInstance.interceptors.response.use(
         return response;
     },
     (error: AxiosError) => {
+        
+        // Handle 304 Not Modified responses gracefully for polling
+        if (error.response?.status === 304) {
+            // Return the previous response data if available
+            return error.response;
+        }
+
         // כל הטיפול בשגיאות עובר דרך הלוגר
         const apiError = processApiError(error, 'HTTP Request');
 
         // טיפול מיוחד בהתאם לסוג השגיאה
-        if (apiError.shouldLogout) {
-            // כאן אפשר להוסיף לוגיקה לניתוב לדף לוגין
-            // או לנקות את הטוכן
-            // window.location.href = '/login';
-            console.warn('User should be logged out due to authentication error');
+        if (apiError.shouldLogout || (error.response?.status === 401 || error.response?.status === 403)) {
+            // ניקוי הטוכן והפניה לדף הכניסה
+            localStorage.removeItem('user');
+            // הפניה לדף הכניסה
+            if (window.location.pathname !== '/login') {
+                window.location.href = '/login';
+            }
         }
 
         // החזרת השגיאה המותאמת במקום השגיאה המקורית
