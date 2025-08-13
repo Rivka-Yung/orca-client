@@ -83,3 +83,17 @@ export interface ExistingCustomer {
   whatsApp: boolean | null;
   notes: string | null;
 }
+
+export interface NewCustomerData {
+    name: string;
+    phone_number: string;
+    wants_whatsapp?: boolean; 
+    email?: string | null;
+    notes?: string | null;
+}
+
+
+export interface AddCustomerResponse {
+    message: string;
+    customerId: number;
+}

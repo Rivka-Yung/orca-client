@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import Input from "@components/ui/Input";
 import Button from '@components/ui/Button';
-import { ExistingCustomer } from '../types'; 
+import { ExistingCustomer } from '../types';
 import './ExistingCustomerPopup.css';
 
 interface ExistingCustomerPopupProps {
@@ -30,13 +30,13 @@ const ExistingCustomerPopup: React.FC<ExistingCustomerPopupProps> = ({ onClose, 
             const customer = await checkExistingCustomer(phoneNumber);
             if (customer) {
                 onCustomerFound(customer);
-                onClose(); 
+                onClose();
             } else {
                 setError(t('step2_customerDetails.feedback.customerNotFound'));
             }
         } catch (apiError) {
             console.error("API Error checking customer:", apiError);
-            setError(t('common.generalError')); 
+            setError(t('common.generalError'));
         } finally {
             setIsLoading(false);
         }
@@ -58,8 +58,9 @@ const ExistingCustomerPopup: React.FC<ExistingCustomerPopupProps> = ({ onClose, 
                         onChange={(e) => setPhoneNumber(e.target.value)}
                         placeholder="05..."
                         isRequired={true}
-                        // error={error}
+                    // error={error}
                     />
+                    {error && <div className="error-message">{error}</div>}
                     <Button
                         onClick={handleCheckCustomer}
                         disabled={isLoading}

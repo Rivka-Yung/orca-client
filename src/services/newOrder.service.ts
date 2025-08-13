@@ -2,9 +2,12 @@
 
 import { httpService } from './httpService';
 import { ApiError } from './errorLogger';
-import { CheckAvailabilityParams, AvailableSailResponse, ExistingCustomer } from '@modules/features/NewOrder/types';
+import {
+    CheckAvailabilityParams, AvailableSailResponse, ExistingCustomer, NewCustomerData,
+    AddCustomerResponse
+} from '@modules/features/NewOrder/types';
 
-const BOOKING_ENDPOINT = '/bookings';
+const BOOKING_ENDPOINT = '/booking';
 
 async function checkAvailability(params: CheckAvailabilityParams): Promise<AvailableSailResponse> {
 
@@ -24,17 +27,29 @@ async function checkExistingCustomer(phoneNumber: string): Promise<ExistingCusto
         return customer;
     } catch (error) {
         const apiError = error as ApiError;
-      
+
         if (apiError && apiError.status === 404) {
             return null;
-        }       
+        }
         throw apiError;
     }
 }
 
+
+async function addCustomer(customerData: NewCustomerData): Promise<AddCustomerResponse> {
+
+    const fullPath = `${BOOKING_ENDPOINT}/addCustomer`;
+
+    const response = await httpService.post<AddCustomerResponse>(fullPath, customerData);
+
+    return response;
+}
+
+
 const bookingService = {
     checkAvailability,
     checkExistingCustomer,
+    addCustomer,
 };
 
 export default bookingService;

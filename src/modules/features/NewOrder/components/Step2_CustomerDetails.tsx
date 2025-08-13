@@ -77,6 +77,7 @@ const Step2_CustomerDetails = forwardRef<Step2Ref, {}>((props, ref) => {
     const [isPopupOpen, setIsPopupOpen] = useState(false);
 
     const handleCustomerFound = (customer: ExistingCustomer) => {
+        console.log("Existing customer found:", customer);
         setValue("customer.name", customer.name, { shouldValidate: true });
         setValue("customer.phone", customer.phone_number, { shouldValidate: true });
         setValue("customer.email", customer.email || "", { shouldValidate: true });
@@ -130,7 +131,7 @@ const Step2_CustomerDetails = forwardRef<Step2Ref, {}>((props, ref) => {
                                 {...register("customer.phone", { required: t('common.fieldIsRequired'), pattern: { value: /^\d{10}$/, message: t('common.invalidPhoneNumber') } })}
                                 error={errors.customer?.phone?.message}
                             />
-                            {feedbackMessage && <div className={`feedback-message ${isCustomerFound ? 'found' : 'not-found'}`}>{feedbackMessage}</div>}
+                            {/* {feedbackMessage && <div className={`feedback-message ${isCustomerFound ? 'found' : 'not-found'}`}>{feedbackMessage}</div>} */}
                         </div>
 
 
