@@ -60,7 +60,7 @@ module.exports = {
             directory: path.join(__dirname, 'public'),
         },
         compress: true,
-        port: 3001,
+        port: 8080,
         hot: true,
         open: true,
         historyApiFallback: true,
