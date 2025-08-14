@@ -1,0 +1,147 @@
+
+.details-page-wrapper {
+    direction: rtl;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.sail-number-header {
+    color: #0d3d6f;
+    font-size: 28px;
+    font-weight: 700;
+    width: 100%;
+    max-width: 1100px;
+    margin-bottom: 24px;
+    text-align: right;
+}
+
+.sail-details-container {
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e1e4e8;
+    width: 100%; 
+    max-width: 1410px; 
+    margin: 0 auto; 
+    padding: 24px 32px;
+    box-sizing: border-box; 
+}
+
+.sail-details-header {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 3px solid #0d3d6f;
+    padding-bottom: 16px;
+    margin-bottom: 8px;
+    margin-top: 2%;
+}
+
+.sail-details-title {
+    color: #0d3d6f;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.info-icon {
+    background-color: #0d3d6f;
+    color: white;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+/* רשת הפרטים */
+.sail-details-grid {
+    display: flex;
+    flex-direction: column;
+}
+
+/* שורת פרטים */
+.detail-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    padding: 18px 0;
+    border-bottom: 1px dotted #d0d7de;
+}
+
+/* הסרת הקו התחתון מהשורה האחרונה */
+.sail-details-grid .detail-row:last-child {
+    border-bottom: none;
+    padding-bottom: 8px;
+}
+
+/* פריט מידע בודד */
+.detail-item {
+    text-align: right;
+}
+
+.detail-label {
+    color: #000000;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.detail-value {
+    color: #000000;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+/* עיצוב מיוחד לשורת ההערות */
+.notes-row {
+    justify-content: flex-end;
+}
+
+.notes-row .detail-item {
+    grid-column: 1 / 2;
+}
+
+@media (max-width: 900px) {
+    .detail-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .notes-row .detail-item {
+        grid-column: 2 / 3;
+    }
+}
+
+@media (max-width: 600px) {
+    .details-page-wrapper {
+        padding: 16px;
+    }
+
+    .sail-details-container {
+        padding: 16px;
+    }
+
+    .sail-number-header {
+        font-size: 24px;
+    }
+
+    .sail-details-title {
+        font-size: 18px;
+    }
+
+    .detail-row {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .notes-row .detail-item {
+        grid-column: 1 / 2;
+    }
+}

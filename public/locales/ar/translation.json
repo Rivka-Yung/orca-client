@@ -176,5 +176,71 @@
         "SfinatGali": "سفينة جالي",
         "nameClient": "تومر ليفي",
         "glishatRuach": "ركوب الأمواج"
+    },
+     "sailDetails": {
+        "sailNumberHeader": "رقم الشِّياح #{{id}}",
+        "generalDetailsTitle": "تفاصيل الشِّياح العامة",
+        "labels": {
+            "sailId": "رقم الشِّياح:",
+            "date": "التاريخ:",
+            "plannedStartTime": "وقت الانطلاق المخطط:",
+            "numPeopleActivity": "عدد الأشخاص في النشاط:",
+            "numPeopleSail": "عدد الأشخاص في الشِّياح:",
+            "boatName": "اسم القارب:",
+            "activityDescription": "وصف النشاط:",
+            "populationType": "نوع السكان:",
+            "isPrivateGroup": "مجموعة خاصة؟",
+            "requiresEscort": "هل يتطلب مرافِق رقم 2؟",
+            "actualStartTime": "وقت الانطلاق الفعلي:",
+            "endTime": "وقت الانتهاء:",
+            "notes": "ملاحظات:"
+        },
+        "values": {
+            "notAvailable": "غير متاح",
+            "yes": "نعم",
+            "no": "لا",
+            "invalidTime": "-"
+        }
+    },
+    "capacitySummary": {
+        "cardTitle": "ملخص الإشغال والسعة",
+        "availableSpots": "الأماكن المتاحة",
+        "fromTotalActivities": "من إجمالي {{count}} أنشطة",
+        "currentOccupancy": "الإشغال الحالي",
+        "maxCapacity": "السعة القصوى للإبحار",
+        "sail": "إبحار",
+        "activity": "نشاط"
+    },
+    "shipmentOrders": {
+        "pageTitle": "تفاصيل حجوزات هذه الرحلة",
+        "orderNumber": "رقم الطلب",
+        "customerName": "اسم العميل",
+        "phone": "هاتف",
+        "passengersSail": "ركاب (إبحار)",
+        "passengersActivity": "ركاب (نشاط)",
+        "orderDate": "تاريخ الطلب",
+        "finalPrice": "السعر النهائي",
+        "paymentType": "نوع الدفع",
+        "comments": "ملاحظات",
+        "actions": "إجراءات",
+        "view": "عرض",
+        "currency": "شيكل",
+        "paymentTypes": {
+            "credit": "ائتمان",
+            "cash": "نقداً",
+            "transfer": "تحويل بنكي",
+            "bit": "بت"
+        },
+        "commentsText": {
+            "none": "لا يوجد",
+            "payment_due": "يتطلب دفع\nالرصيد",
+            "large_group": "مجموعة كبيرة،\nتتطلب\nموافقة",
+            "equipment_only": "طلب معدات\nفقط"
+        }
+    },
+    "sailActionBar": {
+        "addOrder": "إضافة طلب جديد لهذا الإبحار",
+        "editSail": "تحرير تفاصيل الإبحار",
+        "backToList": "العودة إلى قائمة الإبحار"
     }
 }
