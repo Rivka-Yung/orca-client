@@ -37,7 +37,7 @@ type BoatCardProps = {
   reservations: Reservation[];
   nextSail?: NextSail | null;
   language?: 'he' | 'en' | 'ar';
-  onUpdate: () => void;
+  onUpdate: (response: any,newStatus: boolean) => void; // שינוי הטיפוס של onUpdate
   onShowToast: (message: string) => void; // שלב 2.1: הוספת ה-prop החדש
 
 };
@@ -63,31 +63,27 @@ const BoatCard: React.FC<BoatCardProps> = ({
   // const [showToast, setShowToast] = useState(false);
   // const [toastMessage, setToastMessage] = useState('');
   const [atSea, setAtSea] = useState(isAtSea);
-  const statusClass = atSea ? 'at-sea' : 'waiting';
+  const statusClass = isAtSea ? 'at-sea' : 'waiting';
 
   const [nextSailState, setNextSailState] = useState<NextSail | null>(nextSail);
 
   const handleToggleStatus = async (newStatus: boolean) => {
     try {
       const statusText = newStatus ? 'started' : 'ended';
-      const response = await updateStatus(sailId, statusText);
-      console.log('Response from updateStatus:', response);
+      const response = await updateStatus(sailId, statusText); // response מכיל את ה-sail ואת next_sail
 
       if (response.success) {
-        onUpdate();
-
         const message = newStatus
           ? t('SkipperDashboard.statusUpdatedDeparted') // "הסירה יצאה"
           : t('SkipperDashboard.statusUpdatedReturned'); // "הסירה חזרה"
-        
-        onShowToast(message); // מפעיל את ההודעה
-        onUpdate(); // מרענן את הנתונים
+        onShowToast(message);
+        onUpdate(response,newStatus); // *** העבר את כל אובייקט התגובה לפונקציית האב ***
       } else {
         onShowToast(t('SkipperDashboard.statusUpdateFailed'));
       }
     } catch (err: any) {
       onShowToast(err?.response?.data?.error || 'Error updating status');
-    } 
+    }
   };
 
   return (
@@ -95,7 +91,7 @@ const BoatCard: React.FC<BoatCardProps> = ({
       <BoatHeader
         boatName={boatName}
         gateNumber={gateNumber}
-        isAtSea={atSea}
+        isAtSea={isAtSea} // <-- שלב 3: השתמש ב-prop כאן
         requiresEscort={requiresEscort}
         language={language}
       />
@@ -114,7 +110,7 @@ const BoatCard: React.FC<BoatCardProps> = ({
 
       />
       <BoatStatus
-        isAtSea={atSea}
+        isAtSea={isAtSea} // <-- שלב 3: השתמש ב-prop כאן
         onToggleStatus={handleToggleStatus}
         // showToast={showToast}
         // toastMessage={toastMessage}

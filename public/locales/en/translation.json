@@ -119,26 +119,17 @@
     },
     "sail": {
 
-        "addBooking": "Add Booking",
-        "createNew": "Create New Sail",
-        "phoneBooking": "Phone Booking",
         "departureTime": "Departure Time",
-        "bookingList": "Bookings List",
-        "customerName": "Customer Name",
         "notes": "Sail Notes",
         "total": "Total",
         "populationType": "Population Type",
         "participantBreakdown": "Total: {{activityCount}} In Activity, {{sailCount}} Boat",
-        "departureTime": "Departure Time: {{time}}",
-        "notes": "Sail Notes: {{notes}}",
-        "populationType": "Population Type: {{type}}",
         "totalSummary": "Total: {{summary}}",
         "customerName": "Customer Name: {{name}}",
         "addBooking": "Add Booking",
         "createNew": "Create New Sail",
         "phoneBooking": "Phone Booking",
         "bookingList": "Bookings List",
-        "total": "Total",
         "numberTwo": "*Number 2",
         "phoneLabel": "Phone",
         "clickForDetails": "Click for details",
@@ -195,6 +186,6 @@
         "glishatRuach": "glishat Ruach",
         "fetchError": "loading error",
         "loading": "Loading data",
-        "noSail": "No Sails",
+        "noSail": "No Sails"
     }
 }

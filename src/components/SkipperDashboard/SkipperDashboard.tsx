@@ -6,6 +6,8 @@ import { fetchCurrentSails, Sail } from '../../services/sailApi';
 import { fetchNextSailsForToday } from '../../services/nextSailApi';
 import Toast from './Toast';
 import './SkipperDashboard.css';
+import { fetchNextSailsForBoat } from '../../services/sailApi';
+
 
 type CurrentSail = {
   boat_id: number;
@@ -38,10 +40,66 @@ const SkipperDashboard: React.FC = () => {
     setToastInfo({ message, visible: true });
   }, []);
 
+  // עדכון סטטוס של הפלגה
+  const updateSingleBoat = useCallback((boatId: number, responseFromUpdate: any, actionIsDepart: boolean) => {
+    //קבלה מהשרת אובייקט עם סטטוס מעודכן
+    const updatedSail = responseFromUpdate.sail;
+    if (updatedSail && updatedSail.id && !updatedSail.sail_id) {
+      updatedSail.sail_id = updatedSail.id;
+    }
+
+    if (actionIsDepart) {
+      // תרחיש 1: הסירה יצאה לים (actionIsDepart is true) 
+      setCurrentSails(prevSails =>
+        prevSails.map(current => {
+          if (current.boat_id === boatId) {
+            return { ...current, sail: updatedSail };
+          }
+          return current;
+        })
+      );
+    } else {
+      // תרחיש 2: הסירה חזרה למרינה (actionIsDepart is false) 
+      const nextSailFromServer = responseFromUpdate.next_sail;
+
+      setCurrentSails(prevSails =>
+        prevSails.map(current => {
+          if (current.boat_id === boatId) {
+            if (nextSailFromServer) {
+              // אם ה-ID של ההפלגה הבאה נקרא 'id', נשנה את שמו ל'sail_id'
+              if (nextSailFromServer.id && !nextSailFromServer.sail_id) {
+                nextSailFromServer.sail_id = nextSailFromServer.id;
+              }
+              // החלפת ההפלגה שהסתיימה בהפלגה הבאה בתור
+              return { ...current, sail: nextSailFromServer };
+            }
+            // אם אין הפלגה הבאה, נחזיר אובייקט ריק.
+            return { ...current, sail: {} };
+          }
+          return current;
+        })
+      );
+    }
+
+    // הלוגיקה של עדכון nextSails (מערך ההפלגות העתידיות)
+    if (updatedSail) {  
+      setNextSails(prevNextSails =>
+        prevNextSails.map(boatSails => {
+          if (boatSails.boat_id === boatId) {
+            const updatedUpcoming = boatSails.upcoming_sails.filter(
+              s => s.sail_id !== updatedSail.sail_id
+            );
+            return { ...boatSails, upcoming_sails: updatedUpcoming };
+          }
+          return boatSails;
+        })
+      );
+    }
+  }, []); 
 
   const refreshData = useCallback(async () => {
     try {
-      setLoading(true); // הצג למשתמש שמשהו קורה
+      setLoading(true); 
       const [current, next] = await Promise.all([
         fetchCurrentSails(),
         fetchNextSailsForToday(),
@@ -57,8 +115,7 @@ const SkipperDashboard: React.FC = () => {
   }, [t]);
   useEffect(() => {
     refreshData();
-  }, [refreshData]); // useEffect ירוץ שוב רק אם refreshData ישתנה
-
+  }, [refreshData]); 
   if (loading) return <div>{t('SkipperDashboard.loading')}</div>;
   if (error) return <div>{error}</div>;
 
@@ -92,35 +149,32 @@ const SkipperDashboard: React.FC = () => {
       {toastInfo.visible && (
         <Toast
           message={toastInfo.message}
-          // כאשר ה-Toast מסיים את חייו, הוא יקרא ל-onClose, שיאפס את הסטייט ב-Dashboard
           onClose={() => setToastInfo({ message: '', visible: false })}
         />
       )}
 
       {currentSails.map(({ boat_id, boat_name, sail }) => {
-        // אם אובייקט ה-sail ריק, זה אומר שאין לסירה הפלגה פעילה/ממתינה היום
         if (isEmptyObject(sail)) {
           return (
             <NoSailCard
               key={`nosail-${boat_id}`}
               boatName={boat_name}
-              gateNumber={boat_id} // 'gateNumber' הוא למעשה boat_id
+              gateNumber={boat_id}
             />
           );
         }
 
-        // אם הגענו לכאן, יש אובייקט sail תקין
-        const typedSail = sail as Sail; // Type assertion for easier access
+        const typedSail = sail as Sail; 
         const nextSail = nextSailMap.get(boat_id);
         console.log('Creating BoatCard for boat', boat_name, 'with sailId:', typedSail.sail_id);
         return (
           <BoatCard
-            onUpdate={refreshData}
-            onShowToast={showToast} 
-            key={typedSail.sail_id}
+            onUpdate={(response, status) => updateSingleBoat(boat_id, response, status)}
+            onShowToast={showToast}
+            key={typedSail.sail_id || `boat-${boat_id}`}
             boatName={boat_name}
             gateNumber={boat_id}
-            isAtSea={typedSail.status === 'in_progress'} // הגדרה דינמית
+            isAtSea={typedSail.status === 'in_progress'}
             sailId={typedSail.sail_id}
             requiresEscort={!!typedSail.requires_orca_escort}
             departureTime={typedSail.planned_start_time}
