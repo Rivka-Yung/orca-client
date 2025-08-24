@@ -11,7 +11,7 @@ import Checkbox from '@components/ui/Checkbox';
 import Dropdown from '@components/ui/Dropdown';
 import './Step2_CustomerDetails.css';
 
-import ExistingCustomerPopup from './ExistingCustomerPopup'; 
+import ExistingCustomerPopup from './ExistingCustomerPopup';
 
 import bookingService from '../../../../services/newOrder.service';
 import { ExistingCustomer } from '../types';
@@ -19,7 +19,8 @@ import { ExistingCustomer } from '../types';
 import { useAppDispatch, useAppSelector } from '../../../../store/reduxHooks';
 import { setStepCompletion } from '../../../../store/slices/newOrder/stepperSlice';
 import { setCustomerAndPaymentDetails } from '../../../../store/slices/newOrder/orderSlice';
-import { selectCustomerDetails, selectPaymentDetails } from '../../../../store/slices/newOrder/orderSlice';
+import { selectCustomerDetails, selectPaymentDetails, selectStep1Data } from '../../../../store/slices/newOrder/orderSlice';
+import { selectMetadata } from '../../../../store/slices/metadata/metadataSlice';
 import { IFormInputStep2 } from '../types';
 
 
@@ -34,6 +35,11 @@ const Step2_CustomerDetails = forwardRef<Step2Ref, {}>((props, ref) => {
 
     const customerDetails = useAppSelector(selectCustomerDetails);
     const paymentDetails = useAppSelector(selectPaymentDetails);
+    const step1Data = useAppSelector(selectStep1Data);
+    const metadata = useAppSelector(selectMetadata);
+    console.log("metadata in step2:", metadata.activity_prices["טורנדו אקסטרים"]);
+    console.log("step1 data in step2:", step1Data.searchQuery?.num_people_activity);
+
 
     const {
         register,
@@ -166,8 +172,8 @@ const Step2_CustomerDetails = forwardRef<Step2Ref, {}>((props, ref) => {
                 </div>
                 <div className='form-section-2'>
                     <h3 className="section-title">תשלום</h3>
-
-                    <p className="total-amount-text">סהכ לתשלום: {99} ₪</p>
+                    {/* זמני */}
+                    <p className="total-amount-text">סהכ לתשלום: {step1Data?.searchQuery?.num_people_activity ? step1Data?.searchQuery?.num_people_activity * metadata.activity_prices["טורנדו אקסטרים"] : 0} ₪</p>
 
 
                     <div className="payment-fields-container">
@@ -203,7 +209,7 @@ const Step2_CustomerDetails = forwardRef<Step2Ref, {}>((props, ref) => {
                 <ExistingCustomerPopup
                     onClose={() => setIsPopupOpen(false)}
                     onCustomerFound={handleCustomerFound}
-                    checkExistingCustomer={bookingService.checkExistingCustomer} 
+                    checkExistingCustomer={bookingService.checkExistingCustomer}
                 />
             )}
         </>

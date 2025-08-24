@@ -31,7 +31,7 @@ const initialState: MetadataState = {
         boats: [],
         roles: [],
     }
-    
+
     ,
 
     metadata: {
@@ -75,5 +75,14 @@ const metadataSlice = createSlice({
             });
     },
 });
+
+export const selectMetadata = (state: { metadata: MetadataState }) => state.metadata.metadata;
+
+export const selectData = (state: { metadata: MetadataState }) => state.metadata.data;
+
+export const selectComputed = (state: { metadata: MetadataState }) => state.metadata.computed;
+
+export const selectMetadataStatus = (state: { metadata: MetadataState }) => state.metadata.status;
+
 
 export default metadataSlice.reducer;
