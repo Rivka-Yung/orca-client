@@ -42,9 +42,13 @@
     "step2_customerDetails": {
         "customerDetailsTitle": "تفاصيل العميل",
         "paymentTitle": "الدفع",
+        "totalAmount": "المبلغ الإجمالي",
+        "columnBoat": "القارب",
         "labels": {
             "phone": "رقم الهاتف",
             "customerName": "اسم العميل",
+            "email": "البريد الإلكتروني",
+            "receiveWhatsApp": "تلقي واتساب لتحديثات الطلب",
             "isPhoneOrder": "طلب هاتفي",
             "notes": "ملاحظات",
             "totalAmount": "المبلغ الإجمالي",

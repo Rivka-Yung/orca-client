@@ -19,7 +19,7 @@ import { ExistingCustomer } from '../types';
 import { useAppDispatch, useAppSelector } from '../../../../store/reduxHooks';
 import { setStepCompletion } from '../../../../store/slices/newOrder/stepperSlice';
 import { setCustomerAndPaymentDetails } from '../../../../store/slices/newOrder/orderSlice';
-import { selectCustomerDetails, selectPaymentDetails, selectStep1Data } from '../../../../store/slices/newOrder/orderSlice';
+import { selectCustomerDetails, selectPaymentDetails, selectStep1Data, selectCruiseSelection } from '../../../../store/slices/newOrder/orderSlice';
 import { selectMetadata } from '../../../../store/slices/metadata/metadataSlice';
 import { IFormInputStep2 } from '../types';
 
@@ -37,6 +37,8 @@ const Step2_CustomerDetails = forwardRef<Step2Ref, {}>((props, ref) => {
     const paymentDetails = useAppSelector(selectPaymentDetails);
     const step1Data = useAppSelector(selectStep1Data);
     const metadata = useAppSelector(selectMetadata);
+    const cruiseSelection = useAppSelector(selectCruiseSelection);
+
     console.log("metadata in step2:", metadata.activity_prices["טורנדו אקסטרים"]);
     console.log("step1 data in step2:", step1Data.searchQuery?.num_people_activity);
 
@@ -112,7 +114,7 @@ const Step2_CustomerDetails = forwardRef<Step2Ref, {}>((props, ref) => {
                                 shape="default"
                                 onClick={() => setIsPopupOpen(true)}
                             >
-                                לקוח קיים? התחבר
+                                {t('step2_customerDetails.existingCustomer.connectButton')}
                             </Button>
                         </div>
 
@@ -127,7 +129,7 @@ const Step2_CustomerDetails = forwardRef<Step2Ref, {}>((props, ref) => {
                                 error={errors.customer?.name?.message}
                             />
                         </div>
-
+                        
 
                         <div className="phone-field-wrapper">
                             <Input
@@ -145,7 +147,7 @@ const Step2_CustomerDetails = forwardRef<Step2Ref, {}>((props, ref) => {
 
                         <div className="email-field">
                             <Input
-                                label="מייל"
+                                label={t('step2_customerDetails.labels.email')}
                                 type="email"
                                 {...register("customer.email")}
                                 error={errors.customer?.email?.message}
@@ -153,7 +155,7 @@ const Step2_CustomerDetails = forwardRef<Step2Ref, {}>((props, ref) => {
                         </div>
 
                         <div className="whatsApp-checkbox">
-                            <Checkbox label="קבלת וואטאפ לעדכון ההזמנה" {...register("customer.whatsApp")} />
+                            <Checkbox label={t('step2_customerDetails.labels.receiveWhatsApp')} {...register("customer.whatsApp")} />
                         </div>
 
                         <div className="phone-checkbox">
@@ -171,9 +173,11 @@ const Step2_CustomerDetails = forwardRef<Step2Ref, {}>((props, ref) => {
                     </div>
                 </div>
                 <div className='form-section-2'>
-                    <h3 className="section-title">תשלום</h3>
+                    <h3 className="section-title">{t('step2_customerDetails.paymentTitle')}</h3>
                     {/* זמני */}
-                    <p className="total-amount-text">סהכ לתשלום: {step1Data?.searchQuery?.num_people_activity ? step1Data?.searchQuery?.num_people_activity * metadata.activity_prices["טורנדו אקסטרים"] : 0} ₪</p>
+                    <p className="total-amount-text">{t('step2_customerDetails.totalAmount')}:  {step1Data?.searchQuery?.num_people_activity && step1Data?.searchQuery?.num_people_sail && cruiseSelection?.activityType
+                        ? step1Data.searchQuery.num_people_activity * metadata.activity_prices[cruiseSelection.activityType] + (step1Data?.searchQuery?.num_people_sail * metadata.activity_prices[`${t('step2_customerDetails.columnBoat')}`])
+                        : 0}  ₪</p>
 
 
                     <div className="payment-fields-container">

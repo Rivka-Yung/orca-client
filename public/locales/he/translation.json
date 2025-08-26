@@ -42,9 +42,13 @@
   "step2_customerDetails": {
     "customerDetailsTitle": "פרטי לקוח",
     "paymentTitle": "תשלום",
+    "totalAmount": "סה״כ לתשלום",
+    "columnBoat": "סירה",
     "labels": {
       "phone": "מספר טלפון",
       "customerName": "שם לקוח",
+      "email": "מייל",
+      "receiveWhatsApp": "קבלת וואטאפ לעדכון ההזמנה",
       "isPhoneOrder": "הזמנה טלפונית",
       "notes": "הערות",
       "totalAmount": "סה״כ לתשלום",
@@ -63,7 +67,7 @@
       "title": "איתור לקוח קיים",
       "prompt": "הזן מספר טלפון כדי לאתר את פרטי הלקוח.",
       "checkButton": "איתור לקוח"
-    }
+    }  
   },
   "step3_summary": {
     "activitySummaryTitle": "סיכום הפעילות",
