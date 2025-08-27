@@ -4,6 +4,7 @@ import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { useNavigate } from "react-router-dom";
 import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
+import { FaShip } from "react-icons/fa";
 import { useTranslation } from "react-i18next";
 import { useAppDispatch, useAppSelector } from "../../store/reduxHooks";
 
@@ -295,26 +296,27 @@ const Registration: React.FC = () => {
           {errors.roleId && <div className="error-msg">{errors.roleId}</div>}
 
           <div className="submit-section">
-            {isLoading ? (
-              <div className="loading-spinner">
-                {t("auth.register.loading")}
-              </div>
-            ) : (
-              <button
-                type="submit"
-                className="submit-btn"
-                disabled={
-                  !formData.name ||
-                  !formData.confirmPassword ||
-                  !formData.email ||
-                  !formData.password ||
-                  !formData.phone ||
-                  !formData.roleId
-                }
-              >
-                {t("auth.register.form.submit")}
-              </button>
-            )}
+            <button
+              type="submit"
+              className="submit-btn"
+              disabled={
+                isLoading ||
+                !formData.name ||
+                !formData.confirmPassword ||
+                !formData.email ||
+                !formData.password ||
+                !formData.phone ||
+                !formData.roleId
+              }
+            >
+              {isLoading ? (
+                <span className="loading-spinner">
+                  {t("auth.register.loading")}
+                </span>
+              ) : (
+                t("auth.register.form.submit")
+              )}
+            </button>
           </div>
           <div className="login-link-container">
             <span>{t("auth.register.form.haveAccount")}</span>

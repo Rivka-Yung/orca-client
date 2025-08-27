@@ -7,6 +7,7 @@ import { useAppSelector, useAppDispatch } from '../../store/reduxHooks';
 import { clearUser } from '../../store/slices/userSlice';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { FaUser } from 'react-icons/fa';
 
 const Header: React.FC = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -36,6 +37,10 @@ const Header: React.FC = () => {
     i18n.changeLanguage(lang);
     localStorage.setItem('lang', lang);
     setLangMenuOpen(false);
+  };
+
+  const handleEditProfile = () => {
+    navigate('/profile');
   };
 
   return (
@@ -76,7 +81,7 @@ const Header: React.FC = () => {
       {/* User Icon + UserMenu */}
       <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
         <div className="header-user-area" onClick={() => setUserMenuOpen((v) => !v)}>
-          <span className="user-icon">👤</span>
+          <span className="user-icon"><FaUser /></span>
           {isLoggedIn && <span style={{ marginRight: 6 }}>{`${t('header.greeting')}${userName ? `, ${userName}` : ''}`}</span>}
         </div>
         {userMenuOpen && (
@@ -93,6 +98,7 @@ const Header: React.FC = () => {
                 localStorage.removeItem('user'); 
                 goTo('/login'); 
               }}
+              onEditProfile={handleEditProfile}
             />
           </div>
         )}

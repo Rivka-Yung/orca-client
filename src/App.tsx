@@ -1,6 +1,6 @@
 
 import React, { useEffect } from "react";
-import { BrowserRouter as Router, Routes, Route, Navigate, useNavigate } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import DashboardGrid from "@modules/pages/DashboardGrid";
 import CreateOrderPage from "@modules/pages/CreateOrderPage";
 import SkipperDashboard from "@components/SkipperDashboard/SkipperDashboard";
@@ -16,6 +16,7 @@ import Header from "@components/Header/Header";
 import Sailings from "@modules/pages/Sailings";
 import Skippers from "@modules/pages/Skippers";
 import Settings from "@modules/pages/Settings";
+import UserProfile from "@modules/pages/UserProfile";
 
 
 const App: React.FC = () => {
@@ -80,8 +81,9 @@ const App: React.FC = () => {
           <Route path="/dashboard-skipper" element={<SkipperDashboard />} />
         </Route>
 
-        {/* דף הגדרות - לשני התפקידים */}
+        {/* דף הגדרות ופרופיל - לשני התפקידים */}
         <Route element={<ProtectedRoute />}> 
+          <Route path="/profile" element={<UserProfile />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="/sailDetails" element={<SailDetails />} />
         </Route>
