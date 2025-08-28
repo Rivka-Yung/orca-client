@@ -18,7 +18,8 @@
     "openNewCruise": "פתח שיוט חדש",
     "connectExistingCustomer": "התחברות ללקוח קיים",
     "saveNewCustomer": "שמירת לקוח חדש",
-    "edit": "שינוי"
+    "edit": "שינוי",
+    "loading": "טוען..."
   },
   "newOrderStepper": {
     "step1_activity": "בחירת פעילות",
@@ -112,6 +113,7 @@
     "loading": "טוען נתונים",
     "error": "אירעה שגיאה בטעינת הנתונים",
     "noData": "אין נתונים להצגה",
+    "noBoatsMessage": "לא נמצאו סירות פעילות במערכת. יש להוסיף סירות ושיוטים כדי לראות נתונים בדשבורד.",
     "tableLabel": "טבלת שיוטים",
     "columnBoat": "סירה",
     "rowTime": "שורה לשעה"
@@ -175,8 +177,181 @@
     "SfinatGali": "ספינת גלי",
     "nameClient": "תומר לוי",
     "glishatRuach": "גלישת רוח",
-    "fetchError":"שגיאה בטעינת נתונים",
-    "loading":"טוען...",
-    "noSail": "אין שיוטים"
+    "fetchError": "שגיאה בטעינת נתונים",
+    "loading": "טוען...",
+    "noSail": "אין שיוטים",
+    "title": "דשבורד סקיפר"
+  },
+  "sailDetails": {
+    "sailNumberHeader": "שיוט מספר #{{id}}",
+    "generalDetailsTitle": "פרטי שיוט כלליים",
+    "labels": {
+      "sailId": "מספר שיוט:",
+      "date": "תאריך:",
+      "plannedStartTime": "שעת יציאה מתוכננת:",
+      "numPeopleActivity": "מספר אנשים בפעילות:",
+      "numPeopleSail": "מספר אנשים בשיט:",
+      "boatName": "שם הסירה:",
+      "activityDescription": "תיאור פעילות:",
+      "populationType": "סוג אוכלוסייה:",
+      "isPrivateGroup": "קבוצה פרטית?",
+      "hasReturn": "האם נדרש מלווה מספר 2 ?",
+      "actualStartTime": "שעת יציאה בפועל:",
+      "endTime": "שעת סיום:",
+      "notes": "הערות:"
+    },
+    "values": {
+      "notAvailable": "לא זמין",
+      "yes": "כן",
+      "no": "לא",
+      "invalidTime": "-"
+    }
+  },
+  "capacitySummary": {
+    "cardTitle": "סיכום תפוסה וקיבולת",
+    "availableSpots": "מקומות פנויים",
+    "fromTotalActivities": "מתוך {{count}} פעילויות",
+    "currentOccupancy": "תפוסה נוכחית",
+    "maxCapacity": "קיבולת מירבית של השיוט"
+  },
+  "shipmentOrders": {
+    "pageTitle": "פרטי ההזמנות לשייט זה",
+    "orderNumber": "מספר הזמנה",
+    "customerName": "שם מזמין",
+    "phone": "טלפון",
+    "passengersSail": "נוסעים (שייט)",
+    "passengersActivity": "נוסעים (פעילות)",
+    "orderDate": "תאריך הזמנה",
+    "finalPrice": "מחיר סופי",
+    "paymentType": "סוג תשלום",
+    "comments": "הערות",
+    "actions": "פעולות",
+    "view": "צפה",
+    "currency": "ש\"ח",
+    "paymentTypes": {
+      "credit": "אשראי",
+      "cash": "מזומן",
+      "transfer": "העברה בנקאית",
+      "bit": "ביט"
+    },
+    "commentsText": {
+      "none": "אין",
+      "payment_due": "חייבים\nתשלום\nיתרה",
+      "large_group": "קבוצה\nגדולה,\nדורשת\nאישור",
+      "equipment_only": "הזמנת\nציוד\nבלבד"
+    }
+  },
+  "sailActionBar": {
+    "addOrder": "הוספת הזמנה חדשה לשיוט זה",
+    "editSail": "עריכת פרטי שיוט",
+    "backToList": "חזרה לרשימת שיוטים"
+  },
+  "auth": {
+    "login": {
+      "title": "התחברות למערכת השיט",
+      "form": {
+        "email": "כתובת מייל",
+        "password": "סיסמה",
+        "user_type": "סוג משתמש",
+        "login": "התחברות",
+        "loading": "מתחבר...",
+        "forgot_password": "שכחת סיסמה?",
+        "no_account": "עדיין לא רשום?",
+        "register": "להרשמה"
+      },
+      "validation": {
+        "email_required": "אימייל הוא שדה חובה",
+        "email_invalid": "כתובת אימייל לא תקינה",
+        "password_required": "סיסמה היא שדה חובה",
+        "password_short": "סיסמה קצרה מדי",
+        "user_type_required": "יש לבחור סוג משתמש"
+      },
+      "errors": {
+        "metadata": "שגיאה בטעינת נתונים מהשרת",
+        "login": "שגיאה בהתחברות"
+      },
+      "success": {
+        "login": "התחברות הצליחה!"
+      },
+      "info": {
+        "forgot_soon": "פונקציית שכחת סיסמה תמומש בקרוב"
+      }
+    },
+    "register": {
+      "title": "הרשמה למערכת השיט",
+      "form": {
+        "name": "שם מלא",
+        "phone": "טלפון נייד",
+        "email": "כתובת מייל ייחודית",
+        "password": "סיסמה",
+        "confirmPassword": "אימות סיסמה",
+        "submit": "הרשמה",
+        "haveAccount": "כבר יש לך חשבון?",
+        "toLogin": "להתחברות"
+      },
+      "loading": "טוען...",
+      "success": "ההרשמה הצליחה!",
+      "errors": {
+        "fetchRoles": "שגיאה בטעינת נתונים מהשרת",
+        "generic": "אירעה שגיאה",
+        "name": {
+          "required": "שם מלא הוא שדה חובה",
+          "short": "שם קצר מדי"
+        },
+        "phone": {
+          "invalid": "טלפון לא תקין"
+        },
+        "email": {
+          "invalid": "אימייל לא תקין"
+        },
+        "password": {
+          "required": "סיסמה היא חובה",
+          "short": "סיסמה קצרה מדי",
+          "complex": "הסיסמה צריכה לכלול אות ומספר"
+        },
+        "confirmPassword": {
+          "mismatch": "הסיסמה אינה תואמת"
+        },
+        "roleId": {
+          "required": "יש לבחור תפקיד"
+        }
+      }
+    }
+  },
+  "sidebar": {
+    "dashboard": "דשבורד ראשי",
+    "sailings": "שיוטים",
+    "skippers": "סקיפרים",
+    "newOrder": "הזמנה חדשה",
+    "settings": "הגדרות כלליות",
+    "closeMenu": "סגור תפריט",
+    "login": "התחברות",
+    "register": "הרשמה"
+  },
+  "userMenu": {
+    "hello": "שלום",
+    "logout": "התנתקות",
+    "login": "התחברות למערכת",
+    "register": "הרשמה למערכת"
+  },
+  "langMenu": {
+    "hebrew": "עברית",
+    "english": "English",
+    "arabic": "العربية"
+  },
+  "header": {
+    "logo": "אורקה אשדוד",
+    "navigationMenu": "פתח תפריט ניווט",
+    "greeting": "שלום"
+  },
+  "autoRefresh": {
+    "lastUpdated": "עודכן לאחרונה",
+    "refreshing": "מרענן נתונים...",
+    "automaticRefresh": "עדכון אוטומטי פעיל",
+    "autoRefreshPaused": "רענון אוטומטי מושהה",
+    "manualRefresh": "רענון ידני",
+    "refreshError": "שגיאה ברענון נתונים",
+    "retrying": "מנסה שוב...",
+    "statusBarLabel": "סטטוס רענון אוטומטי"
   }
 }

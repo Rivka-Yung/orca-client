@@ -1,73 +1,152 @@
 // src/modules/features/NewOrder/components/Step1_ActivitySelection.tsx 
 
-import React, { useEffect, useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { useForm, SubmitHandler } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
+
 import Input from '@components/ui/Input';
 import Dropdown from '@components/ui/Dropdown';
 import Button from '@components/ui/Button';
-import './Step1_ActivitySelection.css';
 import CruiseResultCard from './CruiseResultCard';
-import { CruiseData, IFormInputStep1 } from '../types';
+import './Step1_ActivitySelection.css';
 
-const mockSearchResults = {
-    exactMatch: { cruiseId: 1042, activityType: 'בננות', time: '13:30', participants: 5, populationType: 'משפחות', status: 'exact' as const },
-    halfHourBefore: [{ cruiseId: 1039, activityType: 'בננות', time: '13:00', participants: 3, populationType: 'משפחות', status: 'before' as const }],
-    halfHourAfter: [{ cruiseId: 1045, activityType: 'קיאקים', time: '14:00', participants: 4, populationType: 'קבוצות', status: 'after' as const }],
-};
+import { useAppDispatch, useAppSelector } from '../../../../store/reduxHooks';
+import { RootState } from '../../../../store/store';
+import type { Activity, PopulationType } from '../../../../store/slices/metadata/types';
+import { setCruiseSelection, setStep1Data } from '../../../../store/slices/newOrder/orderSlice';
+import { setStepCompletion } from '../../../../store/slices/newOrder/stepperSlice';
+import { selectStep1Data, selectCruiseSelection } from '../../../../store/slices/newOrder/orderSlice';
+import bookingService from '../../../../services/newOrder.service';
+import {
+    CruiseData,
+    IFormInputStep1,
+    CheckAvailabilityParams,
+    AvailableSailResponse,
+    CruiseSelectionData
+} from '../types';
 
-interface Step1Props {
-    onSelectionChange: (isSelectionMade: boolean) => void;
-}
-
-const Step1_ActivitySelection: React.FC<Step1Props> = ({ onSelectionChange }) => {
+const Step1_ActivitySelection: React.FC = () => {
     const { t } = useTranslation();
+    const dispatch = useAppDispatch();
+    const metadata = useAppSelector((state: RootState) => state.metadata.data);
 
-    const populationTypes = useMemo(() => [
-        { value: 'families', label: t('enums.populationTypes.families') },
-        { value: 'women_only', label: t('enums.populationTypes.women_only') },
-        { value: 'groups', label: t('enums.populationTypes.groups') },
-    ], [t]);
+    const step1Data = useAppSelector(selectStep1Data);
+    const cruiseSelection = useAppSelector(selectCruiseSelection);
 
-    const activityTypes = useMemo(() => [
-        { value: 'bananas', label: t('enums.activityTypes.bananas') },
-        { value: 'tubes', label: t('enums.activityTypes.tubes') },
-        { value: 'kayaks', label: t('enums.activityTypes.kayaks') },
-    ], [t]);
-
-    const { register, handleSubmit, formState: { errors } } = useForm<IFormInputStep1>({
-        // defaultValues: { date: new Date().toISOString().split('T')[0] }
-        defaultValues: {
-            date: ''
-        },
+    const { register, handleSubmit, formState: { errors }, getValues } = useForm<IFormInputStep1>({
+        defaultValues: step1Data.searchQuery || { date: '' },
         mode: 'onTouched'
     });
 
-    const [searchResults, setSearchResults] = useState<typeof mockSearchResults | null>(null);
-    const [selectedCruiseId, setSelectedCruiseId] = useState<number | null>(null);
-    const [message, setMessage] = useState<string>(t('step1_activitySelection.placeholderMessage'));
+    const [isLoading, setIsLoading] = useState<boolean>(false);
+    const [message, setMessage] = useState<string>('');
+    const [displayableCruises, setDisplayableCruises] = useState<CruiseData[]>([]);
+    const [selectedCruise, setSelectedCruise] = useState<CruiseData | null>(null);
+
+    // useEffect(() => {
+    //     setMessage(t('step1_activitySelection.placeholderMessage'));
+    // }, [t]);
+
 
     useEffect(() => {
-        setMessage(t('step1_activitySelection.placeholderMessage'));
-    }, [t]);
+       
+        if (step1Data.searchResults) {
+            setDisplayableCruises(step1Data.searchResults);
 
-    const onSubmit: SubmitHandler<IFormInputStep1> = (data) => {
-        console.log('Searching for cruises with data:', data);
-        setTimeout(() => {
-            setSearchResults(mockSearchResults);
-            if (mockSearchResults?.exactMatch) {
-                setSelectedCruiseId(mockSearchResults.exactMatch.cruiseId);
+            if (cruiseSelection) {
+                const previouslySelected = step1Data.searchResults.find(
+                    (c: CruiseData) => c.cruiseId === cruiseSelection.cruiseId
+                );
+                if (previouslySelected) {
+                    setSelectedCruise(previouslySelected);
+                }
             }
-        }, 500);
+        } else {
+        
+            setMessage(t('step1_activitySelection.placeholderMessage'));
+        }
+    }, [step1Data.searchResults, cruiseSelection, t]);
+
+
+    const populationTypesOptions = useMemo(() => {
+        if (!metadata.populationTypes) return [];
+        return metadata.populationTypes.map((pt: PopulationType) => ({ value: pt.id.toString(), label: pt.name }));
+    }, [metadata.populationTypes]);
+
+    const activityTypesOptions = useMemo(() => {
+        if (!metadata.activities) return [];
+        return metadata.activities.map((act: Activity) => ({ value: act.id.toString(), label: act.name }));
+    }, [metadata.activities]);
+
+    const handleSelectCruise = (cruise: CruiseData) => {
+        setSelectedCruise(cruise);
+        dispatch(setStepCompletion({ step: 1, isComplete: true }));
+
+        const selectionData: CruiseSelectionData = {
+            cruiseId: cruise.cruiseId,
+            activityType: cruise.activityType,
+            time: cruise.time,
+            date: getValues("date"),
+            participantsActivity: cruise.num_people_activity,
+        };
+        dispatch(setCruiseSelection(selectionData));
     };
 
-    useEffect(() => {
-        onSelectionChange(selectedCruiseId !== null);
-    }, [selectedCruiseId, onSelectionChange]);
+    const onSubmit: SubmitHandler<IFormInputStep1> = async (data) => {
+        setIsLoading(true);
+        setDisplayableCruises([]);
+        setSelectedCruise(null);
+        dispatch(setStepCompletion({ step: 1, isComplete: false }));
 
-    const exactMatch = searchResults?.exactMatch;
-    const beforeCruises = searchResults?.halfHourBefore || [];
-    const afterCruises = searchResults?.halfHourAfter || [];
+        const params: CheckAvailabilityParams = {
+            date: data.date,
+            time: data.time,
+            population_type_id: parseInt(data.population_type_id, 10),
+            activity_id: parseInt(data.activity_id, 10),
+            num_people_activity: Number(data.num_people_activity),
+            num_people_sail: data.num_people_sail ? Number(data.num_people_sail) : 0
+        };
+
+        try {
+            const results: AvailableSailResponse = await bookingService.checkAvailability(params);
+            const transformedCruises: CruiseData[] = [];
+
+            if (results.exactMatch) {
+                transformedCruises.push({
+                    ...results.exactMatch,
+                    status: 'exact',
+                    participants: results.exactMatch.num_people_activity + results.exactMatch.num_people_sail,
+                });
+            }
+            results.halfHourBefore?.forEach(cruise => {
+                transformedCruises.push({
+                    ...cruise,
+                    status: 'before',
+                    participants: cruise.num_people_activity + cruise.num_people_sail,
+                });
+            });
+            results.halfHourAfter?.forEach(cruise => {
+                transformedCruises.push({
+                    ...cruise,
+                    status: 'after',
+                    participants: cruise.num_people_activity + cruise.num_people_sail,
+                });
+            });
+
+            dispatch(setStep1Data({ searchQuery: data, searchResults: transformedCruises }));
+
+            setDisplayableCruises(transformedCruises);
+            if (transformedCruises.length === 0) {
+                setMessage(t('step1_activitySelection.noResultsMessage'));
+            }
+
+        } catch (error) {
+            console.error("Failed to check availability:", error);
+            setMessage(t('common.searchError'));
+        } finally {
+            setIsLoading(false);
+        }
+    };
 
     return (
         <div className="step-container">
@@ -75,12 +154,10 @@ const Step1_ActivitySelection: React.FC<Step1Props> = ({ onSelectionChange }) =>
                 <h3>{t('step1_activitySelection.title')}</h3>
                 <form onSubmit={handleSubmit(onSubmit)}>
                     <div className="form-grid">
-
                         <Input
                             label={t('step1_activitySelection.labels.date')}
                             type="date"
                             isRequired={true}
-
                             {...register("date", { required: t('common.fieldIsRequired') })}
                             error={errors.date?.message}
                         />
@@ -93,60 +170,64 @@ const Step1_ActivitySelection: React.FC<Step1Props> = ({ onSelectionChange }) =>
                         />
                         <Dropdown
                             label={t('step1_activitySelection.labels.populationType')}
-                            options={populationTypes}
+                            options={populationTypesOptions}
                             isRequired={true}
-                            {...register("populationType", { required: t('common.fieldIsRequired') })}
-                            error={errors.populationType?.message}
+                            {...register("population_type_id", { required: t('common.fieldIsRequired') })}
+                            error={errors.population_type_id?.message}
                         />
                         <Dropdown
                             label={t('step1_activitySelection.labels.activityType')}
-                            options={activityTypes}
+                            options={activityTypesOptions}
                             isRequired={true}
-                            {...register("activityType", { required: t('common.fieldIsRequired') })}
-                            error={errors.activityType?.message}
+                            {...register("activity_id", { required: t('common.fieldIsRequired') })}
+                            error={errors.activity_id?.message}
                         />
                         <Input
                             label={t('step1_activitySelection.labels.participantsActivity')}
                             type="number"
                             isRequired={true}
-                            {...register("participantsActivity", {
+                            {...register("num_people_activity", {
                                 required: t('common.fieldIsRequired'),
                                 min: { value: 1, message: t('common.valueMustBeAtLeast', { value: 1 }) }
                             })}
-                            error={errors.participantsActivity?.message}
+                            error={errors.num_people_activity?.message}
                         />
-
                         <Input
                             label={t('step1_activitySelection.labels.participantsBoat')}
                             type="number"
-                            {...register("participantsBoat", {
+                            {...register("num_people_sail", {
                                 min: { value: 1, message: t('common.valueMustBeAtLeast', { value: 1 }) }
                             })}
-                            error={errors.participantsBoat?.message}
+                            error={errors.num_people_sail?.message}
                         />
-
                     </div>
                     <div className="action-button-container">
-                        <Button type="submit" variant="primary" shape="default">{t('buttons.checkAvailability')}</Button>
+                        <Button type="submit" variant="primary" shape="default" disabled={isLoading}>
+                            {isLoading ? t('buttons.loading') : t('buttons.checkAvailability')}
+                        </Button>
                     </div>
                 </form>
             </div>
             <div className="cruise-results-container">
-
                 <h3 className="results-title">{t('step1_activitySelection.resultsTitle')}</h3>
-                {!searchResults ? (
+                {displayableCruises.length === 0 ? (
                     <div className="results-placeholder">
                         <span className="warning-circle">!</span>
                         {message}
                     </div>
                 ) : (
                     <div className="cards-grid">
-                        {exactMatch && <CruiseResultCard {...exactMatch} isSelected={selectedCruiseId === exactMatch.cruiseId} onSelect={() => setSelectedCruiseId(exactMatch.cruiseId)} />}
-                        {beforeCruises.map(cruise => <CruiseResultCard key={cruise.cruiseId} {...cruise} isSelected={selectedCruiseId === cruise.cruiseId} onSelect={() => setSelectedCruiseId(cruise.cruiseId)} />)}
-                        {afterCruises.map(cruise => <CruiseResultCard key={cruise.cruiseId} {...cruise} isSelected={selectedCruiseId === cruise.cruiseId} onSelect={() => setSelectedCruiseId(cruise.cruiseId)} />)}
+                        {displayableCruises.map(cruise => (
+                            <CruiseResultCard
+                                key={cruise.cruiseId}
+                                {...cruise}
+                                isSelected={selectedCruise?.cruiseId === cruise.cruiseId}
+                                onSelect={() => handleSelectCruise(cruise)}
+                            />
+                        ))}
                     </div>
                 )}
-                {searchResults && (
+                {displayableCruises.length > 0 && (
                     <div className="open-new-cruise-container">
                         <Button variant="nav-secondary">{t('buttons.openNewCruise')}</Button>
                     </div>
@@ -155,4 +236,5 @@ const Step1_ActivitySelection: React.FC<Step1Props> = ({ onSelectionChange }) =>
         </div>
     );
 };
+
 export default Step1_ActivitySelection;

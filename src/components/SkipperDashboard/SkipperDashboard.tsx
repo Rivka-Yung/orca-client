@@ -7,7 +7,9 @@ import { fetchNextSailsForToday } from '../../services/nextSailApi';
 import Toast from './Toast';
 import './SkipperDashboard.css';
 import { fetchNextSailsForBoat } from '../../services/sailApi';
-
+import { usePolling } from '../../hooks/usePolling';
+import { getPollingConfig, getEnvironmentInterval } from '../../config/pollingConfig';
+import RefreshStatusBar from '../RefreshStatusBar';
 
 type CurrentSail = {
   boat_id: number;
@@ -20,6 +22,11 @@ type NextSailResponse = {
   boat_name: string;
   status: string;
   upcoming_sails: Sail[];
+};
+
+type SkipperDashboardData = {
+  currentSails: CurrentSail[];
+  nextSails: NextSailResponse[];
 };
 
 const SkipperDashboard: React.FC = () => {
@@ -118,7 +125,7 @@ const SkipperDashboard: React.FC = () => {
   }, [refreshData]); 
   if (loading) return <div>{t('SkipperDashboard.loading')}</div>;
   if (error) return <div>{error}</div>;
-
+ 
   // בונים מפה מה-nextSails לפי boat_id, כדי לחלץ את ההפלגה הבאה בקלות
   const nextSailMap = new Map<number, Sail>();
 
@@ -153,6 +160,7 @@ const SkipperDashboard: React.FC = () => {
         />
       )}
 
+ 
       {currentSails.map(({ boat_id, boat_name, sail }) => {
         if (isEmptyObject(sail)) {
           return (
