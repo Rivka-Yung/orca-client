@@ -113,6 +113,7 @@
     "loading": "טוען נתונים",
     "error": "אירעה שגיאה בטעינת הנתונים",
     "noData": "אין נתונים להצגה",
+    "noBoatsMessage": "לא נמצאו סירות פעילות במערכת. יש להוסיף סירות ושיוטים כדי לראות נתונים בדשבורד.",
     "tableLabel": "טבלת שיוטים",
     "columnBoat": "סירה",
     "rowTime": "שורה לשעה"
@@ -178,7 +179,8 @@
     "glishatRuach": "גלישת רוח",
     "fetchError": "שגיאה בטעינת נתונים",
     "loading": "טוען...",
-    "noSail": "אין שיוטים"
+    "noSail": "אין שיוטים",
+    "title": "דשבורד סקיפר"
   },
   "sailDetails": {
     "sailNumberHeader": "שיוט מספר #{{id}}",
@@ -336,5 +338,20 @@
     "hebrew": "עברית",
     "english": "English",
     "arabic": "العربية"
+  },
+  "header": {
+    "logo": "אורקה אשדוד",
+    "navigationMenu": "פתח תפריט ניווט",
+    "greeting": "שלום"
+  },
+  "autoRefresh": {
+    "lastUpdated": "עודכן לאחרונה",
+    "refreshing": "מרענן נתונים...",
+    "automaticRefresh": "עדכון אוטומטי פעיל",
+    "autoRefreshPaused": "רענון אוטומטי מושהה",
+    "manualRefresh": "רענון ידני",
+    "refreshError": "שגיאה ברענון נתונים",
+    "retrying": "מנסה שוב...",
+    "statusBarLabel": "סטטוס רענון אוטומטי"
   }
 }

@@ -16,7 +16,7 @@ const Header: React.FC = () => {
   const user = useAppSelector((state) => state.user);
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
   const currentLang = i18n.language || localStorage.getItem('lang') || 'he';
 
   let userRole: 'skipper' | 'manager' | null = null;
@@ -44,13 +44,13 @@ const Header: React.FC = () => {
       <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
         <button
           className="nav-icon"
-          aria-label="פתח תפריט ניווט"
+          aria-label={t('header.navigationMenu')}
           onClick={() => setSidebarOpen((v) => !v)}
         >
           <span className="hamburger-icon">☰</span>
         </button>
         {sidebarOpen && (
-          <div style={{ position: 'absolute', top: '100%', right: 0, left: 0, zIndex: 200 }}>
+          <div style={{ position: 'absolute', top: '100%', left: 0, right: 0, zIndex: 200 }}>
             <Sidebar
               open={sidebarOpen}
               onClose={() => setSidebarOpen(false)}
@@ -71,13 +71,13 @@ const Header: React.FC = () => {
           else goTo('/dashboard-skipper');
         }}
       >
-        אורקה אשדוד
+        {t('header.logo')}
       </div>
       {/* User Icon + UserMenu */}
       <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
         <div className="header-user-area" onClick={() => setUserMenuOpen((v) => !v)}>
           <span className="user-icon">👤</span>
-          {isLoggedIn && <span style={{ marginRight: 6 }}>{`שלום${userName ? `, ${userName}` : ''}`}</span>}
+          {isLoggedIn && <span style={{ marginRight: 6 }}>{`${t('header.greeting')}${userName ? `, ${userName}` : ''}`}</span>}
         </div>
         {userMenuOpen && (
           <div style={{ position: 'absolute', top: '100%', right: 0, zIndex: 200 }}>
@@ -88,7 +88,11 @@ const Header: React.FC = () => {
               userName={userName}
               onLogin={() => goTo('/login')}
               onRegister={() => goTo('/register')}
-              onLogout={() => { dispatch(clearUser()); goTo('/login'); }}
+              onLogout={() => { 
+                dispatch(clearUser()); 
+                localStorage.removeItem('user'); 
+                goTo('/login'); 
+              }}
             />
           </div>
         )}
