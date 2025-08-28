@@ -34,3 +34,7 @@ export async function fetchCurrentSails(): Promise<{
 }[]> {
   return httpService.get('/api/sails/current');
 }
+export async function fetchNextSailsForBoat(boatId: number): Promise<{ upcoming_sails: Sail[] }> {
+    return httpService.get(`/api/sails/nextSail/${boatId}`);
+}
+

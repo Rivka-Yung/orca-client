@@ -7,6 +7,8 @@ import ReservationsList from './ReservationsList';
 import NextSailToggle from './NextSailToggle';
 import { useTranslation } from 'react-i18next';
 import SkipperDashboard from './SkipperDashboard';
+import { updateStatus } from '../../services/statusApi';
+import { fetchCurrentSails } from '../../services/sailApi';
 
 
 
@@ -25,6 +27,7 @@ type BoatCardProps = {
   boatName: string;
   gateNumber: string | number;
   isAtSea: boolean;
+  sailId: number;
   requiresEscort: boolean;
   departureTime: string;
   activityType: string;
@@ -34,11 +37,15 @@ type BoatCardProps = {
   reservations: Reservation[];
   nextSail?: NextSail | null;
   language?: 'he' | 'en' | 'ar';
+  onUpdate: (response: any,newStatus: boolean) => void; // שינוי הטיפוס של onUpdate
+  onShowToast: (message: string) => void; // שלב 2.1: הוספת ה-prop החדש
+
 };
 const BoatCard: React.FC<BoatCardProps> = ({
   boatName,
   gateNumber,
   isAtSea,
+  sailId,
   requiresEscort,
   departureTime,
   activityType,
@@ -47,29 +54,44 @@ const BoatCard: React.FC<BoatCardProps> = ({
   customerType,
   reservations = [],
   nextSail = null,
-  language = 'he' // Default language is Hebrew
-
-
+  language = 'he', // Default language is Hebrew
+  onUpdate,
+  onShowToast
 }) => {
   const { t } = useTranslation();
   const [showNextSail, setShowNextSail] = useState(false);
-  const [showToast, setShowToast] = useState(false);
-  const [toastMessage, setToastMessage] = useState('');
+  // const [showToast, setShowToast] = useState(false);
+  // const [toastMessage, setToastMessage] = useState('');
   const [atSea, setAtSea] = useState(isAtSea);
-  const statusClass = atSea ? 'at-sea' : 'waiting';
+  const statusClass = isAtSea ? 'at-sea' : 'waiting';
 
-  const handleToggleStatus = (newStatus: boolean) => {
-    setAtSea(newStatus);
-    const msg = newStatus ? t('SkipperDashboard.statusUpdatedDeparted') : t('SkipperDashboard.statusUpdatedReturned');
-    setToastMessage(msg);
-    setShowToast(true);
+  const [nextSailState, setNextSailState] = useState<NextSail | null>(nextSail);
+
+  const handleToggleStatus = async (newStatus: boolean) => {
+    try {
+      const statusText = newStatus ? 'started' : 'ended';
+      const response = await updateStatus(sailId, statusText); // response מכיל את ה-sail ואת next_sail
+
+      if (response.success) {
+        const message = newStatus
+          ? t('SkipperDashboard.statusUpdatedDeparted') // "הסירה יצאה"
+          : t('SkipperDashboard.statusUpdatedReturned'); // "הסירה חזרה"
+        onShowToast(message);
+        onUpdate(response,newStatus); // *** העבר את כל אובייקט התגובה לפונקציית האב ***
+      } else {
+        onShowToast(t('SkipperDashboard.statusUpdateFailed'));
+      }
+    } catch (err: any) {
+      onShowToast(err?.response?.data?.error || 'Error updating status');
+    }
   };
+
   return (
     <div className={`boat-card ${statusClass}`}>
       <BoatHeader
         boatName={boatName}
         gateNumber={gateNumber}
-        isAtSea={atSea}
+        isAtSea={isAtSea} // <-- שלב 3: השתמש ב-prop כאן
         requiresEscort={requiresEscort}
         language={language}
       />
@@ -88,18 +110,18 @@ const BoatCard: React.FC<BoatCardProps> = ({
 
       />
       <BoatStatus
-        isAtSea={atSea}
+        isAtSea={isAtSea} // <-- שלב 3: השתמש ב-prop כאן
         onToggleStatus={handleToggleStatus}
-        showToast={showToast}
-        toastMessage={toastMessage}
-        onToastClose={() => setShowToast(false)}
+        // showToast={showToast}
+        // toastMessage={toastMessage}
+        // onToastClose={() => setShowToast(false)}
         language={language}
 
       />
       <NextSailToggle
         show={showNextSail}
         onToggle={() => setShowNextSail(prev => !prev)}
-        nextSail={nextSail}
+        nextSail={nextSailState}
         language={language}
       />
     </div>

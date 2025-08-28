@@ -1,10 +1,12 @@
-import React from 'react';
-import './SkipperDashboard.css';
+import React, { useEffect, useState, useCallback } from 'react';
 import BoatCard from './BoatCard';
 import NoSailCard from './NoSailCard';
 import { useTranslation } from 'react-i18next';
 import { fetchCurrentSails, Sail } from '../../services/sailApi';
 import { fetchNextSailsForToday } from '../../services/nextSailApi';
+import Toast from './Toast';
+import './SkipperDashboard.css';
+import { fetchNextSailsForBoat } from '../../services/sailApi';
 import { usePolling } from '../../hooks/usePolling';
 import { getPollingConfig, getEnvironmentInterval } from '../../config/pollingConfig';
 import RefreshStatusBar from '../RefreshStatusBar';
@@ -30,80 +32,118 @@ type SkipperDashboardData = {
 const SkipperDashboard: React.FC = () => {
   const { t } = useTranslation();
 
-  // פונקציית עזר לבדיקת אובייקט ריק
+  const [currentSails, setCurrentSails] = useState<CurrentSail[]>([]);
+  const [nextSails, setNextSails] = useState<NextSailResponse[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const isEmptyObject = (obj: any) =>
     obj && typeof obj === 'object' && Object.keys(obj).length === 0;
 
-  // Combined fetch function for polling
-  const fetchSkipperData = async (): Promise<SkipperDashboardData> => {
-    const [current, next] = await Promise.all([
-      fetchCurrentSails(),
-      fetchNextSailsForToday(),
-    ]);
-    return {
-      currentSails: current,
-      nextSails: next
-    };
-  };
+  const [toastInfo, setToastInfo] = useState<{ message: string; visible: boolean }>({
+    message: '',
+    visible: false,
+  });
+  const showToast = useCallback((message: string) => {
+    setToastInfo({ message, visible: true });
+  }, []);
 
-  // Use polling hook for real-time updates
-  const pollingConfig = getPollingConfig('SKIPPER_DASHBOARD');
-  const { 
-    data, 
-    isLoading: loading, 
-    error, 
-    refresh, 
-    lastUpdated, 
-    isPaused 
-  } = usePolling<SkipperDashboardData>(
-    fetchSkipperData,
-    {
-      ...pollingConfig,
-      interval: getEnvironmentInterval(pollingConfig.interval)
+  // עדכון סטטוס של הפלגה
+  const updateSingleBoat = useCallback((boatId: number, responseFromUpdate: any, actionIsDepart: boolean) => {
+    //קבלה מהשרת אובייקט עם סטטוס מעודכן
+    const updatedSail = responseFromUpdate.sail;
+    if (updatedSail && updatedSail.id && !updatedSail.sail_id) {
+      updatedSail.sail_id = updatedSail.id;
     }
-  );
 
-  // Extract data for easier access
-  const currentSails = data?.currentSails || [];
-  const nextSails = data?.nextSails || [];
+    if (actionIsDepart) {
+      // תרחיש 1: הסירה יצאה לים (actionIsDepart is true) 
+      setCurrentSails(prevSails =>
+        prevSails.map(current => {
+          if (current.boat_id === boatId) {
+            return { ...current, sail: updatedSail };
+          }
+          return current;
+        })
+      );
+    } else {
+      // תרחיש 2: הסירה חזרה למרינה (actionIsDepart is false) 
+      const nextSailFromServer = responseFromUpdate.next_sail;
 
-  // Handle error state first when no data is available
-  if (error && !data) {
-    return (
-      <div className="skipper-dashboard" style={{ textAlign: 'center', padding: '50px', color: 'red' }}>
-        <h2>{error.message || t('SkipperDashboard.fetchError')}</h2>
-        <button
-          onClick={refresh}
-          style={{
-            marginTop: '20px',
-            padding: '10px 20px',
-            border: '1px solid #ddd',
-            borderRadius: '4px',
-            background: 'white',
-            cursor: 'pointer'
-          }}
-        >
-          {t('autoRefresh.retrying')}
-        </button>
-      </div>
-    );
-  }
+      setCurrentSails(prevSails =>
+        prevSails.map(current => {
+          if (current.boat_id === boatId) {
+            if (nextSailFromServer) {
+              // אם ה-ID של ההפלגה הבאה נקרא 'id', נשנה את שמו ל'sail_id'
+              if (nextSailFromServer.id && !nextSailFromServer.sail_id) {
+                nextSailFromServer.sail_id = nextSailFromServer.id;
+              }
+              // החלפת ההפלגה שהסתיימה בהפלגה הבאה בתור
+              return { ...current, sail: nextSailFromServer };
+            }
+            // אם אין הפלגה הבאה, נחזיר אובייקט ריק.
+            return { ...current, sail: {} };
+          }
+          return current;
+        })
+      );
+    }
 
-  // Show loading only for initial fetch when no data exists yet
-  if (loading && !data) {
-    return (
-      <div className="skipper-dashboard" style={{ textAlign: 'center', padding: '50px' }}>
-        <h2>{t('SkipperDashboard.loading')}</h2>
-      </div>
-    );
-  }
+    // הלוגיקה של עדכון nextSails (מערך ההפלגות העתידיות)
+    if (updatedSail) {  
+      setNextSails(prevNextSails =>
+        prevNextSails.map(boatSails => {
+          if (boatSails.boat_id === boatId) {
+            const updatedUpcoming = boatSails.upcoming_sails.filter(
+              s => s.sail_id !== updatedSail.sail_id
+            );
+            return { ...boatSails, upcoming_sails: updatedUpcoming };
+          }
+          return boatSails;
+        })
+      );
+    }
+  }, []); 
 
+  const refreshData = useCallback(async () => {
+    try {
+      setLoading(true); 
+      const [current, next] = await Promise.all([
+        fetchCurrentSails(),
+        fetchNextSailsForToday(),
+      ]);
+      setCurrentSails(current);
+      setNextSails(next);
+      setError(null); // נקה שגיאות קודמות
+    } catch (e) {
+      setError(t('SkipperDashboard.fetchError'));
+    } finally {
+      setLoading(false);
+    }
+  }, [t]);
+  useEffect(() => {
+    refreshData();
+  }, [refreshData]); 
+  if (loading) return <div>{t('SkipperDashboard.loading')}</div>;
+  if (error) return <div>{error}</div>;
+ 
   // בונים מפה מה-nextSails לפי boat_id, כדי לחלץ את ההפלגה הבאה בקלות
   const nextSailMap = new Map<number, Sail>();
+
   nextSails.forEach(boatNextSail => {
     if (boatNextSail.upcoming_sails.length > 0) {
-      // כאן כדאי לוודא שלוקחים את ההפלגה הבאה האמיתית, ולא רק הראשונה
-      const upcoming = boatNextSail.upcoming_sails.find(s => s.status === 'pending' || s.status === 'delayed');
+      const currentSail = currentSails.find(cs => cs.boat_id === boatNextSail.boat_id)?.sail;
+      const currentSailId = currentSail && 'sail_id' in currentSail ? currentSail.sail_id : undefined;
+
+      // מסננים שיוטים שהסטטוס שלהם הוא לא 'completed' וגם לא השיוט הנוכחי
+      const upcomingSailsFiltered = boatNextSail.upcoming_sails.filter(s =>
+        s.status !== 'completed' && s.sail_id !== currentSailId
+      );
+
+      // בוחרים את השיוט הבא שסטטוסו pending או delayed
+      const upcoming = upcomingSailsFiltered.find(s =>
+        s.status === 'pending' || s.status === 'delayed'
+      );
+
       if (upcoming) {
         nextSailMap.set(boatNextSail.boat_id, upcoming);
       }
@@ -111,64 +151,39 @@ const SkipperDashboard: React.FC = () => {
   });
 
 
-  // Check if we have any data to display
-  if (currentSails.length === 0) {
-    return (
-      <div className="skipper-dashboard">
-        <h1 className="dashboard-title">{t('SkipperDashboard.title', 'Skipper Dashboard')}</h1>
-        
-        {/* Always show status bar */}
-        <RefreshStatusBar
-          isLoading={loading}
-          isPaused={isPaused}
-          lastUpdated={lastUpdated}
-          onRefresh={refresh}
-        />
-        
-        <div style={{ textAlign: 'center', padding: '50px' }}>
-          <h2>{t('SkipperDashboard.noSail')}</h2>
-          <p>{t('SkipperDashboard.noSail')}</p>
-        </div>
-      </div>
-    );
-  }
-
   return (
     <div className="skipper-dashboard">
-      <h1 className="dashboard-title">{t('SkipperDashboard.title', 'Skipper Dashboard')}</h1>
-      
-      {/* Real-time status bar */}
-      <RefreshStatusBar
-        isLoading={loading}
-        isPaused={isPaused}
-        lastUpdated={lastUpdated}
-        onRefresh={refresh}
-      />
-      
+      {toastInfo.visible && (
+        <Toast
+          message={toastInfo.message}
+          onClose={() => setToastInfo({ message: '', visible: false })}
+        />
+      )}
+
+ 
       {currentSails.map(({ boat_id, boat_name, sail }) => {
-        
-        // **הלוגיקה המרכזית**
-        // אם אובייקט ה-sail ריק, זה אומר שאין לסירה הפלגה פעילה/ממתינה היום
         if (isEmptyObject(sail)) {
           return (
             <NoSailCard
               key={`nosail-${boat_id}`}
               boatName={boat_name}
-              gateNumber={boat_id} // 'gateNumber' הוא למעשה boat_id
+              gateNumber={boat_id}
             />
           );
         }
 
-        // אם הגענו לכאן, יש אובייקט sail תקין
-        const typedSail = sail as Sail; // Type assertion for easier access
+        const typedSail = sail as Sail; 
         const nextSail = nextSailMap.get(boat_id);
-
+        console.log('Creating BoatCard for boat', boat_name, 'with sailId:', typedSail.sail_id);
         return (
           <BoatCard
-            key={typedSail.sail_id}
+            onUpdate={(response, status) => updateSingleBoat(boat_id, response, status)}
+            onShowToast={showToast}
+            key={typedSail.sail_id || `boat-${boat_id}`}
             boatName={boat_name}
             gateNumber={boat_id}
-            isAtSea={typedSail.status === 'in_progress'} // הגדרה דינמית
+            isAtSea={typedSail.status === 'in_progress'}
+            sailId={typedSail.sail_id}
             requiresEscort={!!typedSail.requires_orca_escort}
             departureTime={typedSail.planned_start_time}
             activityType={typedSail.activity_name}
