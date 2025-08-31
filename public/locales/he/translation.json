@@ -212,7 +212,9 @@
     "availableSpots": "מקומות פנויים",
     "fromTotalActivities": "מתוך {{count}} פעילויות",
     "currentOccupancy": "תפוסה נוכחית",
-    "maxCapacity": "קיבולת מירבית של השיוט"
+    "maxCapacity": "קיבולת מירבית של השיוט",
+    "sail": "שייט",
+    "activity": "פעילות"
   },
   "shipmentOrders": {
     "pageTitle": "פרטי ההזמנות לשייט זה",

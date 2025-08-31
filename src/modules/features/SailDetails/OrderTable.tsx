@@ -2,29 +2,14 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import OrderRow from './OrderRow';
 import { HiOutlineExternalLink } from 'react-icons/hi';
+import { Booking } from './types';
 import './OrderTable.css';
 
-interface Order {
-  orderNumber: number;
-  customerName: string;
-  phone: string | null;
-  passengersSail: number;
-  passengersActivity: number;
-  orderDate: string | null; 
-  finalPrice: number;    
-  currency: string;
-  paymentType: 'credit' | 'cash' | 'transfer' | 'bit';
-  commentsKey: 'none' | 'payment_due' | 'large_group' | 'equipment_only';
+interface OrderTableProps {
+  bookings: Booking[];
 }
 
-const MOCK_ORDERS: Order[] = [
-  { orderNumber: 501, customerName: 'דני כהן', phone: '050-1234567', passengersSail: 4, passengersActivity: 3, orderDate: '2025-07-10', finalPrice: 450, currency: 'ש"ח', paymentType: 'credit', commentsKey: 'none' },
-  { orderNumber: 502, customerName: 'שרה לוי', phone: '052-9876543', passengersSail: 2, passengersActivity: 2, orderDate: '2025-07-11', finalPrice: 300, currency: 'ש"ח', paymentType: 'cash', commentsKey: 'payment_due' },
-  { orderNumber: 503, customerName: 'אלי מזרחי', phone: '054-1112233', passengersSail: 8, passengersActivity: 0, orderDate: '2025-07-12', finalPrice: 800, currency: 'ש"ח', paymentType: 'transfer', commentsKey: 'large_group' },
-  { orderNumber: 504, customerName: '', phone: null, passengersSail: -1, passengersActivity: 0, orderDate: null, finalPrice: -100, currency: 'ש"ח', paymentType: 'bit', commentsKey: 'equipment_only' },
-];
-
-const OrderDetailsTable: React.FC = () => {
+const OrderDetailsTable: React.FC<OrderTableProps> = ({ bookings }) => {
   const { t } = useTranslation();
 
   return (
@@ -45,7 +30,6 @@ const OrderDetailsTable: React.FC = () => {
               <th>{t('shipmentOrders.phone')}</th>
               <th>{t('shipmentOrders.passengersSail')}</th>
               <th>{t('shipmentOrders.passengersActivity')}</th>
-              <th>{t('shipmentOrders.orderDate')}</th>
               <th>{t('shipmentOrders.finalPrice')}</th>
               <th>{t('shipmentOrders.paymentType')}</th>
               <th>{t('shipmentOrders.comments')}</th>
@@ -53,9 +37,20 @@ const OrderDetailsTable: React.FC = () => {
             </tr>
           </thead>
           <tbody className="table-body">
-            {MOCK_ORDERS.map((order) => (
-              <OrderRow key={order.orderNumber} order={order} />
-            ))}
+             {bookings && bookings.length > 0 ? (
+              bookings.map((booking) => (
+                <OrderRow
+                  key={booking.booking_id}
+                  order={booking} 
+                />
+              ))
+            ) : (
+              <tr>
+                <td colSpan={9} className="text-center">
+                  {t('shipmentOrders.noBookingsFound', 'לא נמצאו הזמנות עבור שייט זה.')}
+                </td>
+              </tr>
+            )}
           </tbody>
         </table>
       </div>
