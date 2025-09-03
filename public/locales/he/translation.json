@@ -270,13 +270,37 @@
       },
       "errors": {
         "metadata": "שגיאה בטעינת נתונים מהשרת",
-        "login": "שגיאה בהתחברות"
+        "login": "שגיאה בהתחברות",
+        "email_not_found": "מייל לא קיים",
+        "password_incorrect": "הסיסמא שגויה",
+        "user_type_mismatch": "סוג המשתמש לא תואם",
+        "server_error": "שגיאה בשרת"
       },
       "success": {
         "login": "התחברות הצליחה!"
       },
       "info": {
         "forgot_soon": "פונקציית שכחת סיסמה תמומש בקרוב"
+      }
+    },
+    "forgot_password": {
+      "title": "איפוס סיסמה",
+      "description": "הזן את כתובת המייל שלך ונשלח לך סיסמה זמנית חדשה",
+      "form": {
+        "email_placeholder": "כתובת מייל",
+        "send": "שלח",
+        "cancel": "ביטול",
+        "sending": "שולח..."
+      },
+      "validation": {
+        "email_required": "כתובת מייל נדרשת",
+        "email_invalid": "כתובת מייל לא תקינה"
+      },
+      "success": {
+        "email_sent": "סיסמה זמנית נשלחה למייל שלך. בדוק את תיבת הדואר שלך."
+      },
+      "errors": {
+        "default": "שגיאה בשליחת המייל. נסה שוב מאוחר יותר."
       }
     },
     "register": {
@@ -334,7 +358,8 @@
     "hello": "שלום",
     "logout": "התנתקות",
     "login": "התחברות למערכת",
-    "register": "הרשמה למערכת"
+    "register": "הרשמה למערכת",
+    "editProfile": "עריכת פרופיל"
   },
   "langMenu": {
     "hebrew": "עברית",
@@ -355,5 +380,61 @@
     "refreshError": "שגיאה ברענון נתונים",
     "retrying": "מנסה שוב...",
     "statusBarLabel": "סטטוס רענון אוטומטי"
+  },
+  "profile": {
+    "title": "פרופיל משתמש",
+    "user_info": {
+      "title": "פרטי משתמש",
+      "name": "שם מלא",
+      "email": "כתובת מייל",
+      "phone": "טלפון",
+      "role": "תפקיד",
+      "manager": "מנהל",
+      "skipper": "סקיפר",
+      "edit": "ערוך",
+      "save": "שמור",
+      "cancel": "ביטול",
+      "saving": "שומר...",
+      "no_phone": "לא הוזן טלפון",
+      "phone_placeholder": "הזן מספר טלפון"
+    },
+    "user_details": {
+      "validation": {
+        "name_required": "שם מלא נדרש",
+        "name_short": "השם קצר מדי",
+        "phone_required": "מספר טלפון נדרש",
+        "phone_invalid": "מספר טלפון לא תקין"
+      },
+      "success": {
+        "updated": "פרטי המשתמש עודכנו בהצלחה!"
+      },
+      "errors": {
+        "update_failed": "שגיאה בעדכון פרטי המשתמש. נסה שוב מאוחר יותר."
+      }
+    },
+    "password": {
+      "title": "שינוי סיסמה",
+      "description": "כדי לשנות את הסיסמה שלך, הזן את הסיסמה הנוכחית ואת הסיסמה החדשה",
+      "form": {
+        "current": "סיסמה נוכחית",
+        "new": "סיסמה חדשה",
+        "confirm": "אימות סיסמה חדשה",
+        "change": "שנה סיסמה",
+        "changing": "משנה..."
+      },
+      "validation": {
+        "current_required": "סיסמה נוכחית נדרשת",
+        "new_required": "סיסמה חדשה נדרשת",
+        "new_short": "הסיסמה קצרה מדי (לפחות 6 תווים)",
+        "confirm_required": "אימות סיסמה נדרש",
+        "confirm_match": "סיסמאות אינן תואמות"
+      },
+      "success": {
+        "changed": "הסיסמה שונתה בהצלחה!"
+      },
+      "errors": {
+        "change_failed": "שגיאה בשינוי הסיסמה. נסה שוב מאוחר יותר."
+      }
+    }
   }
 }

@@ -523,6 +523,26 @@
         "forgot_soon": "Forgot password feature coming soon"
       }
     },
+    "forgot_password": {
+      "title": "Reset Password",
+      "description": "Enter your email address and we'll send you a new temporary password",
+      "form": {
+        "email_placeholder": "Email address",
+        "send": "Send",
+        "cancel": "Cancel",
+        "sending": "Sending..."
+      },
+      "validation": {
+        "email_required": "Email address is required",
+        "email_invalid": "Invalid email address"
+      },
+      "success": {
+        "email_sent": "A temporary password has been sent to your email. Please check your inbox."
+      },
+      "errors": {
+        "default": "Error sending email. Please try again later."
+      }
+    },
     "register": {
       "title": "Register for the Sailing System",
       "form": {
@@ -578,7 +598,8 @@
     "hello": "Hello",
     "logout": "Logout",
     "login": "Login to System",
-    "register": "Register to System"
+    "register": "Register to System",
+    "editProfile": "Edit Profile"
   },
   "langMenu": {
     "hebrew": "Hebrew",
@@ -599,5 +620,40 @@
     "refreshError": "Error refreshing data",
     "retrying": "Retrying...",
     "statusBarLabel": "Auto-refresh status"
+  },
+  "profile": {
+    "title": "User Profile",
+    "user_info": {
+      "title": "User Information",
+      "name": "Full Name",
+      "email": "Email Address",
+      "role": "Role",
+      "manager": "Manager",
+      "skipper": "Skipper"
+    },
+    "password": {
+      "title": "Change Password",
+      "description": "To change your password, enter your current password and new password",
+      "form": {
+        "current": "Current Password",
+        "new": "New Password",
+        "confirm": "Confirm New Password",
+        "change": "Change Password",
+        "changing": "Changing..."
+      },
+      "validation": {
+        "current_required": "Current password is required",
+        "new_required": "New password is required",
+        "new_short": "Password too short (minimum 6 characters)",
+        "confirm_required": "Password confirmation is required",
+        "confirm_match": "Passwords do not match"
+      },
+      "success": {
+        "changed": "Password changed successfully!"
+      },
+      "errors": {
+        "change_failed": "Error changing password. Please try again later."
+      }
+    }
   }
 }

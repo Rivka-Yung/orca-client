@@ -9,6 +9,8 @@ interface RefreshStatusBarProps {
   onRefresh: () => void;
   className?: string;
   style?: React.CSSProperties;
+  variant?: 'default' | 'minimal';
+  compact?: boolean;
 }
 
 const RefreshStatusBar: React.FC<RefreshStatusBarProps> = ({
@@ -17,14 +19,34 @@ const RefreshStatusBar: React.FC<RefreshStatusBarProps> = ({
   lastUpdated,
   onRefresh,
   className = '',
-  style = {}
+  style = {},
+  variant = 'default',
+  compact = false
 }) => {
   const { t } = useTranslation();
 
+  const PauseIcon = () => (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/>
+    </svg>
+  );
+
+  const RefreshIcon = ({ spinning = false }: { spinning?: boolean }) => (
+    <svg 
+      width="14" 
+      height="14" 
+      viewBox="0 0 24 24" 
+      fill="currentColor"
+      className={spinning ? 'refresh-icon--spinning' : ''}
+    >
+      <path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/>
+    </svg>
+  );
+
   const getStatusIcon = () => {
-    if (isPaused) return '⏸️';
-    if (isLoading) return '🔄';
-    return '🔄';
+    if (isPaused) return <PauseIcon />;
+    if (isLoading) return <RefreshIcon spinning />;
+    return <RefreshIcon />;
   };
 
   const getStatusText = () => {
@@ -34,7 +56,7 @@ const RefreshStatusBar: React.FC<RefreshStatusBarProps> = ({
   };
 
   const getButtonIcon = () => {
-    return isLoading ? '🔄' : '🔄';
+    return <RefreshIcon spinning={isLoading} />;
   };
 
   const getButtonText = () => {
@@ -43,9 +65,17 @@ const RefreshStatusBar: React.FC<RefreshStatusBarProps> = ({
       : t('autoRefresh.manualRefresh');
   };
 
+  const getClassNames = () => {
+    const classes = ['refresh-status-bar'];
+    if (variant === 'minimal') classes.push('refresh-status-bar--minimal');
+    if (compact) classes.push('refresh-status-bar--compact');
+    if (className) classes.push(className);
+    return classes.join(' ');
+  };
+
   return (
     <div 
-      className={`refresh-status-bar ${className}`}
+      className={getClassNames()}
       style={style}
       role="region"
       aria-label={t('autoRefresh.statusBarLabel', 'Auto-refresh status')}
@@ -59,7 +89,7 @@ const RefreshStatusBar: React.FC<RefreshStatusBarProps> = ({
             {getStatusText()}
           </span>
         </div>
-        {lastUpdated && (
+        {lastUpdated && variant !== 'minimal' && (
           <span className="refresh-last-updated">
             <span className="refresh-last-updated-label">
               {t('autoRefresh.lastUpdated')}:
@@ -80,9 +110,11 @@ const RefreshStatusBar: React.FC<RefreshStatusBarProps> = ({
         <span className="refresh-button-icon" aria-hidden="true">
           {getButtonIcon()}
         </span>
-        <span className="refresh-button-text">
-          {getButtonText()}
-        </span>
+        {variant !== 'minimal' && (
+          <span className="refresh-button-text">
+            {getButtonText()}
+          </span>
+        )}
       </button>
     </div>
   );

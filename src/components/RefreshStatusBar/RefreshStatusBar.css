@@ -2,48 +2,47 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 10px;
-  margin-bottom: 20px;
-  background-color: #f8f9fa;
-  border-radius: 8px;
-  font-size: 14px;
+  padding: 8px 12px;
+  margin-bottom: 16px;
+  background-color: transparent;
+  border-radius: 4px;
+  font-size: 13px;
   color: #666;
-  border: 1px solid #e9ecef;
-  transition: background-color 0.2s ease;
+  border: 1px solid #ddd;
 }
 
 .refresh-status-info {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 16px;
   flex: 1;
 }
 
 .refresh-status-main {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .refresh-status-icon {
-  font-size: 16px;
-  display: inline-block;
-  min-width: 20px;
-  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  min-width: 16px;
+  color: #666;
 }
 
 .refresh-status-text {
-  font-weight: 500;
-  color: #495057;
-  font-size: 14px;
+  font-weight: 400;
+  color: #555;
+  font-size: 13px;
 }
 
 .refresh-last-updated {
   display: flex;
   align-items: center;
-  gap: 6px;
-  color: #6c757d;
-  font-size: 13px;
+  gap: 4px;
+  color: #777;
+  font-size: 12px;
 }
 
 .refresh-last-updated-label {
@@ -52,36 +51,35 @@
 
 .refresh-last-updated-time {
   font-weight: 500;
-  color: #495057;
+  color: #555;
 }
 
 .refresh-button {
-  padding: 10px 18px;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  background: white;
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  background: #fafafa;
   cursor: pointer;
-  font-size: 13px;
-  color: #495057;
-  transition: all 0.2s ease;
-  min-width: 150px;
+  font-size: 12px;
+  color: #555;
+  min-width: 80px;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  gap: 6px;
 }
 
 .refresh-button-icon {
-  font-size: 14px;
-  transition: transform 0.2s ease;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
 }
 
 .refresh-button-text {
-  font-weight: 500;
+  font-weight: 400;
 }
 
-.refresh-button--loading .refresh-button-icon {
+.refresh-icon--spinning {
   animation: spin 1s linear infinite;
 }
 
@@ -91,37 +89,68 @@
 }
 
 .refresh-button:hover:not(:disabled) {
-  background-color: #f8f9fa;
-  border-color: #adb5bd;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-  transform: translateY(-1px);
+  background-color: #f0f0f0;
+  border-color: #bbb;
 }
 
 .refresh-button:active:not(:disabled) {
-  background-color: #e9ecef;
-  transform: translateY(0);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  background-color: #e6e6e6;
 }
 
 .refresh-button:focus {
-  outline: 2px solid #007bff;
-  outline-offset: 2px;
+  outline: 1px solid #999;
+  outline-offset: 1px;
 }
 
 .refresh-button--loading,
 .refresh-button:disabled {
   background: #f5f5f5;
   cursor: not-allowed;
-  color: #6c757d;
-  border-color: #e9ecef;
-  box-shadow: none;
+  color: #999;
+  border-color: #ddd;
 }
 
 .refresh-button--loading:hover {
   background: #f5f5f5;
-  border-color: #e9ecef;
-  transform: none;
-  box-shadow: none;
+  border-color: #ddd;
+}
+
+/* Variant: Minimal */
+.refresh-status-bar--minimal {
+  padding: 6px 8px;
+  margin-bottom: 8px;
+  border: 1px solid #eee;
+}
+
+.refresh-status-bar--minimal .refresh-status-info {
+  gap: 8px;
+}
+
+.refresh-status-bar--minimal .refresh-button {
+  padding: 4px 6px;
+  min-width: 32px;
+  border-radius: 2px;
+}
+
+/* Variant: Compact */
+.refresh-status-bar--compact {
+  padding: 4px 8px;
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+
+.refresh-status-bar--compact .refresh-status-info {
+  gap: 12px;
+}
+
+.refresh-status-bar--compact .refresh-status-main {
+  gap: 4px;
+}
+
+.refresh-status-bar--compact .refresh-button {
+  padding: 4px 8px;
+  font-size: 11px;
+  min-width: 60px;
 }
 
 /* RTL Support for Hebrew/Arabic */
@@ -145,20 +174,31 @@
 @media (max-width: 768px) {
   .refresh-status-bar {
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
     align-items: stretch;
   }
   
   .refresh-status-info {
     justify-content: space-between;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
     align-items: center;
   }
   
   .refresh-button {
     align-self: center;
-    min-width: 120px;
+    min-width: 100px;
+  }
+  
+  .refresh-status-bar--minimal,
+  .refresh-status-bar--compact {
+    flex-direction: row;
+    align-items: center;
+  }
+  
+  .refresh-status-bar--minimal .refresh-status-info,
+  .refresh-status-bar--compact .refresh-status-info {
+    flex-direction: row;
   }
 }
 

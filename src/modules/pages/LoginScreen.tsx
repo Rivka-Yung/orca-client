@@ -4,9 +4,11 @@ import "./Login.css";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
+import { FaShip } from "react-icons/fa";
 import { useTranslation } from "react-i18next";
 import { setUser } from "../../store/slices/userSlice";
 import { useAppDispatch, useAppSelector } from "../../store/reduxHooks";
+import ForgotPasswordModal from "../../components/ForgotPasswordModal/ForgotPasswordModal";
 
 // Define the types
 interface LoginFormData {
@@ -42,6 +44,7 @@ const Login: React.FC = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [selectedUserType, setSelectedUserType] = useState<number | null>(null);
   const [showPassword, setShowPassword] = useState(false);
+  const [showForgotPasswordModal, setShowForgotPasswordModal] = useState(false);
 
   const user = useAppSelector((state) => state.user);
   useEffect(() => {
@@ -138,8 +141,22 @@ const Login: React.FC = () => {
 
       const data = await response.json();
 
-      if (!response.ok)
-        throw new Error(data.message || t("auth.login.errors.login"));
+      if (!response.ok) {
+        // Map server error messages to translation keys
+        let errorKey = "auth.login.errors.login"; // default error
+        
+        if (data.message === "מייל לא קיים") {
+          errorKey = "auth.login.errors.email_not_found";
+        } else if (data.message === "הסיסמא שגויה") {
+          errorKey = "auth.login.errors.password_incorrect";
+        } else if (data.message === "סוג המשתמש לא תואם") {
+          errorKey = "auth.login.errors.user_type_mismatch";
+        } else if (response.status === 500) {
+          errorKey = "auth.login.errors.server_error";
+        }
+        
+        throw new Error(t(errorKey));
+      }
 
       toast.success(t("auth.login.success.login"), {
         position: "top-center",
@@ -164,7 +181,7 @@ const Login: React.FC = () => {
       }, 3000);
     } catch (error) {
       toast.error(
-        error instanceof Error ? t("auth.login.errors.login") : t("auth.login.errors.login"),
+        error instanceof Error ? error.message : t("auth.login.errors.login"),
         { position: "top-center", autoClose: 3000, rtl: true }
       );
     } finally {
@@ -173,11 +190,11 @@ const Login: React.FC = () => {
   };
 
   const handleForgotPassword = () => {
-    toast.info(t("auth.login.info.forgot_soon"), {
-      position: "top-center",
-      autoClose: 3000,
-      rtl: true,
-    });
+    setShowForgotPasswordModal(true);
+  };
+
+  const handleCloseForgotPasswordModal = () => {
+    setShowForgotPasswordModal(false);
   };
 
   const handleRegisterClick = () => {
@@ -189,7 +206,7 @@ const Login: React.FC = () => {
       <ToastContainer />
       <div className="login-card">
         <div className="logo-circle">
-          <span>⛵</span>
+          ⛵
         </div>
         <h1 className="login-title">{t("auth.login.title")}</h1>
 
@@ -256,21 +273,21 @@ const Login: React.FC = () => {
           </div>
 
           <div className="submit-section">
-            {isLoading ? (
-              <div className="loading-spinner">
-                {t("auth.login.form.loading")}
-              </div>
-            ) : (
-              <button
-                type="submit"
-                className="submit-btn"
-                disabled={
-                  !formData.email || !formData.password || !formData.userType
-                }
-              >
-                {t("auth.login.form.login")}
-              </button>
-            )}
+            <button
+              type="submit"
+              className="submit-btn"
+              disabled={
+                isLoading || !formData.email || !formData.password || !formData.userType
+              }
+            >
+              {isLoading ? (
+                <span className="loading-spinner">
+                  {t("auth.login.form.loading")}
+                </span>
+              ) : (
+                t("auth.login.form.login")
+              )}
+            </button>
           </div>
 
           <div className="additional-links">
@@ -295,6 +312,11 @@ const Login: React.FC = () => {
           </div>
         </form>
       </div>
+      
+      <ForgotPasswordModal
+        isOpen={showForgotPasswordModal}
+        onClose={handleCloseForgotPasswordModal}
+      />
     </div>
   );
 };
