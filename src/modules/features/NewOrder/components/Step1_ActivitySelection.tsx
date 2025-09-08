@@ -1,5 +1,3 @@
-// src/modules/features/NewOrder/components/Step1_ActivitySelection.tsx 
-
 import React, { useState, useMemo, useEffect } from 'react';
 import { useForm, SubmitHandler } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -8,6 +6,7 @@ import Input from '@components/ui/Input';
 import Dropdown from '@components/ui/Dropdown';
 import Button from '@components/ui/Button';
 import CruiseResultCard from './CruiseResultCard';
+import CreateNewCruiseModal from './CreateNewCruiseModal'; 
 import './Step1_ActivitySelection.css';
 
 import { useAppDispatch, useAppSelector } from '../../../../store/reduxHooks';
@@ -21,7 +20,8 @@ import {
     IFormInputStep1,
     CheckAvailabilityParams,
     AvailableSailResponse,
-    CruiseSelectionData
+    CruiseSelectionData, 
+    NewCruiseDetails
 } from '../types';
 
 const Step1_ActivitySelection: React.FC = () => {
@@ -41,31 +41,32 @@ const Step1_ActivitySelection: React.FC = () => {
     const [message, setMessage] = useState<string>('');
     const [displayableCruises, setDisplayableCruises] = useState<CruiseData[]>([]);
     const [selectedCruise, setSelectedCruise] = useState<CruiseData | null>(null);
-
-    // useEffect(() => {
-    //     setMessage(t('step1_activitySelection.placeholderMessage'));
-    // }, [t]);
-
+    const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
 
     useEffect(() => {
-       
+        
         if (step1Data.searchResults) {
             setDisplayableCruises(step1Data.searchResults);
+        }
 
-            if (cruiseSelection) {
+        if (cruiseSelection) {
+            if (cruiseSelection.selectionType === 'EXISTING_CRUISE' && step1Data.searchResults) {
                 const previouslySelected = step1Data.searchResults.find(
                     c => c.cruiseId === cruiseSelection.cruiseId
                 );
                 if (previouslySelected) {
                     setSelectedCruise(previouslySelected);
                 }
+            } else if (cruiseSelection.selectionType === 'NEW_CRUISE') {
+                setMessage(t('step1_activitySelection.newCruiseSelected', {
+                    date: cruiseSelection.details.sailDate,
+                    time: cruiseSelection.details.plannedStartTime
+                }));
             }
-        } else {
-        
+        } else if (!step1Data.searchResults) {
             setMessage(t('step1_activitySelection.placeholderMessage'));
         }
-    }, []);
-
+    }, []); 
 
     const populationTypesOptions = useMemo(() => {
         if (!metadata.populationTypes) return [];
@@ -82,13 +83,28 @@ const Step1_ActivitySelection: React.FC = () => {
         dispatch(setStepCompletion({ step: 1, isComplete: true }));
 
         const selectionData: CruiseSelectionData = {
+            selectionType: 'EXISTING_CRUISE', 
             cruiseId: cruise.cruiseId,
-            activityType: cruise.activityType,
             time: cruise.time,
             date: getValues("date"),
-            participantsActivity: cruise.num_people_activity,
         };
         dispatch(setCruiseSelection(selectionData));
+    };
+
+    const handleOpenNewCruiseModal = () => {
+        setIsModalOpen(true);
+    };
+
+    const handleCreateNewCruise = (data: NewCruiseDetails) => {
+        const selectionData: CruiseSelectionData = {
+            selectionType: 'NEW_CRUISE',
+            details: data,
+        };
+        dispatch(setCruiseSelection(selectionData));
+        dispatch(setStepCompletion({ step: 1, isComplete: true }));
+        setDisplayableCruises([]);
+        setSelectedCruise(null);
+        setMessage(t('step1_activitySelection.newCruiseSelected', { date: data.sailDate, time: data.plannedStartTime }));
     };
 
     const onSubmit: SubmitHandler<IFormInputStep1> = async (data) => {
@@ -96,6 +112,7 @@ const Step1_ActivitySelection: React.FC = () => {
         setDisplayableCruises([]);
         setSelectedCruise(null);
         dispatch(setStepCompletion({ step: 1, isComplete: false }));
+        dispatch(setCruiseSelection(null));
 
         const params: CheckAvailabilityParams = {
             date: data.date,
@@ -137,6 +154,8 @@ const Step1_ActivitySelection: React.FC = () => {
             setDisplayableCruises(transformedCruises);
             if (transformedCruises.length === 0) {
                 setMessage(t('step1_activitySelection.noResultsMessage'));
+            } else {
+                setMessage(''); 
             }
 
         } catch (error) {
@@ -226,12 +245,25 @@ const Step1_ActivitySelection: React.FC = () => {
                         ))}
                     </div>
                 )}
-                {displayableCruises.length > 0 && (
+             
+                {step1Data.searchQuery && (
                     <div className="open-new-cruise-container">
-                        <Button variant="nav-secondary">{t('buttons.openNewCruise')}</Button>
+                        <Button variant="nav-secondary" onClick={handleOpenNewCruiseModal}>
+                            {t('buttons.openNewCruise')}
+                        </Button>
                     </div>
                 )}
             </div>
+
+          
+            {step1Data.searchQuery && (
+                <CreateNewCruiseModal
+                    isOpen={isModalOpen}
+                    onClose={() => setIsModalOpen(false)}
+                    onSubmit={handleCreateNewCruise}
+                    initialData={step1Data.searchQuery}
+                />
+            )}
         </div>
     );
 };

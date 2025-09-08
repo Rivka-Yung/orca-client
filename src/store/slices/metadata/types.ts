@@ -17,6 +17,7 @@ interface RawData {
     populationTypes: any[];
     permissions: any[];
     boats: any[];
+    paymentTypes:any[];
     roles: any[];
 }
 

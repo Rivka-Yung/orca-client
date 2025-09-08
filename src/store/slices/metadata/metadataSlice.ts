@@ -29,6 +29,7 @@ const initialState: MetadataState = {
         populationTypes: [],
         permissions: [],
         boats: [],
+        paymentTypes:[],
         roles: [],
     }
 
@@ -76,7 +77,7 @@ const metadataSlice = createSlice({
     },
 });
 
-export const selectMetadata = (state: { metadata: MetadataState }) => state.metadata.metadata;
+export const selectMetadata = (state: { metadata: MetadataState }) => state.metadata;
 
 export const selectData = (state: { metadata: MetadataState }) => state.metadata.data;
 

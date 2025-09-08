@@ -2,8 +2,8 @@
 
 import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit';
 import { RootState } from '../../store';
-import { CruiseSelectionData, CustomerData, PaymentData, IFormInputStep2, IFormInputStep1, CruiseData } from '@modules/features/NewOrder/types';
-
+import { CruiseSelectionData, CustomerData, PaymentData, IFormInputStep2, IFormInputStep1, CruiseData, FinalOrderPayload } from '@modules/features/NewOrder/types';
+import bookingService from '../../../services/newOrder.service';
 
 
 interface OrderState {
@@ -31,32 +31,78 @@ const initialState: OrderState = {
   error: null,
 };
 
- 
+
 export const submitOrder = createAsyncThunk(
   'order/submitOrder',
   async (_, { getState, rejectWithValue }) => {
     const state = getState() as RootState;
-    const { cruiseSelection, customerDetails, paymentDetails } = state.order;
+    const { cruiseSelection, customerDetails, paymentDetails, step1Data } = state.order;
 
-
-    if (!cruiseSelection || !customerDetails || !paymentDetails) {
+    if (!cruiseSelection || !customerDetails || !paymentDetails || !step1Data?.searchQuery) {
       return rejectWithValue('Order details are incomplete for submission.');
     }
 
-    const finalOrderPayload = {
-      cruise: cruiseSelection,
-      customer: customerDetails,
-      payment: paymentDetails,
+    const customerPayload = {
+        name: customerDetails.name,
+        phone_number: customerDetails.phone,
+        wants_whatsapp: customerDetails.whatsApp || false,
+        email: customerDetails.email || null,
+        notes: customerDetails.notes || null,
     };
+    
+    const commonData = {
+      customer: customerPayload,
+      payment: {
+          payment_type_id: paymentDetails.payment_type_id,
+          final_price: paymentDetails.final_price,
+          total: paymentDetails.total || paymentDetails.final_price
+      },
+      num_people_activity: Number(step1Data.searchQuery.num_people_activity),
+      num_people_sail: Number(step1Data.searchQuery.num_people_sail || 0),
+      is_phone_booking: customerDetails.isPhoneOrder || false,
+      up_to_16_year: false,
+    };
+
+    let finalOrderPayload: FinalOrderPayload;
+
+    if (cruiseSelection.selectionType === 'EXISTING_CRUISE') {
+      finalOrderPayload = {
+        ...commonData,
+        cruiseId: cruiseSelection.cruiseId,
+      };
+    } else { // 'NEW_CRUISE'
+     
+      finalOrderPayload = {
+        ...commonData,
+        sailDate: cruiseSelection.details.sailDate,
+        planned_start_time: cruiseSelection.details.plannedStartTime, 
+        population_type_id: cruiseSelection.details.populationTypeId, 
+        activityId: cruiseSelection.details.activityId,
+        is_private_group: cruiseSelection.details.isPrivateGroup,     
+        requires_orca_escort: cruiseSelection.details.requiresOrcaEscort, 
+      };
+    }
 
     console.log("Submitting final order with payload:", finalOrderPayload);
 
-    // מדמה קריאת API 
-    await new Promise(resolve => setTimeout(resolve, 2000));
-    return { orderId: `mock_order_${Date.now()}` };
+    try {
+      const response = await bookingService.addNewOrder(finalOrderPayload);
+      return response;
+    } catch (error: any) {
+      if (error.status === 409 && error.data?.details) {
+          const details = error.data.details;
+          const errorMessage = `Not enough seats. Activity needs ${details.requiredActivitySeats} (available: ${details.availableActivitySeats}), Boat needs ${details.requiredBoatSeats} (available: ${details.availableBoatSeats}).`;
+          return rejectWithValue(errorMessage);
+      }
+     
+      if (error.status === 400 && error.data?.errors) {
+          const zodErrors = JSON.stringify(error.data.errors);
+          return rejectWithValue(`Invalid input data: ${zodErrors}`);
+      }
+      return rejectWithValue(error.message || 'Failed to submit order');
+    }
   }
 );
-
 
 export const orderSlice = createSlice({
   name: 'order',
@@ -70,14 +116,14 @@ export const orderSlice = createSlice({
     },
 
 
-    setCruiseSelection: (state, action: PayloadAction<CruiseSelectionData>) => {
+    setCruiseSelection: (state, action: PayloadAction<CruiseSelectionData | null>) => {
       state.cruiseSelection = action.payload;
     },
     setCustomerAndPaymentDetails: (state, action: PayloadAction<IFormInputStep2>) => {
       state.customerDetails = action.payload.customer;
       state.paymentDetails = action.payload.payment;
     },
-  
+
     clearOrder: () => initialState,
   },
 

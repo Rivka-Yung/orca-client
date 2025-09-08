@@ -1,6 +1,4 @@
-// src/modules/features/NewOrder/components/Step2_CustomerDetails.tsx
-
-import React, { useState, useEffect, useImperativeHandle, forwardRef } from 'react';
+import React, { useState, useEffect, useImperativeHandle, forwardRef, useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
@@ -23,7 +21,6 @@ import { selectCustomerDetails, selectPaymentDetails, selectStep1Data, selectCru
 import { selectMetadata } from '../../../../store/slices/metadata/metadataSlice';
 import { IFormInputStep2 } from '../types';
 
-
 export interface Step2Ref {
     triggerSave: () => void;
 }
@@ -32,40 +29,56 @@ const Step2_CustomerDetails = forwardRef<Step2Ref, {}>((props, ref) => {
     const { t } = useTranslation();
     const dispatch = useAppDispatch();
 
-
     const customerDetails = useAppSelector(selectCustomerDetails);
     const paymentDetails = useAppSelector(selectPaymentDetails);
-    const step1Data = useAppSelector(selectStep1Data);
-    const metadata = useAppSelector(selectMetadata);
+
+    const { searchQuery } = useAppSelector(selectStep1Data);
     const cruiseSelection = useAppSelector(selectCruiseSelection);
-
-    console.log("metadata in step2:", metadata.activity_prices["טורנדו אקסטרים"]);
-    console.log("step1 data in step2:", step1Data.searchQuery?.num_people_activity);
-
+    const { data: rawData, metadata: processedMetadata } = useAppSelector(selectMetadata);
 
     const {
         register,
         formState: { errors, isValid },
-        watch,
         setValue,
         getValues,
     } = useForm<IFormInputStep2>({
         mode: "onChange",
         defaultValues: {
             customer: customerDetails || {},
-
             payment: paymentDetails || {
-                method: '',
-                finalAmount: 0,
+                payment_type_id: 0,
+                final_price: 0,
             }
         }
     });
 
+    const totalAmount = useMemo(() => {
+        if (!searchQuery || !cruiseSelection || !rawData?.activities || !processedMetadata?.activity_prices) {
+            return 0;
+        }
+
+        const activityId = parseInt(searchQuery.activity_id, 10);
+        const activity = rawData.activities.find(act => act.id === activityId);
+
+        if (!activity) {
+            console.error(`Activity with ID ${activityId} not found in metadata.`);
+            return 0;
+        }
+
+        const activityName = activity.name;
+        const activityPrice = processedMetadata.activity_prices[activityName] || 0;
+        const boatPriceKey = t('step2_customerDetails.columnBoat');
+        const boatPrice = processedMetadata.activity_prices[boatPriceKey] || 0;
+
+        const activityTotal = (searchQuery.num_people_activity || 0) * activityPrice;
+        const boatTotal = (searchQuery.num_people_sail || 0) * boatPrice;
+
+        return activityTotal + boatTotal;
+    }, [searchQuery, cruiseSelection, rawData, processedMetadata, t]);
 
     useEffect(() => {
         dispatch(setStepCompletion({ step: 2, isComplete: isValid }));
     }, [isValid, dispatch]);
-
 
     useImperativeHandle(ref, () => ({
         triggerSave: () => {
@@ -74,31 +87,25 @@ const Step2_CustomerDetails = forwardRef<Step2Ref, {}>((props, ref) => {
         }
     }));
 
-
-    const paymentMethods = [
-        { value: 'credit_card', label: t('enums.paymentMethods.creditCard') },
-        { value: 'cash', label: t('enums.paymentMethods.cash') },
-    ];
+    const paymentMethods = useMemo(() => {
+        if (!rawData?.paymentTypes) return []; 
+        return rawData.paymentTypes.map(pm => ({
+            value: pm.id.toString(), 
+            label: pm.name 
+        }));
+    }, [rawData]);
 
     const [isCustomerFound, setIsCustomerFound] = useState<boolean | null>(!!customerDetails?.name);
-    const [feedbackMessage, setFeedbackMessage] = useState<string>("");
     const [isPopupOpen, setIsPopupOpen] = useState(false);
 
     const handleCustomerFound = (customer: ExistingCustomer) => {
-        console.log("Existing customer found:", customer);
         setValue("customer.name", customer.name, { shouldValidate: true });
         setValue("customer.phone", customer.phone_number, { shouldValidate: true });
         setValue("customer.email", customer.email || "", { shouldValidate: true });
         setValue("customer.whatsApp", !!customer.whatsApp, { shouldValidate: true });
         setValue("customer.notes", customer.notes || "", { shouldValidate: true });
-
-
-
         setIsCustomerFound(true);
-        setFeedbackMessage(t('step2_customerDetails.feedback.customerFound'));
-        setTimeout(() => setFeedbackMessage(""), 4000);
     };
-
 
     return (
         <>
@@ -118,7 +125,6 @@ const Step2_CustomerDetails = forwardRef<Step2Ref, {}>((props, ref) => {
                             </Button>
                         </div>
 
-
                         <div className="customer-name-field">
                             <Input
                                 label={t('step2_customerDetails.labels.customerName')}
@@ -129,7 +135,6 @@ const Step2_CustomerDetails = forwardRef<Step2Ref, {}>((props, ref) => {
                                 error={errors.customer?.name?.message}
                             />
                         </div>
-                        
 
                         <div className="phone-field-wrapper">
                             <Input
@@ -139,11 +144,7 @@ const Step2_CustomerDetails = forwardRef<Step2Ref, {}>((props, ref) => {
                                 {...register("customer.phone", { required: t('common.fieldIsRequired'), pattern: { value: /^\d{10}$/, message: t('common.invalidPhoneNumber') } })}
                                 error={errors.customer?.phone?.message}
                             />
-                            {/* {feedbackMessage && <div className={`feedback-message ${isCustomerFound ? 'found' : 'not-found'}`}>{feedbackMessage}</div>} */}
                         </div>
-
-
-
 
                         <div className="email-field">
                             <Input
@@ -174,26 +175,21 @@ const Step2_CustomerDetails = forwardRef<Step2Ref, {}>((props, ref) => {
                 </div>
                 <div className='form-section-2'>
                     <h3 className="section-title">{t('step2_customerDetails.paymentTitle')}</h3>
-                    {/* זמני */}
-                    <p className="total-amount-text">{t('step2_customerDetails.totalAmount')}:  {step1Data?.searchQuery?.num_people_activity && step1Data?.searchQuery?.num_people_sail && cruiseSelection?.activityType
-                        ? step1Data.searchQuery.num_people_activity * metadata.activity_prices[cruiseSelection.activityType] + (step1Data?.searchQuery?.num_people_sail * metadata.activity_prices[`${t('step2_customerDetails.columnBoat')}`])
-                        : 0}  ₪</p>
 
+                    <p className="total-amount-text">{t('step2_customerDetails.totalAmount')}: {totalAmount} ₪</p>
 
                     <div className="payment-fields-container">
-
-
                         <div className="input-with-currency-wrapper">
                             <Input
                                 label={t('step2_customerDetails.labels.finalAmount')}
                                 type="number"
                                 isRequired={true}
-                                {...register("payment.finalAmount", {
+                                {...register("payment.final_price", {
                                     required: t('common.fieldIsRequired'),
                                     valueAsNumber: true,
                                     min: { value: 0, message: t('common.valueMustBeAtLeast', { value: 0 }) }
                                 })}
-                                error={errors.payment?.finalAmount?.message}
+                                error={errors.payment?.final_price?.message}
                             />
                             <span className="currency-symbol">₪</span>
                         </div>
@@ -202,8 +198,12 @@ const Step2_CustomerDetails = forwardRef<Step2Ref, {}>((props, ref) => {
                             label="סוג תשלום"
                             options={paymentMethods}
                             isRequired={true}
-                            {...register("payment.method", { required: t('common.fieldIsRequired') })}
-                            error={errors.payment?.method?.message}
+                            {...register("payment.payment_type_id", {
+                                required: t('common.fieldIsRequired'),
+                                valueAsNumber: true, 
+                                validate: value => value > 0 || t('common.fieldIsRequired') 
+                            })}
+                            error={errors.payment?.payment_type_id?.message}
                         />
                     </div>
                 </div>
