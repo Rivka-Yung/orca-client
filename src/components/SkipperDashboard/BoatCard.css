@@ -183,3 +183,54 @@
   text-align: center;
   font-size: 0.88rem;
 }
+
+/* ... העיצוב הקיים שלך ... */
+
+/* עיצוב כללי לתיבות אזהרה */
+.warning-box {
+  padding: 10px 15px;
+  margin: 10px 15px 0;
+  border-radius: 6px;
+  text-align: center;
+  font-weight: bold;
+}
+
+/* אזהרה על שיוט מאוחר */
+.late-warning {
+  background-color: #fff3cd; /* צהוב בהיר */
+  color: #856404; /* צהוב כהה */
+  border: 1px solid #ffeeba;
+}
+
+/* אזהרה על שיוט שהועבר */
+.transferred-warning {
+  background-color: #d4edda; /* ירוק בהיר */
+  color: #155724; /* ירוק כהה */
+  border: 1px solid #c3e6cb;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* הופך את כל הכרטיס לאדום במקרה של איחור חמור */
+.boat-card.late-sail {
+  border: 2px solid #dc3545; /* מסגרת אדומה */
+  box-shadow: 0 0 10px rgba(220, 53, 69, 0.5);
+}
+
+/* עיצוב לכפתור ההחזרה */
+.revert-button {
+  background-color: #dc3545; /* אדום */
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.2s;
+  white-space: nowrap; /* למנוע שבירת שורה */
+}
+
+.revert-button:hover {
+  background-color: #c82333; /* אדום כהה יותר */
+}

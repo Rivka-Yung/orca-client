@@ -272,7 +272,8 @@
         "glishatRuach": "ركوب الأمواج",
         "fetchError": "",
         "loading": "جاري تحميل البيانات",
-        "noSail": "لا توجد رحلات"
+        "noSail": "لا توجد رحلات",
+        "latePhoneBookingWarning":"حجز هاتفي متأخر"
     },
     "sailDetails": {
         "sailNumberHeader": "رقم الشِّياح #{{id}}",

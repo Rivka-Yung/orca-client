@@ -180,7 +180,14 @@
     "fetchError": "שגיאה בטעינת נתונים",
     "loading": "טוען...",
     "noSail": "אין שיוטים",
-    "title": "דשבורד סקיפר"
+    "title": "דשבורד סקיפר",
+    "latePhoneBookingWarning":"הזמנה טלפונית מאחר",
+    "transferredSailsButton": "שיוטים שהועברו ({{count}})",
+    "transferredSailsTitle": "רשימת שיוטים שהועברו",
+    "transferredSailInfo": "סירה: {{boatName}}, שעה: {{time}}",
+    "revertButton": "החזר שיוט",
+    "bookingsTransferredWarning":"שיוט מאחר בהמתנה",
+    "revertSailSuccess":"החזרת שיוט מאחר הצליחה"
   },
   "sailDetails": {
     "sailNumberHeader": "שיוט מספר #{{id}}",

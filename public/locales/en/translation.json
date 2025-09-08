@@ -279,7 +279,8 @@
         "glishatRuach": "glishat Ruach",
         "fetchError": "loading error",
         "loading": "Loading data",
-        "noSail": "No Sails"
+        "noSail": "No Sails",
+        "latePhoneBookingWarning":"Late Phone Booking"
     },
     "sailDetails": {
         "sailNumberHeader": "Sail Number #{{id}}",
