@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
-import './BoatCard.css'; 
+import './BoatCard.css';
 import BoatStatus from './BoatStatus';
 import BoatHeader from './BoatHeader';
 import SailInfo from './SailInfo';
 import ReservationsList from './ReservationsList';
 import NextSailToggle from './NextSailToggle';
 import { useTranslation } from 'react-i18next';
-import { updateStatus } from '../../services/statusApi';
+// שימו לב: הסרנו את הייבוא של updateStatus, הוא לא שייך לכאן יותר
 
 type Reservation = {
   name: string;
@@ -36,7 +36,8 @@ type BoatCardProps = {
   reservations: Reservation[];
   nextSail?: NextSail | null;
   language?: 'he' | 'en' | 'ar';
-  onUpdate: (response: any, isDeparting: boolean) => void;
+  // החתימה של onUpdate נכונה - מקבלת ID ומצב בוליאני
+  onUpdate: (sailId: number, isDeparting: boolean) => void;
   onShowToast: (message: string) => void;
   isLate?: boolean;
   isTransferred?: boolean;
@@ -58,34 +59,23 @@ const BoatCard: React.FC<BoatCardProps> = ({
   reservations = [],
   nextSail = null,
   language = 'he',
-  onUpdate,
-  onShowToast,
+  onUpdate, // זה מגיע מ-SkipperDashboard
+  onShowToast, // נשאר למקרה הצורך
   isLate = false,
   isTransferred = false,
   originalLateSailId,
   onRevertLateSail,
 }) => {
   const { t } = useTranslation();
-  const [showNextSail, setShowNextSail] = useState(false);
+  const [showNextSail, setShowNextSail] = React.useState(false);
   const statusClass = isAtSea ? 'at-sea' : 'waiting';
 
-  const handleToggleStatus = async (newStatusIsDeparting: boolean) => {
-    try {
-      const statusText = newStatusIsDeparting ? 'started' : 'ended';
-      const response = await updateStatus(sailId, statusText);
-
-      if (response.success) {
-        const message = newStatusIsDeparting
-          ? t('SkipperDashboard.statusUpdatedDeparted')
-          : t('SkipperDashboard.statusUpdatedReturned');
-        onShowToast(message);
-        onUpdate(response, newStatusIsDeparting);
-      } else {
-        onShowToast(t('SkipperDashboard.statusUpdateFailed'));
-      }
-    } catch (err: any) {
-      onShowToast(err?.response?.data?.error || t('SkipperDashboard.statusUpdateFailedGeneric'));
-    }
+  // --- התיקון המרכזי כאן ---
+  // הפונקציה הזו לא מבצעת קריאת API.
+  // היא פשוט מדווחת לרכיב האב (SkipperDashboard) על הלחיצה,
+  // ושולחת לו את ה-ID של השיוט ואת הפעולה הנדרשת (isDeparting).
+  const handleToggleStatus = (isDeparting: boolean) => {
+    onUpdate(sailId, isDeparting);
   };
 
   const handleRevertClick = () => {
@@ -104,14 +94,12 @@ const BoatCard: React.FC<BoatCardProps> = ({
         language={language}
       />
 
-      {/* הודעת אזהרה אם זהו שיוט טלפוני מאוחר שטרם טופל */}
       {isLate && (
         <div className="warning-box late-warning">
           <p>{t('SkipperDashboard.latePhoneBookingWarning')}</p>
         </div>
       )}
 
-      {/* הודעה אם ההזמנות הועברו לשיוט הזה + כפתור החזרה */}
       {isTransferred && originalLateSailId && (
         <div className="warning-box transferred-warning">
           <p>{t('SkipperDashboard.bookingsTransferredWarning')}</p>
@@ -136,11 +124,14 @@ const BoatCard: React.FC<BoatCardProps> = ({
         activityType={activityType}
         language={language}
       />
+      
+      {/* הרכיב BoatStatus קורא ל-handleToggleStatus עם true/false */}
       <BoatStatus
         isAtSea={isAtSea}
         onToggleStatus={handleToggleStatus}
         language={language}
       />
+
       {nextSail && (
         <NextSailToggle
           show={showNextSail}
