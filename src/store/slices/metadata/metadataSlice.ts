@@ -29,7 +29,7 @@ const initialState: MetadataState = {
         populationTypes: [],
         permissions: [],
         boats: [],
-        paymentTypes:[],
+        paymentTypes: [],
         roles: [],
     }
 
@@ -37,6 +37,7 @@ const initialState: MetadataState = {
 
     metadata: {
         activity_prices: {},
+        boat_passenger_price: 0,
         boat_capacity: {},
         activity_max_capacity: {},
         population_types: {},

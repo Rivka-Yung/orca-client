@@ -65,10 +65,11 @@ const Step2_CustomerDetails = forwardRef<Step2Ref, {}>((props, ref) => {
             return 0;
         }
 
+
         const activityName = activity.name;
         const activityPrice = processedMetadata.activity_prices[activityName] || 0;
-        const boatPriceKey = t('step2_customerDetails.columnBoat');
-        const boatPrice = processedMetadata.activity_prices[boatPriceKey] || 0;
+
+        const boatPrice = processedMetadata.boat_passenger_price || 0;
 
         const activityTotal = (searchQuery.num_people_activity || 0) * activityPrice;
         const boatTotal = (searchQuery.num_people_sail || 0) * boatPrice;
@@ -88,10 +89,10 @@ const Step2_CustomerDetails = forwardRef<Step2Ref, {}>((props, ref) => {
     }));
 
     const paymentMethods = useMemo(() => {
-        if (!rawData?.paymentTypes) return []; 
+        if (!rawData?.paymentTypes) return [];
         return rawData.paymentTypes.map(pm => ({
-            value: pm.id.toString(), 
-            label: pm.name 
+            value: pm.id.toString(),
+            label: pm.name
         }));
     }, [rawData]);
 
@@ -200,8 +201,8 @@ const Step2_CustomerDetails = forwardRef<Step2Ref, {}>((props, ref) => {
                             isRequired={true}
                             {...register("payment.payment_type_id", {
                                 required: t('common.fieldIsRequired'),
-                                valueAsNumber: true, 
-                                validate: value => value > 0 || t('common.fieldIsRequired') 
+                                valueAsNumber: true,
+                                validate: value => value > 0 || t('common.fieldIsRequired')
                             })}
                             error={errors.payment?.payment_type_id?.message}
                         />

@@ -1,5 +1,6 @@
 interface MetadataMaps {
     activity_prices: { [key: string]: number };
+     boat_passenger_price: number;
     boat_capacity: { [key: string]: number };
     activity_max_capacity: { [key: string]: number };
     population_types: { [key: string]: { name: string; description: string } };

@@ -75,9 +75,11 @@ export const submitOrder = createAsyncThunk(
       finalOrderPayload = {
         ...commonData,
         sailDate: cruiseSelection.details.sailDate,
+        
         planned_start_time: cruiseSelection.details.plannedStartTime, 
         population_type_id: cruiseSelection.details.populationTypeId, 
         activityId: cruiseSelection.details.activityId,
+        boatId: cruiseSelection.details.boatId,
         is_private_group: cruiseSelection.details.isPrivateGroup,     
         requires_orca_escort: cruiseSelection.details.requiresOrcaEscort, 
       };
