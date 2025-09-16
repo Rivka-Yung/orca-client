@@ -3,6 +3,8 @@ import metadataReducer from "./slices/metadata/metadataSlice";
 import userReducer from "./slices/userSlice";
 import orderReducer from "./slices/newOrder/orderSlice";
 import stepperReducer from "./slices/newOrder/stepperSlice";
+import dashboardReducer from "./slices/skipperDashboard/dashboardSlice";
+
 
 export const store = configureStore({
   reducer: {
@@ -10,6 +12,8 @@ export const store = configureStore({
     user: userReducer,
     order: orderReducer,
     stepper: stepperReducer,
+    dashboard: dashboardReducer,
+
   },
 });
 
