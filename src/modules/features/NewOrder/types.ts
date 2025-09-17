@@ -2,6 +2,14 @@
 
 // --- טיפוסים גולמיים מה-API ---
 
+// export interface AvailableSail {
+//   cruiseId: number;
+//   time: string;
+//   activityType: string;
+//   populationType: string;
+//   num_people_activity: number;
+//   num_people_sail: number;
+// }
 export interface AvailableSail {
   cruiseId: number;
   time: string;
@@ -9,6 +17,8 @@ export interface AvailableSail {
   populationType: string;
   num_people_activity: number;
   num_people_sail: number;
+  available_sail_seats: number;
+  available_activity_seats: number;
 }
 
 export interface AvailableSailResponse {

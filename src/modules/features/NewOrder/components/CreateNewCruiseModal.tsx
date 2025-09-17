@@ -20,7 +20,6 @@ interface IFormInputModal {
     isPrivateGroup: boolean;
     requiresOrcaEscort: boolean;
     boatId: string;
-
 }
 
 const CreateNewCruiseModal: React.FC<Props> = ({ isOpen, onClose, onSubmit, initialData }) => {

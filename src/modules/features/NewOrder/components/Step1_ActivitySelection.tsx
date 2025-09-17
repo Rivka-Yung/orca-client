@@ -6,7 +6,7 @@ import Input from '@components/ui/Input';
 import Dropdown from '@components/ui/Dropdown';
 import Button from '@components/ui/Button';
 import CruiseResultCard from './CruiseResultCard';
-import CreateNewCruiseModal from './CreateNewCruiseModal'; 
+import CreateNewCruiseModal from './CreateNewCruiseModal';
 import './Step1_ActivitySelection.css';
 
 import { useAppDispatch, useAppSelector } from '../../../../store/reduxHooks';
@@ -20,7 +20,7 @@ import {
     IFormInputStep1,
     CheckAvailabilityParams,
     AvailableSailResponse,
-    CruiseSelectionData, 
+    CruiseSelectionData,
     NewCruiseDetails
 } from '../types';
 
@@ -32,9 +32,10 @@ const Step1_ActivitySelection: React.FC = () => {
     const step1Data = useAppSelector(selectStep1Data);
     const cruiseSelection = useAppSelector(selectCruiseSelection);
 
-    const { register, handleSubmit, formState: { errors }, getValues } = useForm<IFormInputStep1>({
+    
+    const { register, handleSubmit, formState: { errors }, getValues, watch, trigger } = useForm<IFormInputStep1>({
         defaultValues: step1Data.searchQuery || { date: '' },
-        mode: 'onTouched'
+        mode: 'onChange'
     });
 
     const [isLoading, setIsLoading] = useState<boolean>(false);
@@ -43,8 +44,20 @@ const Step1_ActivitySelection: React.FC = () => {
     const [selectedCruise, setSelectedCruise] = useState<CruiseData | null>(null);
     const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
 
+    const numPeopleActivity = watch("num_people_activity");
+    const numPeopleSail = watch("num_people_sail");
+
     useEffect(() => {
-        
+       
+        trigger("num_people_activity");
+        trigger("num_people_sail");
+    }, [numPeopleActivity, numPeopleSail, selectedCruise, trigger]);
+
+    const availableInActivity = selectedCruise ? selectedCruise.available_activity_seats : Infinity;
+    const availableInSailTotal = selectedCruise ? selectedCruise.available_sail_seats : Infinity;
+
+    useEffect(() => {
+
         if (step1Data.searchResults) {
             setDisplayableCruises(step1Data.searchResults);
         }
@@ -66,7 +79,7 @@ const Step1_ActivitySelection: React.FC = () => {
         } else if (!step1Data.searchResults) {
             setMessage(t('step1_activitySelection.placeholderMessage'));
         }
-    }, []); 
+    }, []);
 
     const populationTypesOptions = useMemo(() => {
         if (!metadata.populationTypes) return [];
@@ -83,7 +96,7 @@ const Step1_ActivitySelection: React.FC = () => {
         dispatch(setStepCompletion({ step: 1, isComplete: true }));
 
         const selectionData: CruiseSelectionData = {
-            selectionType: 'EXISTING_CRUISE', 
+            selectionType: 'EXISTING_CRUISE',
             cruiseId: cruise.cruiseId,
             time: cruise.time,
             date: getValues("date"),
@@ -155,7 +168,7 @@ const Step1_ActivitySelection: React.FC = () => {
             if (transformedCruises.length === 0) {
                 setMessage(t('step1_activitySelection.noResultsMessage'));
             } else {
-                setMessage(''); 
+                setMessage('');
             }
 
         } catch (error) {
@@ -200,7 +213,7 @@ const Step1_ActivitySelection: React.FC = () => {
                             {...register("activity_id", { required: t('common.fieldIsRequired') })}
                             error={errors.activity_id?.message}
                         />
-                        <Input
+                        {/* <Input
                             label={t('step1_activitySelection.labels.participantsActivity')}
                             type="number"
                             isRequired={true}
@@ -217,7 +230,47 @@ const Step1_ActivitySelection: React.FC = () => {
                                 min: { value: 1, message: t('common.valueMustBeAtLeast', { value: 1 }) }
                             })}
                             error={errors.num_people_sail?.message}
+                        /> */}
+                        <Input
+                            label={t('step1_activitySelection.labels.participantsActivity')}
+                            type="number"
+                            isRequired={true}
+                            {...register("num_people_activity", {
+                                required: t('common.fieldIsRequired'),
+                                valueAsNumber: true, // המרה אוטומטית למספר
+                                min: { value: 0, message: t('common.valueMustBeAtLeast', { value: 0 }) }, // שונה ל-0 כדי לאפשר חיפוש בלי משתתפים
+                                max: {
+                                    value: availableInActivity,
+                                    message: t('step1_activitySelection.errors.tooManyParticipantsActivity', { count: availableInActivity })
+                                },
+                                validate: {
+                                    // כלל שבודק שהסכום הכולל לא חורג מקיבולת הסירה
+                                    totalCapacity: (value) => {
+                                        const totalPeople = (value || 0) + (getValues("num_people_sail") || 0);
+                                        return totalPeople <= availableInSailTotal || t('step1_activitySelection.errors.totalExceedsBoatCapacity', { count: availableInSailTotal });
+                                    }
+                                }
+                            })}
+                            error={errors.num_people_activity?.message}
                         />
+                        <Input
+                            label={t('step1_activitySelection.labels.participantsBoat')}
+                            type="number"
+                            {...register("num_people_sail", {
+                                valueAsNumber: true,
+                                min: { value: 0, message: t('common.valueMustBeAtLeast', { value: 0 }) },
+                                validate: {
+                                    // אותו כלל בדיוק, כדי שהשגיאה תופיע גם כאן אם צריך
+                                    totalCapacity: (value) => {
+                                        const totalPeople = (getValues("num_people_activity") || 0) + (value || 0);
+                                        return totalPeople <= availableInSailTotal || t('step1_activitySelection.errors.totalExceedsBoatCapacity', { count: availableInSailTotal });
+                                    }
+                                }
+                            })}
+                            error={errors.num_people_sail?.message}
+                        />
+
+
                     </div>
                     <div className="action-button-container">
                         <Button type="submit" variant="primary" shape="default" disabled={isLoading}>
@@ -245,7 +298,7 @@ const Step1_ActivitySelection: React.FC = () => {
                         ))}
                     </div>
                 )}
-             
+
                 {step1Data.searchQuery && (
                     <div className="open-new-cruise-container">
                         <Button variant="nav-secondary" onClick={handleOpenNewCruiseModal}>
@@ -255,7 +308,7 @@ const Step1_ActivitySelection: React.FC = () => {
                 )}
             </div>
 
-          
+
             {step1Data.searchQuery && (
                 <CreateNewCruiseModal
                     isOpen={isModalOpen}
