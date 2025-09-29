@@ -43,19 +43,19 @@ export const submitOrder = createAsyncThunk(
     }
 
     const customerPayload = {
-        name: customerDetails.name,
-        phone_number: customerDetails.phone,
-        wants_whatsapp: customerDetails.whatsApp || false,
-        email: customerDetails.email || null,
-        notes: customerDetails.notes || null,
+      name: customerDetails.name,
+      phone_number: customerDetails.phone,
+      wants_whatsapp: customerDetails.whatsApp || false,
+      email: customerDetails.email || null,
+      notes: customerDetails.notes || null,
     };
-    
+
     const commonData = {
       customer: customerPayload,
       payment: {
-          payment_type_id: paymentDetails.payment_type_id,
-          final_price: paymentDetails.final_price,
-          total: paymentDetails.total || paymentDetails.final_price
+        payment_type_id: paymentDetails.payment_type_id,
+        final_price: paymentDetails.final_price,
+        total: paymentDetails.total || paymentDetails.final_price
       },
       num_people_activity: Number(step1Data.searchQuery.num_people_activity),
       num_people_sail: Number(step1Data.searchQuery.num_people_sail || 0),
@@ -71,17 +71,17 @@ export const submitOrder = createAsyncThunk(
         cruiseId: cruiseSelection.cruiseId,
       };
     } else { // 'NEW_CRUISE'
-     
+
       finalOrderPayload = {
         ...commonData,
         sailDate: cruiseSelection.details.sailDate,
-        
-        planned_start_time: cruiseSelection.details.plannedStartTime, 
-        population_type_id: cruiseSelection.details.populationTypeId, 
+
+        planned_start_time: cruiseSelection.details.plannedStartTime,
+        population_type_id: cruiseSelection.details.populationTypeId,
         activityId: cruiseSelection.details.activityId,
         boatId: cruiseSelection.details.boatId,
-        is_private_group: cruiseSelection.details.isPrivateGroup,     
-        requires_orca_escort: cruiseSelection.details.requiresOrcaEscort, 
+        is_private_group: cruiseSelection.details.isPrivateGroup,
+        requires_orca_escort: cruiseSelection.details.requiresOrcaEscort,
       };
     }
 
@@ -92,14 +92,14 @@ export const submitOrder = createAsyncThunk(
       return response;
     } catch (error: any) {
       if (error.status === 409 && error.data?.details) {
-          const details = error.data.details;
-          const errorMessage = `Not enough seats. Activity needs ${details.requiredActivitySeats} (available: ${details.availableActivitySeats}), Boat needs ${details.requiredBoatSeats} (available: ${details.availableBoatSeats}).`;
-          return rejectWithValue(errorMessage);
+        const details = error.data.details;
+        const errorMessage = `Not enough seats. Activity needs ${details.requiredActivitySeats} (available: ${details.availableActivitySeats}), Boat needs ${details.requiredBoatSeats} (available: ${details.availableBoatSeats}).`;
+        return rejectWithValue(errorMessage);
       }
-     
+
       if (error.status === 400 && error.data?.errors) {
-          const zodErrors = JSON.stringify(error.data.errors);
-          return rejectWithValue(`Invalid input data: ${zodErrors}`);
+        const zodErrors = JSON.stringify(error.data.errors);
+        return rejectWithValue(`Invalid input data: ${zodErrors}`);
       }
       return rejectWithValue(error.message || 'Failed to submit order');
     }
@@ -125,6 +125,19 @@ export const orderSlice = createSlice({
       state.customerDetails = action.payload.customer;
       state.paymentDetails = action.payload.payment;
     },
+
+    invalidateSearchResults: (state) => {
+      state.step1Data.searchResults = null;
+      state.cruiseSelection = null;
+    },
+    updateParticipants: (state, action: PayloadAction<{ num_people_activity: number; num_people_sail: number }>) => {
+      
+      if (state.step1Data.searchQuery) {
+        state.step1Data.searchQuery.num_people_activity = action.payload.num_people_activity;
+        state.step1Data.searchQuery.num_people_sail = action.payload.num_people_sail;
+      }
+    },
+
 
     clearOrder: () => initialState,
   },
@@ -152,6 +165,8 @@ export const {
   setStep1Data,
   setCruiseSelection,
   setCustomerAndPaymentDetails,
+  invalidateSearchResults,
+  updateParticipants,
   clearOrder,
 } = orderSlice.actions;
 

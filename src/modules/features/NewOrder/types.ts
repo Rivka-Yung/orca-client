@@ -10,15 +10,25 @@
 //   num_people_activity: number;
 //   num_people_sail: number;
 // }
+// export interface AvailableSail {
+//   cruiseId: number;
+//   time: string;
+//   activityType: string;
+//   populationType: string;
+//   num_people_activity: number;
+//   num_people_sail: number;
+//   available_sail_seats: number;
+//   available_activity_seats: number;
+// }
 export interface AvailableSail {
   cruiseId: number;
   time: string;
   activityType: string;
   populationType: string;
-  num_people_activity: number;
-  num_people_sail: number;
   available_sail_seats: number;
   available_activity_seats: number;
+  current_sail_occupancy: number;   // התפוסה הנוכחית בסירה
+  current_activity_occupancy: number; // התפוסה הנוכחית בפעילות
 }
 
 export interface AvailableSailResponse {

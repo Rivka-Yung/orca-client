@@ -8,7 +8,7 @@ import { AvailableSail } from '../types';
 type CruiseStatus = 'exact' | 'before' | 'after';
 
 
-interface CruiseResultCardProps extends AvailableSail { 
+interface CruiseResultCardProps extends AvailableSail {
   status: CruiseStatus;
   isSelected: boolean;
   onSelect: () => void;
@@ -22,7 +22,8 @@ const CruiseResultCard: React.FC<CruiseResultCardProps> = ({
   time,
   activityType,
   cruiseId,
-  available_activity_seats, 
+  available_activity_seats,
+  available_sail_seats,
   populationType,
   isSelected,
   onSelect,
@@ -46,6 +47,8 @@ const CruiseResultCard: React.FC<CruiseResultCardProps> = ({
   const statusInfo = statusMap[status];
   const cardClasses = `cruise-card ${isSelected ? 'selected' : ''}`;
 
+  const effectiveActivitySeats = Math.min(available_activity_seats, available_sail_seats);
+
   return (
     <div className={cardClasses} onClick={onSelect}>
       <div className={`status-tag ${statusInfo.className}`}>
@@ -58,17 +61,21 @@ const CruiseResultCard: React.FC<CruiseResultCardProps> = ({
         <p className="line-3">
           {t('cruiseResultCard.labels.participantsInfo', { count: participants })} | {getPopulationTypeLabel(populationType)}
         </p> */}
-        <p className="line-1">{getActivityTypeLabel(activityType)} | {time}</p>
-        <p className="line-2">{t('cruiseResultCard.labels.cruiseNumber')} <strong>{cruiseId}</strong></p>
+        <p className="line-2">{t('cruiseResultCard.labels.cruiseNumber')} <strong>#{cruiseId}</strong></p>
+        <p className="line-1">{getActivityTypeLabel(activityType)} | {getPopulationTypeLabel(populationType)} | {time}</p>
 
-       
+        {/* <p className="line-3">
+          <strong>{getPopulationTypeLabel(populationType)}</strong>
+        </p> */}
+
         <p className="line-available-seats">
-          <strong>מקומות פנויים {available_activity_seats }</strong>
+          <strong>מקומות פנויים בפעילות: {effectiveActivitySeats}</strong>
+        </p>
+        <p className="line-available-seats-detail">
+          סהכ מקומות פנויים בסירה: {available_sail_seats}
         </p>
 
-        <p className="line-3">
-          {getPopulationTypeLabel(populationType)}
-        </p>
+
 
 
         <Button type="button" variant="primary" shape="default" size="small" onClick={onSelect}>
