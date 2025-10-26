@@ -1,0 +1,217 @@
+.refresh-status-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  margin-bottom: 16px;
+  background-color: transparent;
+  border-radius: 4px;
+  font-size: 13px;
+  color: #666;
+  border: 1px solid #ddd;
+}
+
+.refresh-status-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: 1;
+}
+
+.refresh-status-main {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.refresh-status-icon {
+  display: inline-flex;
+  align-items: center;
+  min-width: 16px;
+  color: #666;
+}
+
+.refresh-status-text {
+  font-weight: 400;
+  color: #555;
+  font-size: 13px;
+}
+
+.refresh-last-updated {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #777;
+  font-size: 12px;
+}
+
+.refresh-last-updated-label {
+  font-weight: 400;
+}
+
+.refresh-last-updated-time {
+  font-weight: 500;
+  color: #555;
+}
+
+.refresh-button {
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  background: #fafafa;
+  cursor: pointer;
+  font-size: 12px;
+  color: #555;
+  min-width: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.refresh-button-icon {
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.refresh-button-text {
+  font-weight: 400;
+}
+
+.refresh-icon--spinning {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.refresh-button:hover:not(:disabled) {
+  background-color: #f0f0f0;
+  border-color: #bbb;
+}
+
+.refresh-button:active:not(:disabled) {
+  background-color: #e6e6e6;
+}
+
+.refresh-button:focus {
+  outline: 1px solid #999;
+  outline-offset: 1px;
+}
+
+.refresh-button--loading,
+.refresh-button:disabled {
+  background: #f5f5f5;
+  cursor: not-allowed;
+  color: #999;
+  border-color: #ddd;
+}
+
+.refresh-button--loading:hover {
+  background: #f5f5f5;
+  border-color: #ddd;
+}
+
+/* Variant: Minimal */
+.refresh-status-bar--minimal {
+  padding: 6px 8px;
+  margin-bottom: 8px;
+  border: 1px solid #eee;
+}
+
+.refresh-status-bar--minimal .refresh-status-info {
+  gap: 8px;
+}
+
+.refresh-status-bar--minimal .refresh-button {
+  padding: 4px 6px;
+  min-width: 32px;
+  border-radius: 2px;
+}
+
+/* Variant: Compact */
+.refresh-status-bar--compact {
+  padding: 4px 8px;
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+
+.refresh-status-bar--compact .refresh-status-info {
+  gap: 12px;
+}
+
+.refresh-status-bar--compact .refresh-status-main {
+  gap: 4px;
+}
+
+.refresh-status-bar--compact .refresh-button {
+  padding: 4px 8px;
+  font-size: 11px;
+  min-width: 60px;
+}
+
+/* RTL Support for Hebrew/Arabic */
+[dir="rtl"] .refresh-status-info {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .refresh-status-main {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .refresh-last-updated {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .refresh-button {
+  flex-direction: row-reverse;
+}
+
+/* Responsive design for smaller screens */
+@media (max-width: 768px) {
+  .refresh-status-bar {
+    flex-direction: column;
+    gap: 8px;
+    align-items: stretch;
+  }
+  
+  .refresh-status-info {
+    justify-content: space-between;
+    flex-direction: column;
+    gap: 6px;
+    align-items: center;
+  }
+  
+  .refresh-button {
+    align-self: center;
+    min-width: 100px;
+  }
+  
+  .refresh-status-bar--minimal,
+  .refresh-status-bar--compact {
+    flex-direction: row;
+    align-items: center;
+  }
+  
+  .refresh-status-bar--minimal .refresh-status-info,
+  .refresh-status-bar--compact .refresh-status-info {
+    flex-direction: row;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .refresh-status-bar {
+    border: 2px solid #000;
+    background-color: #fff;
+  }
+  
+  .refresh-button {
+    border: 2px solid #000;
+    background: #fff;
+    color: #000;
+  }
+}

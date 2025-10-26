@@ -6,18 +6,18 @@ import {useTranslation} from 'react-i18next';
 type BoatStatusProps = {
   isAtSea: boolean;
   onToggleStatus: (newStatus: boolean) => void;
-  showToast: boolean;
-  toastMessage: string;
-  onToastClose: () => void;
+  // showToast: boolean;
+  // toastMessage: string;
+  // onToastClose: () => void;
   language?: 'he' | 'en'|'ar'; 
 };
 
 const BoatStatus: React.FC<BoatStatusProps> = ({
   isAtSea,
   onToggleStatus,
-  showToast,
-  toastMessage,
-  onToastClose,
+  // showToast,
+  // toastMessage,
+  // onToastClose,
   language = 'he'
 }) => {
   const { t } = useTranslation();
@@ -36,12 +36,12 @@ const BoatStatus: React.FC<BoatStatusProps> = ({
         </button>
       </div>
 
-      {showToast && (
+      {/* {showToast && (
         <Toast
           message={toastMessage}
           onClose={onToastClose}
         />
-      )}
+      )} */}
     </div>
   );
 };

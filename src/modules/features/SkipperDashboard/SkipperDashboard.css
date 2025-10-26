@@ -1,0 +1,101 @@
+:root {
+  --color-sea: #AFCFEE;       /* סירה בים */
+  --color-late: #FF3342;      /* איחור */
+  --color-next: #D6BFFF;      /* הבא בתור */
+  --color-waiting: #FFFFFF;   /* ממתינה */
+  --color-main-blue: #0080FF; /* כחול עיקרי */
+  --color-bg: #F3F7FD;        /* רקע כללי */
+}
+
+.skipper-dashboard {
+  background-color: var(--color-bg);
+  min-height: 100vh;
+  padding: 2rem;
+  direction: rtl;
+  font-family: 'Assistant', sans-serif;
+}
+
+.dashboard-title {
+  color: var(--color-main-blue);
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+/* Container for the late sails feature */
+.transferred-sails-container {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  z-index: 10;
+}
+
+/* Toggle button */
+.transferred-sails-toggle {
+  background-color: #dc3545; /* אדום */
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  transition: background-color 0.2s;
+}
+
+.transferred-sails-toggle:hover {
+  background-color: #c82333;
+}
+
+/* The list of transferred sails */
+.transferred-sails-list {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  margin-top: 10px;
+  padding: 15px;
+  width: 300px;
+}
+
+.transferred-sails-list h3 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+}
+
+.transferred-sails-list ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.transferred-sails-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.transferred-sails-list li:last-child {
+  border-bottom: none;
+}
+
+/* Small revert button inside the list */
+.revert-button-small {
+  background-color: #28a745; /* ירוק */
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: bold;
+  transition: background-color 0.2s;
+}
+
+.revert-button-small:hover {
+  background-color: #218838;
+}

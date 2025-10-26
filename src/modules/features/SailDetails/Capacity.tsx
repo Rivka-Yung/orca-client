@@ -1,30 +1,18 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { HiOutlineEye } from 'react-icons/hi2';
+import { HiOutlineEye } from 'react-icons/hi';
+import { SailDetails as SailDetailsType } from './types';
 import './Capacity.css';
 
-interface CapacitySummaryCardProps {
-  maxCapacity: number;
-  occupancySail: number; // תפוסה מהשייט
-  occupancyActivity: number; // תפוסה מהפעילות
+interface DetailsProps {
+  sailDetails: SailDetailsType;
 }
 
-const CapacitySummaryCard: React.FC<CapacitySummaryCardProps> = ({
-  maxCapacity,
-  occupancySail,
-  occupancyActivity,
-}) => {
+const CapacitySummaryCard: React.FC<DetailsProps> = ({sailDetails}) => {
   const { t } = useTranslation();
 
-  const validatedMaxCapacity = Math.max(0, Math.floor(maxCapacity || 0));
-  const validatedOccupancySail = Math.max(0, Math.floor(occupancySail || 0));
-  const validatedOccupancyActivity = Math.max(0, Math.floor(occupancyActivity || 0));
-  const totalCurrentOccupancy = validatedOccupancySail + validatedOccupancyActivity;
-
-  const availableSpots = Math.max(0, validatedMaxCapacity - totalCurrentOccupancy);
-
-  const occupancyPercentage = validatedMaxCapacity > 0
-    ? Math.min(100, (totalCurrentOccupancy / validatedMaxCapacity) * 100)
+  const occupancyPercentage = sailDetails.max_capacity > 0
+    ? Math.min(100, (sailDetails.currently_occupied / sailDetails.max_capacity) * 100)
     : 0;
 
   return (
@@ -39,19 +27,19 @@ const CapacitySummaryCard: React.FC<CapacitySummaryCardProps> = ({
       <div className="metrics-container">
         <div className="metric-item">
           <div className="metric-label">{t('capacitySummary.maxCapacity')}</div>
-          <div className="metric-value dark-blue">{validatedMaxCapacity}</div>
+          <div className="metric-value dark-blue">{sailDetails.max_capacity}</div>
         </div>
 
         <div className="metric-item">
           <div className="metric-label">{t('capacitySummary.currentOccupancy')}</div>
-          <div className="metric-value blue">{totalCurrentOccupancy}</div>
+          <div className="metric-value blue">{sailDetails.currently_occupied}</div>
         </div>
 
         <div className="metric-item">
           <div className="metric-label">{t('capacitySummary.availableSpots')}</div>
-          <div className="metric-value green">{availableSpots}</div>
+          <div className="metric-value green">{sailDetails.available_places}</div>
           <div className="metric-subtitle">
-            {`${validatedOccupancySail} ${t('capacitySummary.sail', 'שיט')} ${validatedOccupancyActivity} ${t('capacitySummary.activity', 'פעילות')}`}
+            {`${sailDetails.capacity_sail} ${t('capacitySummary.sail')} ${sailDetails.capacity_activity} ${t('capacitySummary.activity')}`}
           </div>
         </div>
       </div>
