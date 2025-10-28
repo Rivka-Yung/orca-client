@@ -42,6 +42,7 @@ const Login: React.FC = () => {
 
   const [errors, setErrors] = useState<FormErrors>({});
   const [isLoading, setIsLoading] = useState(false);
+  console.log('Login component rendered. isLoading is:', isLoading);
   const [selectedUserType, setSelectedUserType] = useState<number | null>(null);
   const [showPassword, setShowPassword] = useState(false);
   const [showForgotPasswordModal, setShowForgotPasswordModal] = useState(false);
@@ -129,7 +130,7 @@ const Login: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validateForm()) return;
-
+    console.log('Setting isLoading to TRUE');
     setIsLoading(true);
 
     try {
@@ -144,7 +145,7 @@ const Login: React.FC = () => {
       if (!response.ok) {
         // Map server error messages to translation keys
         let errorKey = "auth.login.errors.login"; // default error
-        
+
         if (data.message === "מייל לא קיים") {
           errorKey = "auth.login.errors.email_not_found";
         } else if (data.message === "הסיסמא שגויה") {
@@ -154,7 +155,7 @@ const Login: React.FC = () => {
         } else if (response.status === 500) {
           errorKey = "auth.login.errors.server_error";
         }
-        
+
         throw new Error(t(errorKey));
       }
 
@@ -172,7 +173,7 @@ const Login: React.FC = () => {
         email: data.user.email,
         token: data.token,
       };
-      
+
       dispatch(setUser(userData));
       localStorage.setItem("user", JSON.stringify(userData));
 
@@ -185,6 +186,7 @@ const Login: React.FC = () => {
         { position: "top-center", autoClose: 3000, rtl: true }
       );
     } finally {
+      console.log('Setting isLoading to FALSE');
       setIsLoading(false);
     }
   };
@@ -202,7 +204,7 @@ const Login: React.FC = () => {
   };
 
   return (
-  <div className="login-container" dir="rtl">
+    <div className="login-container" dir="rtl">
       <ToastContainer />
       <div className="login-card">
         <div className="logo-circle">
@@ -258,9 +260,8 @@ const Login: React.FC = () => {
                   <button
                     type="button"
                     key={role.role_id}
-                    className={`user-type-button ${
-                      selectedUserType === role.role_id ? "active" : ""
-                    }`}
+                    className={`user-type-button ${selectedUserType === role.role_id ? "active" : ""
+                      }`}
                     onClick={() => handleUserTypeSelect(role.role_id)}
                   >
                     {role.name}
@@ -273,7 +274,7 @@ const Login: React.FC = () => {
           </div>
 
           <div className="submit-section">
-            <button
+            {/* <button
               type="submit"
               className="submit-btn"
               disabled={
@@ -287,6 +288,32 @@ const Login: React.FC = () => {
               ) : (
                 t("auth.login.form.login")
               )}
+            </button> */}
+
+            {/* <button
+              type="submit"
+              className={`submit-btn ${isLoading ? 'is-loading' : ''}`}
+              disabled={
+                isLoading || !formData.email || !formData.password || !formData.userType
+              }
+            >
+              <span className="button-text">
+                {t("auth.login.form.login")}
+              </span>
+              <span className="loading-spinner" />
+            </button> */}
+
+            <button
+              type="submit"
+              className={`submit-btn ${isLoading ? 'is-loading' : ''}`}
+              disabled={
+                isLoading || !formData.email || !formData.password || !formData.userType
+              }
+            >
+              <span className="button-text">
+                {t("auth.login.form.login")}
+              </span>
+              <span className="loading-spinner" />
             </button>
           </div>
 
@@ -312,7 +339,7 @@ const Login: React.FC = () => {
           </div>
         </form>
       </div>
-      
+
       <ForgotPasswordModal
         isOpen={showForgotPasswordModal}
         onClose={handleCloseForgotPasswordModal}
