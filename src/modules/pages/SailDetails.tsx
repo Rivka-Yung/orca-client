@@ -4,11 +4,12 @@ import SailDetailsComponent from '@modules/features/SailDetails/Details';
 import OrderTable from '@modules/features/SailDetails/OrderTable';
 import CapacitySummaryCard from '@modules/features/SailDetails/Capacity';
 import ButtonDetail from '@modules/features/SailDetails/ButtonDetail';
+
 import { sailDetailsService } from '../../services/sailDetails.service';
 import { type SailDetails } from '@modules/features/SailDetails/types';
 import './SailDetails.css';
 
-const SailDetailsMainComponent: React.FC = () => {
+const SailDetails: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const [data, setData] = useState<SailDetails | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -82,4 +83,4 @@ const SailDetailsMainComponent: React.FC = () => {
   );
 };
 
-export default SailDetailsMainComponent;
+export default SailDetails;

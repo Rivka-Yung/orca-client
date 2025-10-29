@@ -42,9 +42,13 @@
   "step2_customerDetails": {
     "customerDetailsTitle": "פרטי לקוח",
     "paymentTitle": "תשלום",
+    "totalAmount": "סה״כ לתשלום",
+    "columnBoat": "סירה",
     "labels": {
       "phone": "מספר טלפון",
       "customerName": "שם לקוח",
+      "email": "מייל",
+      "receiveWhatsApp": "קבלת וואטאפ לעדכון ההזמנה",
       "isPhoneOrder": "הזמנה טלפונית",
       "notes": "הערות",
       "totalAmount": "סה״כ לתשלום",
@@ -57,6 +61,12 @@
     "feedback": {
       "customerFound": "הלקוח נמצא ושדה השם עודכן.",
       "customerNotFound": "לקוח לא נמצא."
+    },
+    "existingCustomer": {
+      "connectButton": "לקוח קיים? התחבר",
+      "title": "איתור לקוח קיים",
+      "prompt": "הזן מספר טלפון כדי לאתר את פרטי הלקוח.",
+      "checkButton": "איתור לקוח"
     }
   },
   "step3_summary": {
@@ -100,7 +110,8 @@
     },
     "labels": {
       "cruiseNumber": "שיוט מספר:",
-      "participantsInfo": "{{count}} משתתפים"
+      "participantsInfo_one": "משתתף {{count}}",
+      "participantsInfo_other": "{{count}} משתתפים"
     },
     "buttons": {
       "selectThisCruise": "בחר שיוט זה"
@@ -119,17 +130,17 @@
     "rowTime": "שורה לשעה"
   },
   "sail": {
-    "participantBreakdown": "סה\"כ: {{activityCount}} בפעילות, {{sailCount}} בסירה",
-    "departureTime": "שעת יציאת סירה: {{time}}",
-    "notes": "הערות לשיוט: {{notes}}",
-    "populationType": "סוג לקוח: {{type}}",
-    "totalSummary": "סה\"כ: {{summary}}",
-    "customerName": "שם לקוח: {{name}}",
     "addBooking": "הוספת הזמנה לשיוט",
     "createNew": "צור שיוט חדש",
     "phoneBooking": "הזמנה טלפונית",
+    "departureTime": "שעת יציאת סירה: {{time}}",
     "bookingList": "רשימת הזמנות",
+    "customerName": "שם לקוח: {{name}}",
+    "notes": "הערות לשיוט: {{notes}}",
     "total": "סה\"כ",
+    "populationType": "סוג לקוח: {{type}}",
+    "participantBreakdown": "סה\"כ: {{activityCount}} בפעילות, {{sailCount}} בסירה",
+    "totalSummary": "סה\"כ: {{summary}}",
     "numberTwo": "*מספר 2",
     "phoneLabel": "טלפון",
     "clickForDetails": "לחץ לפרטים",
@@ -141,6 +152,12 @@
     "closeButton": "סגור"
   },
   "boats": {
+    "blue_missile_gate_a": " טיל כחול (שער א)",
+    "typhoon_gate_b": " טייפון (שער ב)",
+    "kamikaze_gate_c": " קמיקזה (שער ג)",
+    "torpedo_gate_d": " טורפדו (שער ד)",
+    "levi_optional": " לוי (אופציונלי)",
+    "inactiveBoat": "סירה לא פעילה",
     "1": "טיל כחול (שער א)",
     "2": "טייפון (שער ב)",
     "3": "טורפדו (שער ד)",
@@ -180,14 +197,14 @@
     "fetchError": "שגיאה בטעינת נתונים",
     "loading": "טוען...",
     "noSail": "אין שיוטים",
+    "latePhoneBookingWarning": "הזמנה טלפונית מאחר",
     "title": "דשבורד סקיפר",
-    "latePhoneBookingWarning":"הזמנה טלפונית מאחר",
     "transferredSailsButton": "שיוטים שהועברו ({{count}})",
     "transferredSailsTitle": "רשימת שיוטים שהועברו",
     "transferredSailInfo": "סירה: {{boatName}}, שעה: {{time}}",
     "revertButton": "החזר שיוט",
-    "bookingsTransferredWarning":"שיוט מאחר בהמתנה",
-    "revertSailSuccess":"החזרת שיוט מאחר הצליחה"
+    "bookingsTransferredWarning": "שיוט מאחר בהמתנה",
+    "revertSailSuccess": "החזרת שיוט מאחר הצליחה"
   },
   "sailDetails": {
     "sailNumberHeader": "שיוט מספר #{{id}}",

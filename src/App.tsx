@@ -1,9 +1,50 @@
+// import React, { useEffect } from 'react';
+// import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+// import LanguageSwitcher from '@components/ui/LanguageSwitcher';
+// import DashboardGrid from '@modules/pages/DashboardGrid';
+// import CreateOrderPage from '@modules/pages/CreateOrderPage';
+// import SkipperDashboard from '@modules/features/SkipperDashboard/SkipperDashboard';
+// import SailDetails from '@modules/pages/SailDetails';
+// import { fetchMetadata } from './store/slices/metadata/metadataSlice';
+// import { useAppDispatch, useAppSelector } from './store/reduxHooks';
+
+
+
+// const App: React.FC = () => {
+
+//   const dispatch = useAppDispatch();
+
+//   useEffect(() => {
+//     dispatch(fetchMetadata());
+//   }, [dispatch]);
+
+
+//   return (
+
+//     <>
+//       <LanguageSwitcher />
+
+//       <Router>
+//         <Routes>
+//           <Route path="/" element={<DashboardGrid />} />
+//           <Route path="/order" element={<CreateOrderPage />} />
+//           <Route path="/dashboard" element={<SkipperDashboard />} />
+//           <Route path="/sailDetails" element={<SailDetails />} />
+//         </Routes>
+//       </Router>
+//     </>
+//   );
+// };
+
+// export default App;
 
 import React, { useEffect } from "react";
 import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import DashboardGrid from "@modules/pages/DashboardGrid";
 import CreateOrderPage from "@modules/pages/CreateOrderPage";
-import SkipperDashboard from "@components/SkipperDashboard/SkipperDashboard";
+
+
+import SkipperDashboard from '@modules/features/SkipperDashboard/SkipperDashboard';
 import { fetchMetadata } from "./store/slices/metadata/metadataSlice";
 import { useAppDispatch, useAppSelector } from "./store/reduxHooks";
 import SailDetails from "@modules/pages/SailDetails";
@@ -31,13 +72,13 @@ const App: React.FC = () => {
       const storedUser = localStorage.getItem("user");
       if (storedUser) {
         const userData = JSON.parse(storedUser);
-        
+
         // בדיקת תקינות הטוכן (JWT decode)
         if (userData.token) {
           try {
             const payload = JSON.parse(atob(userData.token.split('.')[1]));
             const currentTime = Date.now() / 1000;
-            
+
             if (payload.exp && payload.exp < currentTime) {
               // הטוכן פג תוקף
               console.log('Token expired, clearing user data');
@@ -50,7 +91,7 @@ const App: React.FC = () => {
             return;
           }
         }
-        
+
         dispatch(setUser(userData));
       }
     } catch (error) {
@@ -69,7 +110,7 @@ const App: React.FC = () => {
         <Route path="/unauthorized" element={<Unauthorized />} />
 
         {/* דשבורד מנהל - רק למנהלים */}
-        <Route element={<ProtectedRoute requiredRole="manager" />}> 
+        <Route element={<ProtectedRoute requiredRole="manager" />}>
           <Route path="/dashboard-manager" element={<DashboardGrid />} />
           <Route path="/sailings" element={<Sailings />} />
           <Route path="/new-order" element={<CreateOrderPage />} />
@@ -77,12 +118,12 @@ const App: React.FC = () => {
         </Route>
 
         {/* דשבורד סקיפר - רק לסקיפרים */}
-        <Route element={<ProtectedRoute requiredRole="skipper" />}> 
-          <Route path="/dashboard-skipper" element={<SkipperDashboard />} />
+        <Route element={<ProtectedRoute requiredRole="skipper" />}>
+          <Route path="/dashboard-skipper" element={<Skippers />} />
         </Route>
 
         {/* דף הגדרות ופרופיל - לשני התפקידים */}
-        <Route element={<ProtectedRoute />}> 
+        <Route element={<ProtectedRoute />}>
           <Route path="/profile" element={<UserProfile />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="/sailDetails" element={<SailDetails />} />
@@ -92,8 +133,8 @@ const App: React.FC = () => {
         <Route path="/dashboard" element={
           user
             ? (user.userType === 1
-                ? <Navigate to="/dashboard-manager" replace />
-                : <Navigate to="/dashboard-skipper" replace />)
+              ? <Navigate to="/dashboard-manager" replace />
+              : <Navigate to="/dashboard-skipper" replace />)
             : <Navigate to="/login" replace />
         } />
 
@@ -101,16 +142,17 @@ const App: React.FC = () => {
         <Route path="/" element={
           user
             ? (user.userType === 1
-                ? <Navigate to="/dashboard-manager" replace />
-                : <Navigate to="/dashboard-skipper" replace />)
+              ? <Navigate to="/dashboard-manager" replace />
+              : <Navigate to="/dashboard-skipper" replace />)
             : <Navigate to="/login" replace />
         } />
 
         {/* דף 404 */}
-        <Route path="*" element={<div style={{textAlign:'center',marginTop:'80px'}}>דף לא נמצא</div>} />
+        <Route path="*" element={<div style={{ textAlign: 'center', marginTop: '80px' }}>דף לא נמצא</div>} />
       </Routes>
     </Router>
   );
 };
 
 export default App;
+

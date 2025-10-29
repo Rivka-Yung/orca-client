@@ -7,6 +7,7 @@ import { dashboardService } from '../../services/dashboard.services';
 import SailItem from '@modules/features/dashboard/SailItem';
 import { type DashboardData, type Sail } from '@modules/features/dashboard/types';
 import { usePolling } from '../../hooks/usePolling';
+
 import { getPollingConfig, getEnvironmentInterval } from '../../config/pollingConfig';
 import RefreshStatusBar from '../../components/RefreshStatusBar';
 

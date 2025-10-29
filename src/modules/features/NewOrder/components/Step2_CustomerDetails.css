@@ -1,4 +1,35 @@
-/* src/modules/features/NewOrder/components/Step2_CustomerDetails.css - גרסה סופית, רספונסיבית ודו-כיוונית */
+/*
+ * 1. עדכון ל-form-section:
+ * שינוי הערך כדי ליישר את התוכן הפנימי לימין.
+ */
+.form-section {
+    background-color: var(--background-white);
+    padding: 32px;
+    border-radius: 16px;
+    box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, 0.06);
+    border: 1px solid #E9ECEF;
+
+    display: flex;
+    justify-content: flex-start;
+    /* <-- התיקון כאן! מיישר לימין ב-RTL */
+}
+
+/*
+ * 2. עדכון לעוטף הפנימי:
+ * הקטנת הרוחב כדי שיהיה צר יותר.
+ */
+.grid-content-wrapper {
+    width: 75%;
+    /* <-- התיקון כאן! קטן יותר מ-85% */
+
+    /* הגדרות הגריד נשארות זהות */
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 24px;
+    align-items: start;
+}
+
+/* --- שאר הכללים שלך נשארים ללא שינוי --- */
 
 .customer-details-form {
     display: flex;
@@ -6,7 +37,55 @@
     gap: 30px;
 }
 
-.form-section {
+.section-title {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    justify-self: start;
+    margin: 0;
+}
+
+.connect-button-wrapper {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: start;
+}
+
+.customer-name-field {
+    grid-column: 2 / 3;
+    grid-row: 3;
+}
+
+.phone-field-wrapper {
+    grid-column: 1 / 2;
+    /* עמודה שמאלית */
+    grid-row: 3;
+}
+
+/* שורה 4: אימייל */
+.email-field {
+    grid-column: 1 / 2;
+    grid-row: 4;
+}
+
+/* שורה 5: צ'קבוקס וואטסאפ */
+.whatsApp-checkbox {
+    grid-column: 1 / 2;
+    grid-row: 5;
+}
+
+/* שורה 6: צ'קבוקס הזמנה טלפונית */
+.phone-checkbox {
+    grid-column: 1 / 2;
+    grid-row: 6;
+}
+
+/* שורה 7: הערות (על כל הרוחב) */
+.notes-field {
+    grid-column: 1 / -1;
+    grid-row: 7;
+}
+
+.form-section-2 {
     background-color: var(--background-white);
     padding: 32px;
     border-radius: 16px;
@@ -14,87 +93,77 @@
     border: 1px solid #E9ECEF;
 }
 
-.section-title {
-    font-size: 18px;
-    font-weight: 700;
-    color: var(--brand-primary-dark);
-    margin: 0 0 24px 0;
-    padding-bottom: 30px;
-}
 
-.input-size {
-    max-width: min(300px, 100%);
-}
 
-.textArea-size {
-    max-width: min(600px, 100%);
-}
 
-.pay-size {
-    max-width: min(100px, 100%);
-}
-
-.kind-size {
-    max-width: min(250px, 100%);
-}
-
-/* ------------------------------------ */
-/*      פריסה חדשה באמצעות Flexbox     */
-/* ------------------------------------ */
-
-.form-row {
-    margin-bottom: 24px;
-}
-
-.connect-button-row {
-    margin-bottom: 24px;
-}
-
-.inline-items {
+/* העיצוב הבסיסי */
+.form-section-2 {
+    background-color: var(--background-white);
+    padding: 32px;
+    border-radius: 16px;
+    box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, 0.06);
+    border: 1px solid #E9ECEF;
+    
+    /* יישור כל התוכן הפנימי לימין */
     display: flex;
-    align-items: flex-end;
+    flex-direction: column;
+    align-items: flex-start; /* flex-start מיישר לימין ב-RTL */
+    gap: 20px;
 }
 
-.customer-name-field {
-    flex: 2;
+/* כותרת וטקסט סה"כ */
+.section-title, .total-amount-text {
+    width: 100%;
+    text-align: right;
+    margin: 0;
 }
 
-.phone-order-checkbox {
-    flex: 3;
-    padding-bottom: 8px;
-    padding-right: 15px;
+.total-amount-text {
+    font-weight: 500;
 }
 
-.save-customer-button {
-    margin-top: 16px;
-    /* 
-      ⭐️ תיקון קריטי ל-RTL/LTR ⭐️
-      החלפנו את 'text-align: left' ב-'text-align: end'.
-      'end' תמיד יתייחס לצד הסיום של כיוון הכתיבה:
-      - שמאל במצב RTL (עברית)
-      - ימין במצב LTR (אנגלית)
-    */
-    text-align: end;
+/* המיכל שמגדיר את הרוחב הצר של השדות */
+.payment-fields-container {
+    display: flex;
+    flex-direction: column;
+    gap: 24px; /* רווח בין האינפוט לדרופדאון */
+    width: 250px; /* הרוחב הרצוי של טור השדות, שנה לפי הצורך */
 }
-.payment{
-    padding: 16px;
+
+/* 
+ * העטיפה של האינפוט וסמל המטבע.
+ * משתמשים ב-Flexbox כדי למקם אותם אחד ליד השני.
+ */
+.input-with-currency-wrapper {
+    display: flex;
+    align-items: flex-end; /* יישור אנכי לתחתית עדיין נחוץ */
+    gap: 8px;
+    width: 100%;
 }
-/* ======================================= */
-/* === התאמות רספונסיביות למסכים קטנים === */
-/* ======================================= */
-@media (max-width: 768px) {
 
-    .inline-items {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 24px;
-    }
-
-    .phone-order-checkbox {
-        padding-bottom: 0;
-    }
-
-    .form-section {
-        padding: 24px 16px;
-    }
+.input-with-currency-wrapper > :first-child {
+    flex-grow: 1;
 }
+
+/* גם העיצוב של הסמל נשאר זהה */
+.currency-symbol {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #495057;
+    padding-bottom: 10px;
+}
+
+
+.popup-overlay {
+    position: fixed; /* מיקום קבוע ביחס לחלון הדפדפן */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6); /* רקע שחור חצי-שקוף */
+    display: flex;
+    justify-content: center; /* מרכוז אופקי */
+    align-items: center;    /* מרכוז אנכי */
+    z-index: 1000; /* ודא שהפופאפ מעל כל השאר */
+}
+

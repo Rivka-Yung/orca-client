@@ -24,10 +24,8 @@ A React application with modular architecture, built with TypeScript, Webpack, a
 │   ├── services/          # API calls and business logic
 │   │   ├── errorLogger.ts # Error handling utilities
 │   │   └── httpService.ts # HTTP service layer with Axios
-│   ├── hooks/             # Custom React hooks (usePolling, etc.)
 │   ├── config/            # Configuration files
-│   │   ├── apiConfig.ts   # API configuration
-│   │   └── pollingConfig.ts # Auto-refresh polling configuration
+│   │   └── apiConfig.ts   # API configuration
 │   ├── App.tsx            # Main application component
 │   └── index.tsx          # Application entry point
 ├── .babelrc               # Babel configuration
@@ -81,14 +79,8 @@ General display components **without business logic**:
 - **Data management** and storage
 - Services shared across the entire application
 
-### 📁 src/hooks/
-- **Custom React hooks** for reusable logic
-- **usePolling.ts** - Auto-refresh polling hook for real-time data updates
-- Hooks for state management and component lifecycle
-
 ### 📁 src/config/
 - **apiConfig.ts** - API configuration with environment variables
-- **pollingConfig.ts** - Centralized configuration for auto-refresh intervals
 - Application configuration settings
 
 ## 🌐 Internationalization (i18n) Support
@@ -145,107 +137,6 @@ Example for "Download" button:
 // Arabic (ar/translation.json)
 "download": "تنزيل"
 ```
-
-## 🔄 Auto-Refresh System
-
-The application uses a polling-based auto-refresh system for real-time data updates without WebSockets.
-
-### Quick Implementation Guide
-
-#### Step 1: Add Polling Configuration
-Add your component's refresh interval to `src/config/pollingConfig.ts`:
-```typescript
-export const POLLING_INTERVALS = {
-  // ... existing configs
-  YOUR_COMPONENT: 30000,  // 30 seconds
-};
-```
-
-#### Step 2: Create Data Fetch Function
-```typescript
-// In src/services/yourService.ts
-export const fetchYourData = async (): Promise<YourDataType> => {
-  const response = await httpService.get('/api/your-endpoint');
-  return response.data;
-};
-```
-
-#### Step 3: Implement in Component
-```typescript
-import { usePolling } from '../../hooks/usePolling';
-import { getPollingConfig, getEnvironmentInterval } from '../../config/pollingConfig';
-import RefreshStatusBar from '../../components/RefreshStatusBar';
-
-const YourComponent: React.FC = () => {
-  const { t } = useTranslation();
-  
-  // Setup polling
-  const pollingConfig = getPollingConfig('YOUR_COMPONENT');
-  const { 
-    data, 
-    isLoading, 
-    error, 
-    refresh, 
-    lastUpdated, 
-    isPaused 
-  } = usePolling<YourDataType>(
-    fetchYourData,
-    {
-      ...pollingConfig,
-      interval: getEnvironmentInterval(pollingConfig.interval)
-    }
-  );
-
-  // Handle states
-  if (!data && !lastUpdated) return <div>{t('common.loading')}</div>;
-  if (error && !data) return <div>{t('common.error')}: {error.message}</div>;
-  if (!data) return <div>{t('common.noData')}</div>;
-
-  return (
-    <div>
-      <RefreshStatusBar
-        isLoading={isLoading}
-        isPaused={isPaused}
-        lastUpdated={lastUpdated}
-        onRefresh={refresh}
-        style={{ marginBottom: '10px' }}
-      />
-      
-      {/* Your content here */}
-      <YourContent data={data} />
-    </div>
-  );
-};
-```
-
-### Key Features
-- **Auto-pause**: Stops polling when tab is not visible
-- **Error retry**: Automatic retry with exponential backoff
-- **Manual refresh**: Users can trigger refresh anytime
-- **Performance**: Uses useRef to prevent re-render loops
-
-### Available Polling Intervals
-```typescript
-DASHBOARD_GRID: 20000      // 20 seconds
-SKIPPER_DASHBOARD: 15000   // 15 seconds  
-SAIL_DETAILS: 30000        // 30 seconds
-METADATA: 300000           // 5 minutes
-```
-
-### Common Issues & Solutions
-
-| Issue | Solution |
-|-------|----------|
-| Infinite loading | Ensure fetch function is stable (not recreated on each render) |
-| RefreshStatusBar not showing | Check it's rendered before any early returns |
-| Data not updating | Verify API endpoint and polling config |
-| Performance issues | Increase interval, avoid duplicate polling |
-
-### ⚠️ Important Notes
-- **Never** add fetchFunction to useCallback dependencies
-- **Always** handle loading, error, and no-data states
-- **Use** the provided RefreshStatusBar component for consistency
-- **Test** with tab visibility changes to ensure proper pause/resume
 
 ## 🛠️ Technologies and Tools
 
@@ -417,10 +308,3 @@ npm run lint -- --fix
 - Verify all language files have consistent structure
 - Check for missing keys in translation files
 - Ensure JSON format is valid across all language files
-
-### Auto-Refresh Issues
-- **RefreshStatusBar not showing**: Check if component returns early before rendering RefreshStatusBar, verify import path
-- **Infinite loading**: Verify usePolling fetch function doesn't change on every render
-- **Data not updating**: Check API endpoints and polling configuration  
-- **Styling issues**: Use className/style props for customization, check for CSS conflicts
-- **Performance problems**: Review polling intervals and monitor network requests in DevTools
