@@ -2,7 +2,7 @@
 
 import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit';
 import { RootState } from '../../store';
-import { CruiseSelectionData, CustomerData, PaymentData, IFormInputStep2, IFormInputStep1, CruiseData, FinalOrderPayload } from '@modules/features/NewOrder/types';
+import { CruiseSelectionData, CustomerData, PaymentData, IFormInputStep2, IFormInputStep1, CruiseData, FinalOrderPayload, NewCruiseDetails } from '@modules/features/NewOrder/types';
 import bookingService from '../../../services/newOrder.service';
 
 
@@ -11,6 +11,10 @@ interface OrderState {
     searchQuery: IFormInputStep1 | null;
     searchResults: CruiseData[] | null;
   };
+  virtualCruise: {
+    details: NewCruiseDetails;
+    displayData: CruiseData;
+  } | null;
   cruiseSelection: CruiseSelectionData | null;
   customerDetails: CustomerData | null;
   paymentDetails: PaymentData | null;
@@ -24,6 +28,7 @@ const initialState: OrderState = {
     searchQuery: null,
     searchResults: null,
   },
+  virtualCruise: null,
   cruiseSelection: null,
   customerDetails: null,
   paymentDetails: null,
@@ -115,8 +120,12 @@ export const orderSlice = createSlice({
     setStep1Data: (state, action: PayloadAction<{ searchQuery: IFormInputStep1, searchResults: CruiseData[] }>) => {
       state.step1Data.searchQuery = action.payload.searchQuery;
       state.step1Data.searchResults = action.payload.searchResults;
+      state.virtualCruise = null;
     },
 
+    setVirtualCruise: (state, action: PayloadAction<{ details: NewCruiseDetails, displayData: CruiseData }>) => {
+      state.virtualCruise = action.payload;
+    },
 
     setCruiseSelection: (state, action: PayloadAction<CruiseSelectionData | null>) => {
       state.cruiseSelection = action.payload;
@@ -131,7 +140,7 @@ export const orderSlice = createSlice({
       state.cruiseSelection = null;
     },
     updateParticipants: (state, action: PayloadAction<{ num_people_activity: number; num_people_sail: number }>) => {
-      
+
       if (state.step1Data.searchQuery) {
         state.step1Data.searchQuery.num_people_activity = action.payload.num_people_activity;
         state.step1Data.searchQuery.num_people_sail = action.payload.num_people_sail;
@@ -163,6 +172,7 @@ export const orderSlice = createSlice({
 
 export const {
   setStep1Data,
+  setVirtualCruise,
   setCruiseSelection,
   setCustomerAndPaymentDetails,
   invalidateSearchResults,
@@ -173,6 +183,7 @@ export const {
 
 export const selectOrder = (state: RootState) => state.order;
 export const selectStep1Data = (state: RootState) => state.order.step1Data;
+export const selectVirtualCruise = (state: RootState) => state.order.virtualCruise;
 export const selectCruiseSelection = (state: RootState) => state.order.cruiseSelection;
 export const selectCustomerDetails = (state: RootState) => state.order.customerDetails;
 export const selectPaymentDetails = (state: RootState) => state.order.paymentDetails;

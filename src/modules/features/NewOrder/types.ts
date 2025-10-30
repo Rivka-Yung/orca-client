@@ -32,7 +32,7 @@ export interface AvailableSail {
 }
 
 export interface AvailableSailResponse {
-  exactMatch: AvailableSail | null;
+  exactMatch: AvailableSail[] 
   halfHourBefore: AvailableSail[];
   halfHourAfter: AvailableSail[];
 }
@@ -50,7 +50,7 @@ export interface IFormInputStep1 {
 
 
 export interface CruiseData extends AvailableSail {
-  status: 'exact' | 'before' | 'after';
+  status: 'exact' | 'before' | 'after' | 'new';
   participants: number;
 }
 

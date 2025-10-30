@@ -1,0 +1,102 @@
+/* שכבת הרקע שמכסה את כל המסך */
+.modal-overlay {
+  position: fixed; /* נשאר במקום גם בגלילה */
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6); /* רקע שחור חצי שקוף */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000; /* מוודא שהמודאל מעל כל התוכן האחר */
+  animation: fadeIn 0.3s ease-out; /* אנימציית כניסה לשכבת הרקע */
+}
+
+/* התוכן של המודאל - ה"חלון" הלבן */
+.modal-content {
+  background: white;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  position: relative; /* חובה כדי למקם את כפתור הסגירה ביחס לחלון */
+  width: 90%;
+  max-width: 500px; /* רוחב מקסימלי */
+  animation: slideIn 0.4s ease-out; /* אנימציית כניסה לחלון */
+}
+
+/* כפתור הסגירה (X) */
+.modal-close-button {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #aaa;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0;
+}
+
+.modal-close-button:hover {
+  color: #333;
+}
+
+/* עיצובים כלליים לתוכן המודאל */
+.modal-content h3 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+.modal-content p {
+  margin-bottom: 1.5rem;
+  color: #666;
+}
+
+/* התאמה למבנה הטופס הקיים */
+.modal-content .form-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem; /* מרווח בין השדות */
+  margin-bottom: 2rem;
+}
+
+/* עיצוב עוטף לצ'קבוקסים כדי שיהיו מסודרים */
+.modal-content .checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+/* מיקום כפתורי הפעולה בתחתית */
+.modal-actions {
+  display: flex;
+  justify-content: flex-end; /* ממקם את הכפתור בצד ימין */
+  gap: 1rem;
+}
+
+
+/* אנימציות */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(-50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
