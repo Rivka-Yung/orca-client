@@ -115,11 +115,13 @@ const App: React.FC = () => {
           <Route path="/sailings" element={<Sailings />} />
           <Route path="/new-order" element={<CreateOrderPage />} />
           <Route path="/skippers" element={<Skippers />} />
+          {/* <Route path="/dashboard-skipper" element={<SkipperDashboard />} /> */}
+
         </Route>
 
         {/* דשבורד סקיפר - רק לסקיפרים */}
         <Route element={<ProtectedRoute requiredRole="skipper" />}>
-          <Route path="/dashboard-skipper" element={<Skippers />} />
+          <Route path="/dashboard-skipper" element={<SkipperDashboard />} />
         </Route>
 
         {/* דף הגדרות ופרופיל - לשני התפקידים */}

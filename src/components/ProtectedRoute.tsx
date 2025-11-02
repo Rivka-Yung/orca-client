@@ -23,7 +23,6 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ requiredRole }) => {
       return <Navigate to="/unauthorized" replace />;
     }
   }
-
   return <Outlet />;
 };
 

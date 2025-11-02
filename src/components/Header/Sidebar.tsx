@@ -26,7 +26,7 @@ const sidebarLinks = (t: any, isLoggedIn: boolean, role: 'skipper' | 'manager' |
   if (role === 'manager') {
     return [
       { label: t('sidebar.dashboard'), path: '/dashboard-manager' },
-      { label: t('sidebar.sailings'), path: '/sailings' },
+      { label: t('sidebar.sailings'), path: '/dashboard-skipper' },
       { label: t('sidebar.skippers'), path: '/skippers' },
       { label: t('sidebar.newOrder'), path: '/new-order' },
       { label: t('sidebar.settings'), path: '/settings' },
