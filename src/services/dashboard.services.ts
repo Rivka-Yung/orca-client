@@ -13,6 +13,14 @@ async function fetchDashboardData(): Promise<DashboardData> {
   return data;
 }
 
+async function fetchCustomerPhone(customerId: number): Promise<string> {
+
+  const responsePayload = await httpService.get<{ phone_number: string }>(`/api/dashboard/customers/${customerId}/phone`);
+
+  return responsePayload.phone_number;
+}
+
 export const dashboardService = {
   fetchDashboardData,
+  fetchCustomerPhone,
 };

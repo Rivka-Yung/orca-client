@@ -144,7 +144,7 @@ const Login: React.FC = () => {
       if (!response.ok) {
         // Map server error messages to translation keys
         let errorKey = "auth.login.errors.login"; // default error
-        
+
         if (data.message === "מייל לא קיים") {
           errorKey = "auth.login.errors.email_not_found";
         } else if (data.message === "הסיסמא שגויה") {
@@ -154,7 +154,7 @@ const Login: React.FC = () => {
         } else if (response.status === 500) {
           errorKey = "auth.login.errors.server_error";
         }
-        
+
         throw new Error(t(errorKey));
       }
 
@@ -172,21 +172,27 @@ const Login: React.FC = () => {
         email: data.user.email,
         token: data.token,
       };
-      
+
       dispatch(setUser(userData));
       localStorage.setItem("user", JSON.stringify(userData));
+      
 
       setTimeout(() => {
-        navigate("/dashboard");
-      }, 3000);
+        // navigate("/dashboard");
+        window.location.href = '/dashboard';
+      }, 1500);
     } catch (error) {
+      
       toast.error(
         error instanceof Error ? error.message : t("auth.login.errors.login"),
         { position: "top-center", autoClose: 3000, rtl: true }
+
       );
-    } finally {
       setIsLoading(false);
-    }
+    } 
+    // finally {
+    //   setIsLoading(false);
+    // }
   };
 
   const handleForgotPassword = () => {
@@ -202,7 +208,7 @@ const Login: React.FC = () => {
   };
 
   return (
-  <div className="login-container" dir="rtl">
+    <div className="login-container" dir="rtl">
       <ToastContainer />
       <div className="login-card">
         <div className="logo-circle">
@@ -258,9 +264,8 @@ const Login: React.FC = () => {
                   <button
                     type="button"
                     key={role.role_id}
-                    className={`user-type-button ${
-                      selectedUserType === role.role_id ? "active" : ""
-                    }`}
+                    className={`user-type-button ${selectedUserType === role.role_id ? "active" : ""
+                      }`}
                     onClick={() => handleUserTypeSelect(role.role_id)}
                   >
                     {role.name}
@@ -273,7 +278,7 @@ const Login: React.FC = () => {
           </div>
 
           <div className="submit-section">
-           
+
             <button
               type="submit"
               className="submit-btn"
@@ -313,7 +318,7 @@ const Login: React.FC = () => {
           </div>
         </form>
       </div>
-      
+
       <ForgotPasswordModal
         isOpen={showForgotPasswordModal}
         onClose={handleCloseForgotPasswordModal}

@@ -15,12 +15,27 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ requiredRole }) => {
   }
 
   // בדיקת הרשאה לפי תפקיד
+  // if (requiredRole) {
+  //   if (
+  //     (requiredRole === 'skipper' && user.userType !== 2) ||
+  //     (requiredRole === 'manager' && user.userType !== 1)
+  //   ) {
+  //     return <Navigate to="/unauthorized" replace />;
+  //   }
+  // }
+
   if (requiredRole) {
-    if (
-      (requiredRole === 'skipper' && user.userType !== 2) ||
-      (requiredRole === 'manager' && user.userType !== 1)
-    ) {
-      return <Navigate to="/unauthorized" replace />;
+   
+    if (requiredRole === 'skipper') {
+      if (user.userType !== 1 && user.userType !== 2) {
+        return <Navigate to="/unauthorized" replace />;
+      }
+    }
+    
+    else if (requiredRole === 'manager') {
+      if (user.userType !== 1) {
+        return <Navigate to="/unauthorized" replace />;
+      }
     }
   }
   return <Outlet />;

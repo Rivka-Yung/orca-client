@@ -15,13 +15,36 @@ const axiosInstance: AxiosInstance = axios.create({
 });
 
 // Interceptor לבקשות - מוסיף את ה-Authorization Header עם ה-token
+// axiosInstance.interceptors.request.use(
+//     (config) => {
+//         const token = localStorage.getItem('token'); // או ממקור אחר
+//         if (token) {
+//             config.headers = config.headers || {};
+//             config.headers.Authorization = `Bearer ${token}`;
+//         }
+//         return config;
+//     },
 axiosInstance.interceptors.request.use(
     (config) => {
-        const token = localStorage.getItem('token'); // או ממקור אחר
-        if (token) {
-            config.headers = config.headers || {};
-            config.headers.Authorization = `Bearer ${token}`;
+        // שלב 2.1: קרא את כל אובייקט המשתמש מה-localStorage
+        const userJson = localStorage.getItem('user');
+
+        if (userJson) {
+            try {
+                // שלב 2.2: פעם אחת, המידע הוא JSON, אז צריך לעשות לו parse
+                const userData = JSON.parse(userJson);
+
+                // שלב 2.3: בדוק אם יש טוקן בתוך האובייקט שקיבלנו
+                if (userData && userData.token) {
+                    // שלב 2.4: השתמש בטוקן הזה כדי להוסיף את ההידר
+                    config.headers = config.headers || {};
+                    config.headers.Authorization = `Bearer ${userData.token}`;
+                }
+            } catch (error) {
+                console.error("Failed to parse user data from localStorage", error);
+            }
         }
+
         return config;
     },
     (error: AxiosError) => {
