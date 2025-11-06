@@ -1,10 +1,10 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { SailDetails as SailDetailsType } from './types';
+import { SailDetailstype } from './types';
 import './Details.css';
 
 interface DetailsProps {
-  sailDetails: SailDetailsType;
+  sailDetails: SailDetailstype;
 }
 
 const Details: React.FC<DetailsProps> = ({ sailDetails }) => {

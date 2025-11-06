@@ -6,6 +6,7 @@ import SailInfo from './SailInfo';
 import ReservationsList from './ReservationsList';
 import NextSailToggle from './NextSailToggle';
 import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
 // שימו לב: הסרנו את הייבוא של updateStatus, הוא לא שייך לכאן יותר
 
 type Reservation = {
@@ -70,6 +71,17 @@ const BoatCard: React.FC<BoatCardProps> = ({
   const [showNextSail, setShowNextSail] = React.useState(false);
   const statusClass = isAtSea ? 'at-sea' : 'waiting';
 
+  const navigate = useNavigate();
+
+  const handleNavigateToDetails = () => {
+    const path = `/sailDetails/${sailId}`;
+
+    // הדפסה לקונסול כדי לוודא שהפונקציה נקראה עם ה-ID הנכון
+    console.log(`Navigating to: ${path}`);
+
+    // 3. קרא לפונקציית הניווט עם הנתיב שבנית
+    navigate(path);
+  }
   // --- התיקון המרכזי כאן ---
   // הפונקציה הזו לא מבצעת קריאת API.
   // היא פשוט מדווחת לרכיב האב (SkipperDashboard) על הלחיצה,
@@ -124,12 +136,13 @@ const BoatCard: React.FC<BoatCardProps> = ({
         activityType={activityType}
         language={language}
       />
-      
+
       {/* הרכיב BoatStatus קורא ל-handleToggleStatus עם true/false */}
       <BoatStatus
         isAtSea={isAtSea}
         onToggleStatus={handleToggleStatus}
         language={language}
+        onNavigateToDetails={handleNavigateToDetails}
       />
 
       {nextSail && (

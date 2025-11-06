@@ -271,6 +271,8 @@ const SkipperDashboard: React.FC = () => {
     return sail !== undefined && !isEmptyObject(sail) && 'sail_id' in sail;
   };
 
+
+  
   // --- Socket and Data Fetching Effect ---
   useEffect(() => {
     initiateSocketConnection();

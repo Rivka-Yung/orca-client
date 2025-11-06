@@ -29,7 +29,10 @@
 //           <Route path="/" element={<DashboardGrid />} />
 //           <Route path="/order" element={<CreateOrderPage />} />
 //           <Route path="/dashboard" element={<SkipperDashboard />} />
-//           <Route path="/sailDetails" element={<SailDetails />} />
+//           {/* <Route path="/sailDetails" element={<SailDetails />} /> */}
+//           {/* <Route path="/sailDetails" element={<SailDetails />} /> */}
+//            <Route path="/sailDetails/:id" element={<SailDetails />} />
+//              <Route path="/dashboard-skipper" element={<SkipperDashboard />} />
 //         </Routes>
 //       </Router>
 //     </>
@@ -128,7 +131,8 @@ const App: React.FC = () => {
         <Route element={<ProtectedRoute />}>
           <Route path="/profile" element={<UserProfile />} />
           <Route path="/settings" element={<Settings />} />
-          <Route path="/sailDetails" element={<SailDetails />} />
+          {/* <Route path="/sailDetails" element={<SailDetails />} /> */}
+          <Route path="/sailDetails/:id" element={<SailDetails />} />
         </Route>
 
         {/* ניתוב דשבורד כללי - מפנה לפי תפקיד */}

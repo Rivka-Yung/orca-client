@@ -9,7 +9,7 @@ export interface Booking {
   note: string;
 }
 
-export interface SailDetails {
+export interface SailDetailstype {
   sail_id: number;
   date: string;
   planned_start_time: string;
@@ -30,10 +30,10 @@ export interface SailDetails {
   available_places: number // מקומות פנויים + חישוב של מלווה
 }
 
-export interface SailDetailsState {
-  currentSail: {
-    data: SailDetails | null;
-    status: 'idle' | 'loading' | 'succeeded' | 'failed';
-    error: string | null;
-  };
-}
+// export interface SailDetailsState {
+//   currentSail: {
+//     data: SailDetailstype | null;
+//     status: 'idle' | 'loading' | 'succeeded' | 'failed';
+//     error: string | null;
+//   };
+// }
